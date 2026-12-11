@@ -1415,6 +1415,18 @@ a.project-card {
     border-radius: 22%;
 }
 
+/* Apple's App Store badge, top right, level with the logo opposite. Apple
+   asks for at least 40px of height on screen, and the badge unaltered. */
+.nocta-store-badge {
+    position: absolute;
+    top: 28px;
+    right: 24px;
+    height: 2.5rem;
+    width: auto;
+    z-index: 2;
+    pointer-events: none;
+}
+
 /* Device composition, centered on the card. */
 .sk-thumb {
     position: absolute;
@@ -2235,7 +2247,8 @@ body.grid-mode .project-title {
     /* SkillCat & ScriptChain: on mobile, drop the wide desktop capture and
        showcase just the app clip as a centered phone — same treatment as the
        Nocta card (a device on the branded backdrop, not a tiny wide frame). */
-    .sk-logo {
+    .sk-logo,
+    .nocta-store-badge {
         display: none;
     }
 

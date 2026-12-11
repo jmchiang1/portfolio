@@ -604,10 +604,37 @@ body::before {
     color: var(--nx-peach);
 }
 
+/* Apple's "Download on the App Store" badge beside the buttons, as tall as
+   they are (Apple: unaltered, 40px or taller on screen) */
+.nx-store {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.5rem;
+    transition: transform 0.18s ease, opacity 0.2s ease;
+}
+
+.nx-store img {
+    display: block;
+    height: 3.25rem;
+    width: auto;
+}
+
+.nx-store:hover {
+    opacity: 0.88;
+}
+
+.nx-store:active {
+    transform: scale(0.985);
+}
+
 /* Final CTA: keep the two buttons a matched pair — equal width and height. */
 .nx-cta-actions .nx-btn {
-    flex: 0 1 13.125rem;
+    flex: 0 0 auto;
+    min-width: 13.125rem;
     justify-content: center;
+    /* one line each, so they stand as tall as the App Store badge beside
+       them ("Card reader library" wrapped to two lines) */
+    white-space: nowrap;
 }
 
 /* hero phones */
