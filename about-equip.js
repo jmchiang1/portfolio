@@ -1449,7 +1449,7 @@
     sceneCv.className = 'equip-scene';
     sceneCv.setAttribute('aria-hidden', 'true');
     stageEl.insertBefore(sceneCv, stageEl.firstChild);
-    var scx = sceneCv.getContext('2d');
+    var scx = sceneCv.getContext('2d', { willReadFrequently: true });
     var still = null, sceneT = 0, fadeFrom = null, fadeStep = 0, FADE = 6, sceneVisible = true;
 
     function sceneSize() {

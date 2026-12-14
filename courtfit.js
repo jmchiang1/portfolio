@@ -1,92 +1,6 @@
 // ============================================
-// CourtFit case study — page transitions, scroll reveal, media embeds
+// CourtFit case study — scroll reveal, media embeds
 // ============================================
-
-// Page entrance — fade cover away, stagger nav-links in
-(function () {
-    var cover = document.querySelector('.page-transition-cover');
-    var navbar = document.querySelector('.navbar');
-    if (navbar) navbar.classList.add('nav-entering');
-
-    setTimeout(function () {
-        if (cover) {
-            cover.style.transition = 'opacity 0.28s cubic-bezier(0.25, 0.1, 0.25, 1)';
-            cover.style.opacity = '0';
-            setTimeout(function () { cover.remove(); }, 300);
-        }
-    }, 50);
-})();
-
-// Exit animation for navigation + mobile menu
-(function () {
-    function triggerExit(href) {
-        var navbar = document.querySelector('.navbar');
-        var navLinks = navbar.querySelectorAll('.nav-link');
-        var logoEl = navbar.querySelector('.nav-logo');
-
-        navLinks.forEach(function (link) {
-            link.style.animation = 'none';
-            link.style.opacity = '1';
-            link.style.transform = 'translateY(0)';
-        });
-        if (logoEl) { logoEl.style.animation = 'none'; logoEl.style.opacity = '1'; }
-
-        navbar.offsetHeight; // reflow
-
-        navbar.classList.add('nav-exiting');
-        document.body.classList.add('cs-exiting');
-
-        setTimeout(function () { window.location.href = href; }, 300);
-    }
-
-    var logo = document.querySelector('.nav-logo');
-    if (logo) {
-        logo.addEventListener('click', function (e) {
-            e.preventDefault();
-            triggerExit(logo.getAttribute('href'));
-        });
-    }
-
-    document.querySelectorAll('.nav-link').forEach(function (link) {
-        var href = link.getAttribute('href');
-        if (!href || href === '#' || href.startsWith('#')) return;
-        link.addEventListener('click', function (e) {
-            e.preventDefault();
-            triggerExit(href);
-        });
-    });
-
-    var hamburger = document.querySelector('.hamburger');
-    var mobileMenu = document.querySelector('.mobile-menu');
-    if (hamburger && mobileMenu) {
-        function closeMenu(cb) {
-            hamburger.classList.remove('is-open');
-            mobileMenu.classList.remove('menu-open');
-            mobileMenu.classList.add('menu-closing');
-            setTimeout(function () {
-                mobileMenu.classList.remove('menu-closing');
-                if (cb) cb();
-            }, 450);
-        }
-        hamburger.addEventListener('click', function () {
-            if (mobileMenu.classList.contains('menu-open')) {
-                closeMenu();
-            } else {
-                mobileMenu.classList.remove('menu-closing');
-                hamburger.classList.add('is-open');
-                mobileMenu.classList.add('menu-open');
-            }
-        });
-        mobileMenu.querySelectorAll('.mobile-menu-link').forEach(function (link) {
-            var href = link.getAttribute('href');
-            if (!href || href === '#' || href.startsWith('#')) return;
-            link.addEventListener('click', function (e) {
-                e.preventDefault();
-                closeMenu(function () { triggerExit(href); });
-            });
-        });
-    }
-})();
 
 // Scroll-triggered section reveal
 (function () {
@@ -100,21 +14,19 @@
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    }, {
+        // Same as SkillCat: trigger as soon as any part of the next section
+        // is within 240px of the bottom of the screen, so sections finish
+        // fading in before the reader reaches them (no blank gaps, and tall
+        // sections on phones always appear).
+        threshold: 0,
+        rootMargin: '0px 0px 240px 0px'
+    });
 
     sections.forEach(function (section, i) {
         if (i === 0) return;
         observer.observe(section);
     });
-})();
-
-// Back to top button visibility
-(function () {
-    var btn = document.querySelector('.back-to-top');
-    if (!btn) return;
-    window.addEventListener('scroll', function () {
-        btn.classList.toggle('visible', window.scrollY > 400);
-    }, { passive: true });
 })();
 
 // ============================================

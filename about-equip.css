@@ -1,10 +1,15 @@
 /* ==========================================================================
    About page: equipment screen. Hobbies and clothes are gear on a paper doll
    standing in a scene that changes with the preset, with a bag (drag items
-   onto the sheet), loadout presets, an item tooltip, and rarity-coloured slots.
+   onto the sheet), loadout presets, an item tooltip, and rarity-tinted slots.
+
+   The sprites, Apollo and the scenes are pixel art and stay crisp
+   (image-rendering: pixelated). The UI around them is the modern theme:
+   rounded tone-separated cards, no borders. Rarity shows as a tint and a
+   thin ring inside the slot. about-equip.js sets --rarity on each slot, bag
+   cell, the tooltip and the drag ghost.
    ========================================================================== */
 .equip {
-    --panel-edge: rgba(255, 255, 255, 0.14);
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     /* Jonathan (44 px canvas) and Apollo (30 px) share one pixel size, 7 css px
@@ -12,78 +17,91 @@
        wearing and whether Apollo is there or not. */
     --hero-w: 308px;
     --dog-w: 210px;
+    --slot: 76px;
     gap: 24px;
     align-items: stretch;
-    /* Breathing room above and below, and together with it the section fills
-       the first screen under the nav (the layout's 128px top padding), so the
-       Bio starts just below the fold */
-    padding-block: 4rem;
-    min-height: calc(100vh - 128px);
-    min-height: calc(100svh - 128px);
+}
+
+/* One fixed height, so picking a different item or preset never makes the
+   section grow or shrink. 700 px fits the item with the longest text; the
+   tooltip scrolls on its own if one ever runs longer. */
+/* Stacked (tablet and phone): the tooltip keeps the height of the longest
+   item, so the bag under it never jumps */
+.equip-detail {
+    min-height: 400px;
+}
+
+@media (max-width: 640px) {
+    .equip-detail {
+        min-height: 456px;
+    }
+}
+
+@media (min-width: 1101px) {
+    .equip {
+        height: 700px;
+    }
+
+    .equip-detail {
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
+/* Rarity colours for ink and rings: the raw colour in dark mode, a deeper
+   shade on light surfaces so yellow and green stay readable */
+.equip-slot,
+.bag-cell,
+.equip-detail,
+.equip-ghost {
+    --rarity-ink: var(--rarity);
+    --rarity-tint: color-mix(in oklab, var(--rarity) 16%, var(--well));
+}
+
+:root[data-theme='light'] .equip-slot,
+:root[data-theme='light'] .bag-cell,
+:root[data-theme='light'] .equip-detail,
+:root[data-theme='light'] .equip-ghost {
+    --rarity-ink: color-mix(in oklab, var(--rarity) 62%, #000);
+    --rarity-tint: color-mix(in oklab, var(--rarity) 22%, var(--well));
 }
 
 .equip-sheet,
 .equip-detail,
 .equip-bag {
-    background: var(--page-surface, #1f1e1c);
-    box-shadow:
-        0 -3px 0 var(--panel-edge),
-        0 3px 0 var(--panel-edge),
-        -3px 0 0 var(--panel-edge),
-        3px 0 0 var(--panel-edge),
-        3px 9px 0 rgba(0, 0, 0, 0.5);
+    border-radius: 28px;
+    background: var(--card);
+    transition: background-color 0.25s ease;
 }
 
-.equip button:focus-visible,
-.equip a:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 5px;
-}
-
-/* ---- Character sheet ---- */
+/* ---- Character sheet ----------------------------------------------------- */
 .equip-sheet {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 18px 24px 22px;
+    gap: 20px;
+    padding: 24px 28px 28px;
 }
 
 .equip-head {
     display: flex;
-    align-items: flex-start;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 16px;
+    gap: 8px 16px;
+    flex-wrap: wrap;
 }
 
 .equip-head h2 {
-    font-family: var(--px-font);
-    font-weight: 400;
-    font-size: var(--text-40);
-    line-height: 1;
-    color: #fff;
+    margin: 0;
+    font-size: var(--text-15);
+    font-weight: 500;
+    color: var(--ink);
 }
 
-.equip-role {
-    margin-top: 4px;
+.equip-head p {
+    margin: 0;
     font-size: var(--text-14);
-    color: rgba(255, 255, 255, 0.72);
-}
-
-.equip-status {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-    padding: 4px 10px 5px;
-    background: #0c0b0a;
-    font-size: var(--text-13);
-    color: rgba(255, 255, 255, 0.86);
-}
-
-.equip-status i {
-    width: 8px;
-    height: 8px;
-    background: #4ade80;
+    color: var(--muted);
 }
 
 .equip-figure {
@@ -97,7 +115,7 @@
 .equip-doll {
     flex: 1;
     display: grid;
-    grid-template-columns: 76px minmax(0, 1fr) 76px;
+    grid-template-columns: var(--slot) minmax(0, 1fr) var(--slot);
     gap: 16px;
     align-items: stretch;
 }
@@ -111,10 +129,10 @@
 
 .equip-stage {
     position: relative;
-    min-height: 320px;
+    min-height: 340px;
     overflow: hidden;
-    background: #0c0b0a;
-    box-shadow: 0 0 0 3px #0c0b0a;
+    border-radius: 20px;
+    background: var(--well);
 }
 
 .equip-stage canvas {
@@ -147,6 +165,7 @@
     height: calc(var(--dog-w) * 19 / 30);
 }
 
+/* Sprite changes keep their stepped, game-like timing */
 .equip-hero.is-changing {
     animation: equip-change 0.36s steps(6, end);
 }
@@ -172,35 +191,37 @@
 .equip-hands {
     display: flex;
     justify-content: center;
-    gap: 14px;
+    gap: 12px;
 }
 
-/* ---- Slots (paper doll and bag share the frame) ---- */
+/* ---- Slots (paper doll and bag share the look) --------------------------- */
 .equip-slot,
 .bag-cell {
-    --rarity: #34332f;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0;
     border: 0;
-    background: #0c0b0a;
-    box-shadow: 0 0 0 3px var(--rarity);
+    border-radius: 16px;
+    background: var(--rarity-tint);
+    box-shadow: inset 0 0 0 2px var(--rarity-ink);
+    color: inherit;
+    font: inherit;
     cursor: pointer;
-    transition: translate 0.08s steps(2, end);
+    transition: translate 0.18s var(--ease-out), box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .equip-slot {
-    width: 76px;
-    height: 76px;
+    width: var(--slot);
+    height: var(--slot);
 }
 
 .equip-slot canvas,
 .bag-cell canvas {
     display: block;
-    width: 76%;
-    height: 76%;
+    width: 72%;
+    height: 72%;
     image-rendering: pixelated;
 }
 
@@ -214,11 +235,26 @@
     font-size: var(--text-12);
     line-height: 1.2;
     text-align: center;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--muted);
+}
+
+.equip-slot.is-empty,
+.bag-cell.is-empty {
+    background: var(--well);
+    box-shadow: none;
+}
+
+.bag-cell.is-empty {
+    background: color-mix(in oklab, var(--well) 60%, var(--card));
+    cursor: default;
 }
 
 .equip-slot.is-empty .equip-slot-label {
     display: flex;
+}
+
+.equip-slot.is-empty:hover {
+    background: var(--well-hover);
 }
 
 .equip-slot:not(.is-empty):hover,
@@ -226,28 +262,26 @@
     translate: 0 -2px;
 }
 
+/* Picked: a clear ring just outside the slot, like a focus ring */
 .equip-slot[aria-pressed="true"],
 .bag-cell[aria-pressed="true"] {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--rarity);
+    box-shadow: inset 0 0 0 2px var(--rarity-ink), 0 0 0 3px var(--card), 0 0 0 5px var(--ink);
 }
 
 .equip-slot.is-empty[aria-pressed="true"] {
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--muted);
 }
 
-.bag-cell.is-empty {
-    cursor: default;
-}
-
-/* Equip and unequip: the icon pops out of where it was, then into where it lands */
+/* Equip and unequip: the icon shrinks out of where it was, then pops into
+   where it lands */
 .equip-slot.is-leaving canvas,
 .bag-cell.is-leaving canvas {
-    animation: equip-out 0.14s steps(3, end) forwards;
+    animation: equip-out 0.14s ease-in forwards;
 }
 
 .equip-slot.is-entering canvas,
 .bag-cell.is-entering canvas {
-    animation: equip-in 0.2s steps(4, end);
+    animation: equip-in 0.24s var(--ease-out);
 }
 
 @keyframes equip-out {
@@ -256,41 +290,41 @@
 
 @keyframes equip-in {
     0% { scale: 0.5; opacity: 0; }
-    70% { scale: 1.12; opacity: 1; }
+    70% { scale: 1.08; opacity: 1; }
     100% { scale: 1; }
 }
 
-/* ---- Presets (one click swaps outfit and loadout) ---- */
+/* ---- Presets (one click swaps outfit, loadout and scene) ------------------ */
 .equip-presets {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px;
-    padding: 12px;
-    background: #0c0b0a;
+    gap: 8px;
 }
 
 .preset {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     min-width: 0;
-    padding: 6px 10px 6px 6px;
+    min-height: 52px;
+    padding: 8px 12px 8px 10px;
     border: 0;
-    background: #24231f;
-    box-shadow: 0 0 0 2px #3a3934, 0 3px 0 rgba(0, 0, 0, 0.55);
-    color: rgba(255, 255, 255, 0.82);
-    font-family: var(--px-font);
-    font-size: var(--text-18);
-    line-height: 1;
+    border-radius: 12px;
+    background: var(--well);
+    color: var(--body);
+    font: inherit;
+    font-size: var(--text-14);
+    font-weight: 500;
+    line-height: 1.25;
     text-align: left;
     cursor: pointer;
-    transition: translate 0.08s steps(2, end), box-shadow 0.08s steps(2, end);
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
 .preset canvas {
     flex-shrink: 0;
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     image-rendering: pixelated;
 }
 
@@ -299,39 +333,42 @@
 }
 
 .preset:hover {
-    translate: 0 -2px;
+    background: var(--well-hover);
+    color: var(--ink);
+}
+
+.preset:active {
+    transform: scale(0.97);
 }
 
 .preset[aria-pressed="true"] {
-    background: #33322c;
-    box-shadow: 0 0 0 2px #fff, 0 3px 0 rgba(0, 0, 0, 0.55);
-    color: #fff;
+    background: var(--primary);
+    color: var(--on-primary);
 }
 
-/* ---- Side: item tooltip and bag ---- */
+/* ---- Side: item tooltip and bag ------------------------------------------ */
 .equip-side {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
-    gap: 20px;
+    gap: 24px;
     min-width: 0;
 }
 
 .equip-detail {
-    --rarity: #5c5b57;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: 18px 22px 20px;
+    gap: 18px;
+    padding: 28px;
 }
 
 .detail-body {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 14px;
 }
 
 .detail-body.is-swapping {
-    animation: detail-swap 0.18s steps(3, end);
+    animation: detail-swap 0.24s var(--ease-out);
 }
 
 @keyframes detail-swap {
@@ -341,7 +378,7 @@
 .detail-top {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
 }
 
 .detail-icon {
@@ -351,60 +388,68 @@
     flex-shrink: 0;
     width: 104px;
     height: 104px;
-    background: #0c0b0a;
-    box-shadow: 0 0 0 3px var(--rarity);
+    border-radius: 20px;
+    background: var(--rarity-tint);
 }
 
 .detail-icon canvas {
-    width: 96px;
-    height: 96px;
+    width: 80px;
+    height: 80px;
     image-rendering: pixelated;
 }
 
 .detail-name {
-    font-family: var(--px-font);
+    margin: 0;
+    font-family: var(--font-pixel);
     font-weight: 400;
-    font-size: var(--text-36);
-    line-height: 0.95;
-    color: var(--rarity);
+    font-size: var(--text-32);
+    line-height: 1;
+    color: var(--rarity-ink);
 }
 
 .detail-meta {
-    margin-top: 4px;
-    font-size: var(--text-13);
-    color: rgba(255, 255, 255, 0.7);
+    margin: 8px 0 0;
+    font-size: var(--text-14);
+    color: var(--body);
 }
 
 .detail-state {
-    margin-top: 6px;
+    margin: 4px 0 0;
     font-size: var(--text-13);
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--muted);
 }
 
 .detail-state.is-on {
-    color: #5fe08a;
+    color: var(--stat-good);
 }
 
 .detail-lines {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
     list-style: none;
-    font-family: var(--px-font);
-    font-size: var(--text-22);
-    line-height: 1.1;
-    color: #5fe08a;
+    font-family: var(--font-pixel);
+    font-size: var(--text-18);
+    line-height: 1.2;
+    color: var(--stat-good);
 }
 
 .detail-lines .is-special {
-    color: #ffd36b;
+    margin-top: 2px;
+    font-family: var(--font-sans);
+    font-size: var(--text-14);
+    font-weight: 500;
+    color: var(--stat-special);
 }
 
 .detail-text {
     max-width: 60ch;
+    margin: 0;
     font-size: var(--text-15);
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.86);
+    color: var(--body);
 }
 
 .detail-actions {
@@ -416,16 +461,20 @@
 }
 
 .detail-action {
-    padding: 6px 16px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 20px;
     border: 0;
+    border-radius: 12px;
     background: var(--rarity);
-    color: #0c0b0a;
-    font-family: var(--px-font);
-    font-size: var(--text-22);
-    line-height: 1;
-    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.55);
+    color: #151513;
+    font: inherit;
+    font-size: var(--text-15);
+    font-weight: 600;
     cursor: pointer;
-    transition: translate 0.08s steps(2, end), box-shadow 0.08s steps(2, end);
+    transition: filter 0.15s ease, transform 0.15s ease;
 }
 
 .detail-action[hidden] {
@@ -433,57 +482,72 @@
 }
 
 .detail-action:hover {
-    translate: 0 2px;
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+    filter: brightness(1.08);
+}
+
+.detail-action:active {
+    transform: scale(0.97);
 }
 
 .detail-link {
     font-size: var(--text-14);
-    color: var(--rarity);
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: underline;
     text-underline-offset: 3px;
 }
 
+.detail-link[hidden] {
+    display: none;
+}
+
 .detail-link:hover {
-    color: #fff;
+    color: var(--ink);
 }
 
 .equip-bag {
-    padding: 16px 22px 22px;
+    padding: 24px 28px 28px;
 }
 
 .bag-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
+    gap: 4px 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
 }
 
 .bag-head h3 {
-    font-family: var(--px-font);
-    font-weight: 400;
-    font-size: var(--text-28);
-    line-height: 1;
-    color: #fff;
+    margin: 0;
+    font-size: var(--text-15);
+    font-weight: 500;
+    color: var(--ink);
 }
 
 .bag-head p {
+    margin: 0;
     font-size: var(--text-13);
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--muted);
+}
+
+.bag-count {
+    font-family: var(--font-pixel);
+    color: var(--ink);
 }
 
 .bag-grid {
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px;
 }
 
 .bag-cell {
     aspect-ratio: 1;
-    box-shadow: 0 0 0 2px var(--rarity);
+    border-radius: 12px;
 }
 
-/* ---- Drag and drop ---- */
+/* ---- Drag and drop ------------------------------------------------------- */
 .equip-slot,
 .bag-cell:not(.is-empty) {
     touch-action: none;
@@ -500,34 +564,40 @@
     opacity: 0.25;
 }
 
-/* Slots the dragged item fits into pulse; the sheet or bag lights up as a drop zone */
+/* Slots the dragged item fits into light up coral: a colour no rarity uses
+   (blue is Rare, purple Epic, yellow Unique, green Legendary). The sheet or
+   bag warms up as a drop zone in the same colour. */
+.equip {
+    --drop: #ff7a59;
+}
+
+:root[data-theme='light'] .equip {
+    --drop: #d9502e;
+}
+
 .equip-slot.is-target {
-    animation: slot-pulse 0.6s steps(2, end) infinite;
+    background: color-mix(in oklab, var(--drop) 16%, var(--well));
+    box-shadow: inset 0 0 0 2px var(--drop);
 }
 
 .equip-slot.is-target.is-over {
-    animation: none;
-    box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--rarity);
+    background: color-mix(in oklab, var(--drop) 28%, var(--well));
+    box-shadow: inset 0 0 0 2px var(--drop), 0 0 0 3px var(--card), 0 0 0 5px var(--drop);
     translate: 0 -2px;
-}
-
-@keyframes slot-pulse {
-    50% { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.75); }
 }
 
 .equip-sheet.is-drop,
 .equip-bag.is-drop {
-    outline: 2px dashed rgba(255, 255, 255, 0.25);
-    outline-offset: 6px;
+    background: color-mix(in oklab, var(--drop) 5%, var(--card));
 }
 
 .equip-sheet.is-drop.is-over,
 .equip-bag.is-drop.is-over {
-    outline-color: #fff;
+    background: color-mix(in oklab, var(--drop) 11%, var(--card));
 }
 
 .equip-ghost {
-    --rarity: #fff;
+    --rarity: var(--ink);
     position: fixed;
     top: 0;
     left: 0;
@@ -537,30 +607,25 @@
     justify-content: center;
     width: 64px;
     height: 64px;
-    background: #0c0b0a;
-    box-shadow: 0 0 0 3px var(--rarity), 4px 8px 0 rgba(0, 0, 0, 0.5);
+    border-radius: 16px;
+    background: var(--rarity-tint);
+    box-shadow: inset 0 0 0 2px var(--rarity-ink), 0 16px 40px rgba(0, 0, 0, 0.28);
     pointer-events: none;
     rotate: -6deg;
 }
 
 .equip-ghost canvas {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     image-rendering: pixelated;
 }
 
 .equip-ghost.is-returning {
     rotate: 0deg;
-    transition: transform 0.18s steps(4, end), rotate 0.18s steps(4, end);
+    transition: transform 0.18s var(--ease-out), rotate 0.18s var(--ease-out);
 }
 
-/* ---- Smaller screens ---- */
-@media (max-width: 1100px) {
-    .equip {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
+/* ---- Smaller screens ----------------------------------------------------- */
 /* 6 px per pixel where the stage gets narrow */
 @media (max-width: 1280px) {
     .equip {
@@ -571,76 +636,92 @@
 
 @media (max-width: 1100px) {
     .equip {
+        grid-template-columns: minmax(0, 1fr);
         --hero-w: 308px;
         --dog-w: 210px;
     }
-}
 
-@media (max-width: 900px) {
-    .equip {
-        min-height: calc(100vh - 112px);
-        min-height: calc(100svh - 112px);
+    /* Full-width bag: two rows of twelve instead of oversized cells */
+    .bag-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 640px) {
-    .equip-sheet,
-    .equip-detail,
-    .equip-bag {
-        padding-inline: 16px;
+    .bag-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
     }
 
-    .equip-head {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .equip-head h2 {
-        font-size: var(--text-32);
-    }
-
-    /* The stage takes the full width; slots sit in rows under it */
     /* 5 px per pixel on phones */
     .equip {
         --hero-w: 220px;
         --dog-w: 150px;
+        --slot: 60px;
+        gap: 16px;
     }
 
-    .equip-doll {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "stage" "left" "right";
-        gap: 12px;
+    .equip-side {
+        gap: 16px;
     }
 
-    .equip-stage { grid-area: stage; }
-    .equip-doll [data-slots="left"] { grid-area: left; }
-    .equip-doll [data-slots="right"] { grid-area: right; }
+    .equip-sheet,
+    .equip-detail,
+    .equip-bag {
+        padding: 20px;
+        border-radius: 24px;
+    }
 
-    .equip-col {
-        flex-direction: row;
+    /* The stage takes the full width; all nine slots flow into one even
+       five-column grid under it (head, face, top, bottom, back, companion,
+       feet, right hand, left hand) */
+    .equip-figure {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 10px;
     }
 
-    .equip-slot {
-        width: 60px;
-        height: 60px;
-    }
-
-    .equip-slot-label {
-        font-size: var(--text-10);
+    .equip-doll,
+    .equip-col,
+    .equip-hands {
+        display: contents;
     }
 
     .equip-stage {
+        grid-column: 1 / -1;
+        order: -1;
         min-height: 260px;
+        margin-bottom: 4px;
+        border-radius: 16px;
+    }
+
+    .equip-slot {
+        width: auto;
+        height: auto;
+        aspect-ratio: 1;
+        border-radius: 14px;
+    }
+
+    .equip-slot-label {
+        font-size: var(--text-11);
     }
 
     .equip-presets {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .preset {
+        flex: 1 1 130px;
+    }
+
+    .detail-top {
+        gap: 14px;
     }
 
     .detail-icon {
         width: 72px;
         height: 72px;
+        border-radius: 16px;
     }
 
     .detail-icon canvas {
@@ -652,13 +733,12 @@
         font-size: var(--text-28);
     }
 
-    .bag-head {
-        flex-direction: column;
-        gap: 4px;
+    .bag-grid {
+        gap: 6px;
     }
 
-    .bag-grid {
-        gap: 7px;
+    .bag-cell {
+        border-radius: 9px;
     }
 }
 
@@ -668,10 +748,5 @@
     .preset,
     .detail-action {
         transition: none;
-    }
-
-    .equip-slot.is-target {
-        animation: none;
-        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.75);
     }
 }

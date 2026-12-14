@@ -1,126 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-theme-lock>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000c19">
     <title>Robinhood Mirror — Case Study | Jonathan Chiang</title>
     <link rel="canonical" href="https://jonathanchiang.com/robinhood">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=6">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=6">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=6">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Parkinsans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=DotGothic16&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="preload" href="assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Summary / Full story: pick the version before first paint (cs-nav.js) -->
+    <script>
+        (function () {
+            var q = location.search, m = /[?&]full\b/.test(q) ? 'full' : /[?&]summary\b/.test(q) ? 'summary' : null;
+            if (!m) { try { m = localStorage.getItem('jc-cs-depth'); } catch (e) {} }
+            document.documentElement.setAttribute('data-depth', m === 'full' ? 'full' : 'summary');
+        })();
+    </script>
 
     <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="cs-nav.css">
     <link rel="stylesheet" href="robinhood.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hackernoon/pixel-icon-library@1.1.0/fonts/iconfont.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap">
-    <link rel="stylesheet" href="pixel-theme.css">
 </head>
 <body>
-    <!-- White cover — visible from first paint to prevent flash between pages -->
-    <div class="page-transition-cover"></div>
+    <a class="skip-link" href="#top">Skip to the case study</a>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <a href="/" class="nav-logo">
-            <img src="assets/logo-keycap.svg" alt="JC" />
-        </a>
-        <div class="nav-links cs-nav-links">
-            <a href="#background" class="nav-link">Background</a>
-            <a href="#research" class="nav-link">Research</a>
-            <a href="#problem" class="nav-link">Problem</a>
-            <a href="#features" class="nav-link">Features</a>
-            <a href="#edge-cases" class="nav-link">Edge Cases</a>
-            <a href="#impact" class="nav-link">Impact</a>
-            <a href="#postscript" class="nav-link">Postscript</a>
-        </div>
-        <button class="hamburger" aria-label="Menu">
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-        </button>
-    </nav>
+    <div class="site-header-bar">
+        <div class="wrap">
+            <header class="site-header">
+                <a href="/" class="site-logo" aria-label="Jonathan Chiang, home">
+                    <svg viewBox="0 0 14 12" shape-rendering="crispEdges" aria-hidden="true">
+                        <path class="logo-glyph" d="M3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1z"/>
+                        <path class="logo-led" d="M4 0h1v1h-1zM5 0h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1z"/>
+                    </svg>
+                    <span class="logo-name">Jonathan Chiang</span>
+                </a>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu">
-        <a href="/" class="mobile-menu-link active">UX/UI</a>
-        <a href="/motion" class="mobile-menu-link">Motion</a>
-        <a href="/vibes" class="mobile-menu-link">Vibes</a>
-        <a href="/about" class="mobile-menu-link">About</a>
-        <a href="/visitors" class="mobile-menu-link">Visitors</a>
+                <nav class="site-nav cs-nav-links" aria-label="Sections">
+                    <a href="#background" class="nav-link">Background</a>
+                    <a href="#research" class="nav-link">Research</a>
+                    <a href="#problem" class="nav-link">Problem</a>
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#edge-cases" class="nav-link">Edge Cases</a>
+                    <a href="#impact" class="nav-link">Impact</a>
+                    <a href="#postscript" class="nav-link">Postscript</a>
+                </nav>
 
-        <div class="mobile-menu-socials">
-            <a href="https://www.linkedin.com/in/jmchiang5/" target="_blank" rel="noopener noreferrer" class="mobile-menu-social" aria-label="LinkedIn">
-                <i class="hn hn-linkedin"></i>
-            </a>
-            <a href="https://github.com/jmchiang1" target="_blank" rel="noopener noreferrer" class="mobile-menu-social" aria-label="GitHub">
-                <i class="hn hn-github"></i>
-            </a>
-            <a href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" class="mobile-menu-social" aria-label="Resume">
-                <i class="hn hn-notebook"></i>
-            </a>
+                <div class="site-actions">
+                    <a class="pill-btn" href="/">All work</a>
+                    <a class="icon-btn" href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume, PDF (opens in a new tab)" data-tip="Resume"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></a>
+                </div>
+            </header>
         </div>
     </div>
 
-    <!-- Back to top button -->
     <a href="#top" class="back-to-top" aria-label="Back to top">
-        <i class="hn hn-arrow-up" aria-hidden="true" style="font-size:20px"></i>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
 
     <main id="top" class="case-study">
-        <!-- Header -->
-        <section class="cs-header">
-            <div class="cs-header-text">
-                <p class="cs-label">Robinhood Mirror | Feature Add Concept</p>
-                <h1 class="cs-title">Introducing Public Profiles and Mirror Trading to help young investors build financial expertise and confidence</h1>
+        <!-- ===================== HERO =====================
+             2026-12-14: the project's name and what it is, with the facts row
+             in the same first screen (was a long headline, a full-width
+             mockup, then an overview grid below it). -->
+        <section class="cs-header rh-hero">
+            <!-- Picture first, in a card on the project's gradient; then the name
+                 (left) and what it is (right); then the facts row. 2026-12-14 -->
+            <div class="cs-hero-card robinhood-hero-card">
+                <div class="cs-hero-image rh-hero-media">
+                                    <img src="assets/robinhood/hero-mockup.jpg" alt="Robinhood Mirror app mockup: an investor's public profile on an iPhone">
+                                </div>
             </div>
+            <div class="cs-hero-intro">
+                <h1 class="cs-title rh-hero-title">Robinhood Mirror</h1>
+                <div class="cs-hero-about">
+                    <p class="rh-hero-sub">A feature concept for the Robinhood investing app, not a shipped Robinhood product. It adds personalized onboarding, public investor profiles and mirror trading, so first-time investors can learn from experienced ones and copy their trades with limits on allocation and risk.</p>
+                </div>
+            </div>
+            <div class="rh-meta">
+                            <div class="rh-meta-item">
+                                <p class="rh-meta-k">Role</p>
+                                <p class="rh-meta-v">UX Research<br>UX/UI Design</p>
+                            </div>
+                            <div class="rh-meta-item">
+                                <p class="rh-meta-k">Timeline</p>
+                                <p class="rh-meta-v">Fall 2024</p>
+                            </div>
+                            <div class="rh-meta-item">
+                                <p class="rh-meta-k">Research</p>
+                                <p class="rh-meta-v">Interviews with 20 investors<br>3 personas</p>
+                            </div>
+                            <div class="rh-meta-item">
+                                <p class="rh-meta-k">Status</p>
+                                <p class="rh-meta-v">Concept, not shipped</p>
+                            </div>
+                        </div>
+        </section>
 
-            <div class="cs-hero-image">
-                <img src="assets/robinhood/hero-mockup.jpg" alt="Robinhood Mirror app mockup">
-            </div>
-
-            <div class="cs-meta-grid">
-                <div class="cs-meta-overview">
-                    <p class="cs-label">Project Overview</p>
-                    <p>Robinhood Mirror is an expansion of the Robinhood investing platform, designed to empower users with personalized onboarding, investor discovery, and Copy Trading features.</p>
+        <!-- ===================== OVERVIEW =====================
+             2026-12-14: the project in four full-width rows (was a 2x2
+             at-a-glance grid); shared .cs-tldr layout in cs-nav.css. -->
+        <section id="overview" class="cs-section">
+            <div class="cs-tldr">
+                <div class="cs-tldr-row">
+                    <p class="cs-tldr-k">The problem</p>
+                    <p class="cs-tldr-v">Many Robinhood users feel overwhelmed and isolated when they invest for the first time. Without mentorship, young investors lean on friends and social media, and can’t tell whose advice to trust.</p>
                 </div>
-                <div class="cs-meta-role">
-                    <p class="cs-label">Role</p>
-                    <p>UX Research</p>
-                    <p>UX/UI Design</p>
+                <div class="cs-tldr-row">
+                    <p class="cs-tldr-k">My role</p>
+                    <p class="cs-tldr-v">UX research and UX/UI design: interviews with 20 investors of every level, three personas, then the flows, screens, edge cases and success metrics.</p>
                 </div>
-                <div class="cs-meta-problem">
-                    <p class="cs-label">Problem</p>
-                    <p>Many Robinhood users feel overwhelmed and isolated when making investment decisions, especially for the first time.</p>
+                <div class="cs-tldr-row">
+                    <p class="cs-tldr-k">Key decisions</p>
+                    <p class="cs-tldr-v">Onboarding questions that build each user an investor profile, and discovery sorted by strategy and goals. Automatic mirroring, with allocation and stop-loss settings as the safeguards. Investors choose what their public profile shows.</p>
                 </div>
-                <div class="cs-meta-solution">
-                    <p class="cs-label">Solution</p>
-                    <p>Add more transparency to encourage young investors to learn investing strategies and grow in their investing career</p>
-                </div>
-                <div class="cs-meta-timeline">
-                    <p class="cs-label">Timeline</p>
-                    <p>Fall 2024</p>
+                <div class="cs-tldr-row">
+                    <p class="cs-tldr-k">Outcome</p>
+                    <p class="cs-tldr-v">A concept, not shipped: onboarding, discovery and mirroring flows, three edge cases and six metrics to measure it. In March 2026 Robinhood launched Robinhood Social, aimed at the same problem.</p>
                 </div>
             </div>
+            <!-- Where the overview ends and the work begins -->
+            <div class="cs-work-divider" role="separator"><span>The work</span></div>
         </section>
 
 
         <!-- Background -->
-        <section id="background" class="cs-section">
-            <div class="cs-two-col">
-                <p class="cs-sidebar-label">Background</p>
-                <div class="cs-content">
-                    <p class="cs-subtitle">What is Robinhood?</p>
-                    <p>Robinhood is an online banking financial services platform that aims to provide everyone with access to the financial markets, not just the wealthy.</p>
-                    <p>They helped pioneer and popularize commission-free trading, low minimum account balances, and fractional shares trading.</p>
-                </div>
+        <section id="background" class="cs-section" data-full>
+            <div class="rh-head">
+                <p class="rh-eyebrow"><span class="rh-idx" data-num></span> Background</p>
+                <h2 class="rh-h2">Robinhood opened the markets to everyone, not just the wealthy.</h2>
+                <p class="rh-lead">Robinhood is an online financial services platform that aims to give everyone access to the financial markets, not just the wealthy. It helped pioneer and popularize commission-free trading, low minimum account balances and fractional shares, and younger investors now make up the majority of its users.</p>
             </div>
             <div class="cs-bg-screens">
                 <div class="cs-bg-phone">
@@ -140,12 +160,10 @@
 
         <!-- Research -->
         <section id="research" class="cs-section">
-            <div class="cs-two-col">
-                <p class="cs-sidebar-label cs-label">Research</p>
-                <div class="cs-content">
-                    <p class="cs-subtitle">Investors can be bucketed into 3 main categories</p>
-                    <p>Based on interviews from 20 investors of all styles and levels, I grouped them into 3 distinct personas and investing experiences, then uncovered the following problems regarding investing habits and knowledge.</p>
-                </div>
+            <div class="rh-head">
+                <p class="rh-eyebrow"><span class="rh-idx" data-num></span> Research</p>
+                <h2 class="rh-h2">Investors fell into three groups, with one problem in common: knowing whom to trust.</h2>
+                <p class="rh-lead">I interviewed 20 investors of every style and level and grouped them into three personas by experience: beginner (0–3 years), intermediate (3–5) and advanced (5+). The same problems came up across all three. People couldn’t judge the credibility of the investors they followed online, wanted social insight without giving up their privacy, and, as beginners, had no examples of a balanced long-term portfolio to learn from.</p>
             </div>
 
             <!-- Persona Cards -->
@@ -196,12 +214,10 @@
 
         <!-- Problem -->
         <section id="problem" class="cs-section">
-            <div class="cs-two-col">
-                <p class="cs-sidebar-label cs-label">Problem</p>
-                <div class="cs-content">
-                    <p class="cs-subtitle">Young investors simply lack the financial knowledge to invest properly</p>
-                    <p>Many Robinhood users feel overwhelmed and isolated when making investment decisions. Without mentorship or clear guidance, younger investors, who make up the majority of Robinhood's user base, often rely on informal sources like friends or social media, leading to inconsistent strategies and low confidence.</p>
-                </div>
+            <div class="rh-head">
+                <p class="rh-eyebrow"><span class="rh-idx" data-num></span> Problem</p>
+                <h2 class="rh-h2">Young investors lack the knowledge and mentorship to invest with confidence.</h2>
+                <p class="rh-lead">Many Robinhood users feel overwhelmed and isolated when they make investment decisions. Without mentorship or clear guidance, younger investors, who make up the majority of Robinhood’s user base, rely on friends and social media instead, which leads to inconsistent strategies and low confidence.</p>
             </div>
             <div class="cs-stat-callout">
                 <p class="cs-stat-prefix">with over</p>
@@ -223,7 +239,11 @@
 
         <!-- Solution Overview / Features -->
         <section id="features" class="cs-section">
-            <p class="cs-sidebar-label cs-label">Solution Overview</p>
+            <div class="rh-head">
+                <p class="rh-eyebrow"><span class="rh-idx" data-num></span> Solution</p>
+                <h2 class="rh-h2">Mirror lets beginners find an investor who fits them and copy their trades, within limits.</h2>
+                <p class="rh-lead">The concept adds three flows to the Robinhood app. Onboarding questions build each user an investor profile, discovery sorts experienced investors by strategy and financial goals, and mirroring copies an investor’s trades automatically while the user keeps control of allocation and risk.</p>
+            </div>
 
             <!-- Feature 1: Onboarding -->
             <div class="cs-feature-row">
@@ -267,7 +287,11 @@
 
         <!-- Edge Cases -->
         <section id="edge-cases" class="cs-section">
-            <p class="cs-sidebar-label cs-label">Edge Cases</p>
+            <div class="rh-head">
+                <p class="rh-eyebrow"><span class="rh-idx" data-num></span> Edge Cases</p>
+                <h2 class="rh-h2">Skipped onboarding, private profiles and complete beginners each get their own path.</h2>
+                <p class="rh-lead">I designed for the moments where the main flow breaks down. Users who skip onboarding see a reminder on the home page, investors choose exactly what their public profile shows, and anyone whose answers mark them as a complete beginner goes to a separate Beginner Resource Hub.</p>
+            </div>
 
             <!-- Edge Case 1 -->
             <div class="cs-edge-row">
@@ -304,8 +328,12 @@
         </section>
 
         <!-- Business Impact -->
-        <section id="impact" class="cs-section">
-            <p class="cs-sidebar-label cs-label">Business Impact</p>
+        <section id="impact" class="cs-section" data-full>
+            <div class="rh-head">
+                <p class="rh-eyebrow"><span class="rh-idx" data-num></span> Business Impact</p>
+                <h2 class="rh-h2">Six metrics would show whether Mirror works.</h2>
+                <p class="rh-lead">Mirror is a concept, so instead of results I defined how to measure it. Three metrics follow discovery: how many users complete onboarding, how many then follow an investor, and how long they spend in the directory. Three follow mirroring itself: how many turn it on, how much capital they allocate, and how often they customize stop-loss and risk settings.</p>
+            </div>
             <div class="cs-impact-row">
                 <div class="cs-card cs-impact-card">
                     <img src="assets/robinhood/icon-check.svg" alt="" class="cs-impact-icon">
@@ -344,15 +372,13 @@
 
         <!-- Postscript — Robinhood shipped its own version -->
         <section id="postscript" class="cs-section">
-            <div class="cs-two-col">
-                <p class="cs-sidebar-label cs-label">Postscript</p>
-                <div class="cs-content">
-                    <p class="cs-subtitle">In March 2026, Robinhood launched Robinhood Social</p>
-                    <p>About a year and a half after I designed Mirror, Robinhood <a class="cs-link" href="https://robinhood.com/us/en/newsroom/robinhood-social-beta" target="_blank" rel="noopener noreferrer">announced Robinhood Social</a> at HOOD Summit: verified public profiles, followable traders, and trading straight from the feed. It goes after the same problem my research found. People want to learn from other investors, but they can't tell who to trust.</p>
-                </div>
+            <div class="rh-head">
+                <p class="rh-eyebrow"><span class="rh-idx" data-num></span> Postscript</p>
+                <h2 class="rh-h2">In March 2026, Robinhood launched Robinhood Social to solve the same problem.</h2>
+                <p class="rh-lead">About a year and a half after I designed Mirror, Robinhood <a class="cs-link" href="https://robinhood.com/us/en/newsroom/robinhood-social-beta" target="_blank" rel="noopener noreferrer">announced Robinhood Social</a> at HOOD Summit: verified public profiles, followable traders, and trading straight from the feed. It goes after the same problem my research found. People want to learn from other investors, but they can’t tell who to trust.</p>
             </div>
 
-            <div class="cs-card cs-compare">
+            <div class="cs-card cs-compare" data-full>
                 <table class="cs-compare-table">
                     <thead>
                         <tr>
@@ -391,12 +417,9 @@
                 </table>
             </div>
 
-            <div class="cs-two-col">
-                <p class="cs-sidebar-label" aria-hidden="true"></p>
-                <div class="cs-content">
-                    <p class="cs-subtitle">Where the two designs differ</p>
-                    <p>The biggest difference is automation. Robinhood Social keeps copying manual, a choice reporters have connected to regulators' caution around copy trading. Mirror automates it, with allocation caps and stop-loss settings as the safeguards. The audiences also differ: Social started with Robinhood's most active traders, while Mirror was designed for beginners who don't yet know whom to follow.</p>
-                </div>
+            <div class="rh-note">
+                <h3 class="rh-h3">Where the two designs differ</h3>
+                <p>The biggest difference is automation. Robinhood Social keeps copying manual, a choice reporters have connected to regulators' caution around copy trading. Mirror automates it, with allocation caps and stop-loss settings as the safeguards. The audiences also differ: Social started with Robinhood's most active traders, while Mirror was designed for beginners who don't yet know whom to follow.</p>
             </div>
         </section>
     </main>
@@ -406,37 +429,53 @@
         <h2 class="cs-next-heading">More case studies</h2>
         <div class="cs-next-grid">
             <a class="cs-next-card" href="/reveal">
-                <video class="cs-next-thumb" data-autoplay muted loop playsinline preload="metadata" poster="assets/reveal-mockup.png" aria-label="Reveal case study">
-                    <source src="assets/Reveal-animation.mp4" type="video/mp4">
-                </video>
+                <div class="cs-next-media">
+                    <video class="cs-next-thumb" data-autoplay muted loop playsinline preload="metadata" poster="assets/reveal-mockup.png" aria-label="Reveal case study">
+                        <source src="assets/Reveal-animation.mp4" type="video/mp4">
+                    </video>
+                </div>
                 <div class="cs-next-info">
                     <span class="cs-next-tags">Motion Design · AR/VR · 2024</span>
-                    <h3 class="cs-next-name">Reveal <span class="cs-next-arrow" aria-hidden="true">→</span></h3>
+                    <h3 class="cs-next-name">Reveal <span class="cs-next-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h3>
                 </div>
             </a>
             <a class="cs-next-card cs-next-card--nocta" href="/nocta">
-                <div class="nocta-bokeh nocta-bokeh--back" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                </div>
-                <div class="nocta-device">
-                    <div class="nocta-screen">
-                        <video class="nocta-video" data-autoplay loop muted playsinline preload="metadata" poster="assets/nocta/v2/flow-week-poster.jpg" aria-label="Nocta app">
-                            <source src="assets/nocta/v2/flow-week.mp4" type="video/mp4">
-                        </video>
+                <div class="cs-next-media">
+                    <div class="nocta-bokeh nocta-bokeh--back" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                     </div>
-                    <span class="nocta-island" aria-hidden="true"></span>
-                </div>
-                <div class="nocta-bokeh nocta-bokeh--front" aria-hidden="true">
-                    <span></span><span></span><span></span>
+                    <div class="nocta-device">
+                        <div class="nocta-screen">
+                            <video class="nocta-video" data-autoplay loop muted playsinline preload="metadata" poster="assets/nocta/v2/flow-week-poster.jpg" aria-label="Nocta app">
+                                <source src="assets/nocta/v2/flow-week.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <span class="nocta-island" aria-hidden="true"></span>
+                    </div>
+                    <div class="nocta-bokeh nocta-bokeh--front" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
                 </div>
                 <div class="cs-next-info">
                     <span class="cs-next-tags">0-1 Design · Health · 2025</span>
-                    <h3 class="cs-next-name">Nocta <span class="cs-next-arrow" aria-hidden="true">→</span></h3>
+                    <h3 class="cs-next-name">Nocta <span class="cs-next-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h3>
                 </div>
             </a>
         </div>
     </footer>
-    <script src="transitions.js"></script>
+    <div class="wrap">
+        <footer class="site-footer">
+            <span>Jonathan Chiang · Product Designer &amp; Design Engineer · Open to full-time roles</span>
+            <nav aria-label="Elsewhere">
+                <a href="https://www.linkedin.com/in/jmchiang5/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/jmchiang1" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+            </nav>
+        </footer>
+    </div>
+    <!-- Smooth scroll (Lenis, MIT) -->
+    <script src="assets/vendor/lenis.min.js"></script>
+    <script src="site.js"></script>
     <script src="robinhood.js"></script>
     <script src="cs-nav.js"></script>
     <script src="video-budget.js"></script>

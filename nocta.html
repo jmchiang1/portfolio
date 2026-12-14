@@ -1,128 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-theme-lock>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#060912">
     <title>Nocta — Case Study | Jonathan Chiang</title>
     <link rel="canonical" href="https://jonathanchiang.com/nocta">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=6">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=6">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=6">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Parkinsans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Jost:wght@300;400&family=Figtree:wght@400;600&family=DotGothic16&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Jost:wght@300;400&family=Figtree:wght@400;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="preload" href="assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Summary / Full story: pick the version before first paint (cs-nav.js) -->
+    <script>
+        (function () {
+            var q = location.search, m = /[?&]full\b/.test(q) ? 'full' : /[?&]summary\b/.test(q) ? 'summary' : null;
+            if (!m) { try { m = localStorage.getItem('jc-cs-depth'); } catch (e) {} }
+            document.documentElement.setAttribute('data-depth', m === 'full' ? 'full' : 'summary');
+        })();
+    </script>
 
     <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="cs-nav.css">
     <link rel="stylesheet" href="nocta.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hackernoon/pixel-icon-library@1.1.0/fonts/iconfont.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap">
-    <link rel="stylesheet" href="pixel-theme.css">
 </head>
 <body>
-    <div class="page-transition-cover"></div>
+    <a class="skip-link" href="#top">Skip to the case study</a>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <a href="/" class="nav-logo">
-            <!-- Geometric JC monogram (the site's new logo) -->
-            <svg class="nav-logo-svg" width="44" height="44" viewBox="0 0 22 22" shape-rendering="crispEdges" style="display:block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JC"><path fill="#fafaf7" d="M1 1h20v1h-20zM1 2h1v1h-1zM20 2h1v1h-1zM1 3h20v1h-20zM1 4h20v1h-20zM1 5h20v1h-20zM1 6h4v1h-4zM8 6h2v1h-2zM13 6h8v1h-8zM1 7h5v1h-5zM7 7h2v1h-2zM10 7h3v1h-3zM14 7h7v1h-7zM1 8h5v1h-5zM7 8h2v1h-2zM10 8h11v1h-11zM1 9h5v1h-5zM7 9h2v1h-2zM10 9h11v1h-11zM1 10h2v1h-2zM4 10h2v1h-2zM7 10h2v1h-2zM10 10h11v1h-11zM1 11h2v1h-2zM4 11h2v1h-2zM7 11h2v1h-2zM10 11h3v1h-3zM14 11h7v1h-7zM1 12h3v1h-3zM6 12h4v1h-4zM13 12h8v1h-8zM1 13h20v1h-20zM1 14h20v1h-20zM1 15h20v1h-20zM1 16h20v1h-20zM1 17h20v1h-20zM1 18h20v1h-20z"/><path fill="#c3bfb6" d="M0 2h1v1h-1zM21 2h1v1h-1zM0 3h1v1h-1zM21 3h1v1h-1zM0 4h1v1h-1zM21 4h1v1h-1zM0 5h1v1h-1zM21 5h1v1h-1zM0 6h1v1h-1zM21 6h1v1h-1zM0 7h1v1h-1zM21 7h1v1h-1zM0 8h1v1h-1zM21 8h1v1h-1zM0 9h1v1h-1zM21 9h1v1h-1zM0 10h1v1h-1zM21 10h1v1h-1zM0 11h1v1h-1zM21 11h1v1h-1zM0 12h1v1h-1zM21 12h1v1h-1zM0 13h1v1h-1zM21 13h1v1h-1zM0 14h1v1h-1zM21 14h1v1h-1zM0 15h1v1h-1zM21 15h1v1h-1zM0 16h1v1h-1zM21 16h1v1h-1zM0 17h1v1h-1zM21 17h1v1h-1zM0 18h1v1h-1zM21 18h1v1h-1zM0 19h22v1h-22zM0 20h22v1h-22zM1 21h20v1h-20z"/><path fill="#ffffff" d="M2 2h18v1h-18z"/><path fill="#161514" d="M5 6h3v1h-3zM10 6h3v1h-3zM6 7h1v1h-1zM9 7h1v1h-1zM13 7h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM4 12h2v1h-2zM10 12h3v1h-3z"/><rect class="logo-led" x="16" y="5" width="3" height="3" fill="#1180f9"/></svg>
-        </a>
-        <div class="nav-links cs-nav-links">
-            <a href="#problem" class="nav-link">Problem</a>
-            <a href="#research" class="nav-link">Research</a>
-            <a href="#brand" class="nav-link">Brand</a>
-            <a href="#features" class="nav-link">Features</a>
-            <a href="#beta" class="nav-link">Beta</a>
-            <a href="#learnings" class="nav-link">Learnings</a>
-        </div>
-        <button class="hamburger" aria-label="Menu">
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-        </button>
-    </nav>
+    <div class="site-header-bar">
+        <div class="wrap">
+            <header class="site-header">
+                <a href="/" class="site-logo" aria-label="Jonathan Chiang, home">
+                    <svg viewBox="0 0 14 12" shape-rendering="crispEdges" aria-hidden="true">
+                        <path class="logo-glyph" d="M3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1z"/>
+                        <path class="logo-led" d="M4 0h1v1h-1zM5 0h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1z"/>
+                    </svg>
+                    <span class="logo-name">Jonathan Chiang</span>
+                </a>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu">
-        <a href="/" class="mobile-menu-link active">UX/UI</a>
-        <a href="/motion" class="mobile-menu-link">Motion</a>
-        <a href="/vibes" class="mobile-menu-link">Vibes</a>
-        <a href="/about" class="mobile-menu-link">About</a>
-        <a href="/visitors" class="mobile-menu-link">Visitors</a>
+                <nav class="site-nav cs-nav-links" aria-label="Sections">
+                    <a href="#research" class="nav-link">Research</a>
+                    <a href="#problem" class="nav-link">Problem</a>
+                    <a href="#brand" class="nav-link">Brand</a>
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#beta" class="nav-link">Beta</a>
+                    <a href="#learnings" class="nav-link">Learnings</a>
+                </nav>
 
-        <div class="mobile-menu-socials">
-            <a href="https://www.linkedin.com/in/jmchiang5/" target="_blank" rel="noopener noreferrer" class="mobile-menu-social" aria-label="LinkedIn">
-                <i class="hn hn-linkedin"></i>
-            </a>
-            <a href="https://github.com/jmchiang1" target="_blank" rel="noopener noreferrer" class="mobile-menu-social" aria-label="GitHub">
-                <i class="hn hn-github"></i>
-            </a>
-            <a href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" class="mobile-menu-social" aria-label="Resume">
-                <i class="hn hn-notebook"></i>
-            </a>
+                <div class="site-actions">
+                    <a class="pill-btn" href="/">All work</a>
+                    <a class="icon-btn" href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume, PDF (opens in a new tab)" data-tip="Resume"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></a>
+                </div>
+            </header>
         </div>
     </div>
 
     <a href="#top" class="back-to-top" aria-label="Back to top">
-        <i class="hn hn-arrow-up" aria-hidden="true" style="font-size:20px"></i>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
 
     <main id="top" class="case-study">
 
-        <!-- ===================== HERO ===================== -->
+        <!-- ===================== HERO =====================
+             2026-12-14: name + what it is, then role/timeline/stack/platform in
+             the same first screen (was a full-screen motto with the facts a
+             section below). -->
         <section class="cs-header nx-hero">
-            <div class="nx-wrap nx-hero-inner">
-                <div class="nx-hero-copy">
-                    <p class="nx-eyebrow">Nocta <span class="nx-idx">/ AI CPAP Companion</span></p>
-                    <h1 class="nx-hero-title">Sleep better,<br><em>knowingly.</em></h1>
-                    <p class="nx-hero-sub">Nocta reads a CPAP machine's overnight data and writes one honest, plain-language story — what happened, what likely caused it, and the single next thing to try.</p>
-                    <div class="nx-hero-cta">
-                        <a href="https://www.noctaapp.com/" target="_blank" rel="noopener" class="nx-btn nx-btn-peach">Try Nocta <i class="hn hn-external-link"></i></a>
-                        <a href="https://apps.apple.com/us/app/nocta-cpap-companion/id6836190000" target="_blank" rel="noopener" class="nx-store"><img src="assets/nocta/brand/app-store-badge.svg" alt="Download on the App Store"></a>
+            <div class="nx-wrap">
+                <!-- Picture first, in a card on the project's gradient; then the name
+                     (left) and what it is (right); then the facts row. 2026-12-14 -->
+                <div class="cs-hero-card nocta-hero-card">
+                    <div class="nocta-hero-row">
+                        <div class="nx-device"><video src="assets/nocta/v6/flow-trends.mp4" poster="assets/nocta/v6/poster-trends.jpg" aria-label="Trends: patterns over 7, 30 or 90 nights" autoplay muted loop playsinline preload="metadata"></video></div>
+                        <div class="nx-device"><video src="assets/nocta/v6/flow-horizon.mp4" poster="assets/nocta/v6/poster-horizon.jpg" aria-label="Tonight: the night's headline and its horizon, over a painted night sky" autoplay muted loop playsinline preload="metadata"></video></div>
+                        <div class="nx-device"><video src="assets/nocta/v6/flow-compliance.mp4" poster="assets/nocta/v6/poster-compliance.jpg" aria-label="Therapy: the 90-day compliance calendar and the plan behind it" autoplay muted loop playsinline preload="metadata"></video></div>
                     </div>
                 </div>
-                <div class="nx-hero-phones">
-                    <div class="nx-device"><video src="assets/nocta/v6/flow-compliance.mp4" poster="assets/nocta/v6/poster-compliance.jpg" aria-label="Therapy: the 90-day compliance calendar and the plan behind it" autoplay muted loop playsinline preload="metadata"></video></div>
-                    <div class="nx-device"><video src="assets/nocta/v6/flow-horizon.mp4" poster="assets/nocta/v6/poster-horizon.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+                <div class="cs-hero-intro">
+                    <h1 class="nx-hero-title">Nocta</h1>
+                    <div class="cs-hero-about">
+                        <p class="nx-hero-sub">A CPAP companion app for people with sleep apnea. Nocta reads the overnight data a CPAP machine saves to its SD card and explains each night in plain language: what happened, what likely caused it, and one thing to try tonight.</p>
+                        <div class="nx-hero-cta">
+                                                <a href="https://www.noctaapp.com/" target="_blank" rel="noopener" class="nx-btn nx-btn-peach">Try Nocta <i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></i></a>
+                                                <a href="https://apps.apple.com/us/app/nocta-cpap-companion/id6836190000" target="_blank" rel="noopener" class="nx-store"><img src="assets/nocta/brand/app-store-badge.svg" alt="Download on the App Store"></a>
+                                            </div>
+                    </div>
                 </div>
+                <div class="nx-meta nx-stagger">
+                                    <div class="nx-meta-item">
+                                        <p class="nx-meta-k">Role</p>
+                                        <p class="nx-meta-v">Solo: UX Research<br>UX/UI &amp; Brand Design<br>Fullstack Development</p>
+                                    </div>
+                                    <div class="nx-meta-item">
+                                        <p class="nx-meta-k">Timeline</p>
+                                        <p class="nx-meta-v">Capstone · Spring 2025<br>Redesign &amp; build · Fall 2026<br>On the App Store · Dec 2026</p>
+                                    </div>
+                                    <div class="nx-meta-item">
+                                        <p class="nx-meta-k">Stack</p>
+                                        <p class="nx-meta-v">React + Vite · Chart.js<br>Supabase · PostHog<br>Vercel · Capacitor (iOS)</p>
+                                    </div>
+                                    <div class="nx-meta-item">
+                                        <p class="nx-meta-k">Discipline</p>
+                                        <p class="nx-meta-v">Product Design<br>AI UX &amp; Safety<br>Data Visualization</p>
+                                    </div>
+                                </div>
             </div>
-            <div class="nx-scroll-cue"><span>Scroll</span></div>
         </section>
 
-        <!-- ===================== META ===================== -->
-        <section class="cs-section nx-tight">
+        <!-- ===================== IMPACT =====================
+             The headline numbers (PostHog, www.noctaapp.com + the iOS app,
+             Oct 25 – Dec 13 2026, test accounts excluded, opted-in people only) -->
+        <section id="impact" class="cs-section">
             <div class="nx-wrap">
-                <div class="nx-meta nx-stagger">
-                    <div class="nx-meta-item">
-                        <p class="nx-meta-k">Role</p>
-                        <p class="nx-meta-v">Solo: UX Research<br>UX/UI &amp; Brand Design<br>Fullstack Development</p>
-                    </div>
-                    <div class="nx-meta-item">
-                        <p class="nx-meta-k">Timeline</p>
-                        <p class="nx-meta-v">Capstone · Spring 2025<br>Redesign &amp; build · Fall 2026<br>On the App Store · Dec 2026</p>
-                    </div>
-                    <div class="nx-meta-item">
-                        <p class="nx-meta-k">Stack</p>
-                        <p class="nx-meta-v">React + Vite · Chart.js<br>Supabase · PostHog<br>Vercel · Capacitor (iOS)</p>
-                    </div>
-                    <div class="nx-meta-item">
-                        <p class="nx-meta-k">Discipline</p>
-                        <p class="nx-meta-v">Product Design<br>AI UX &amp; Safety<br>Data Visualization</p>
+                <div class="cs-impact">
+                    <p class="nx-eyebrow">Impact</p>
+                    <div class="cs-impact-grid nx-stagger">
+                        <div class="cs-impact-card" data-chart="dots" data-count="210"><b>210</b><span>People used Nocta</span></div>
+                        <div class="cs-impact-card" data-chart="ring" data-value="27" data-of="210" data-note="of 210 people"><b>27</b><span>Imported their own SD card</span></div>
+                        <div class="cs-impact-card" data-chart="squares" data-count="5850" data-per="50" data-unit="nights"><b>5,850</b><span>Nights imported</span></div>
+                        <div class="cs-impact-card" data-chart="timeline" data-steps="Capstone|Rebuild|App Store"><b>Dec 2026</b><span>Live on the App Store</span></div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- ===================== OVERVIEW =====================
+             The project in three answers, one full-width row each -->
+        <section id="overview" class="cs-section">
+            <div class="nx-wrap">
+                <div class="cs-tldr nx-stagger">
+                    <div class="cs-tldr-row">
+                        <p class="cs-tldr-k">The problem</p>
+                        <p class="cs-tldr-v">Most people who quit CPAP do it in their first month. Their apps show either raw charts or a single score, so nobody tells them what went wrong last night or what to change.</p>
+                    </div>
+                    <div class="cs-tldr-row">
+                        <p class="cs-tldr-k">My role</p>
+                        <p class="cs-tldr-v">Solo, end to end: a survey of 14 CPAP users and 6 interviews, the UX/UI and brand, then the full-stack build and the App Store release.</p>
+                    </div>
+                    <div class="cs-tldr-row">
+                        <p class="cs-tldr-k">Key decisions</p>
+                        <p class="cs-tldr-v">One verdict and one suggestion per night instead of a dashboard. Rules that can be read and tested instead of free-form AI. Encryption everywhere once beta testers raised privacy.</p>
+                    </div>
+                </div>
+                <!-- Where the overview ends and the work begins -->
+                <div class="cs-work-divider" role="separator"><span>The work</span></div>
             </div>
         </section>
 
         <!-- ===================== BACKGROUND (one band) =====================
              Condensed 2026-11-03 from three primers (condition, device, stakes)
              to the three facts the story needs. -->
-        <section id="background" class="cs-section">
+        <section id="background" class="cs-section" data-full>
             <div class="nx-wrap">
+                <div class="nx-head">
+                    <p class="nx-eyebrow">Background</p>
+                    <h2 class="nx-h2">Sleep apnea is common, and its treatment is hard to stick with.</h2>
+                    <p class="nx-lead">Sleep apnea stops and starts a person’s breathing through the night, sometimes hundreds of times. The standard treatment is CPAP: a bedside machine that holds the airway open with steady air through a mask, and logs every breath to an SD card. Insurers keep paying for it only if people wear it at least 4 hours a night on 70% of nights in their first 30 days, so that first month decides a lot.</p>
+                </div>
                 <div class="nx-band nx-stagger">
                     <div class="nx-band-cell">
                         <p class="nx-primer-k">01 · The condition</p>
@@ -154,8 +197,9 @@
         <section id="research" class="cs-section">
             <div class="nx-wrap">
                 <div class="nx-head">
-                    <p class="nx-eyebrow"><span class="nx-idx">01</span> Desk Research</p>
+                    <p class="nx-eyebrow"><span class="nx-idx" data-num></span> Desk Research</p>
                     <h2 class="nx-h2">Whether people stick with CPAP <em>is mostly decided in their first month.</em></h2>
+                    <p class="nx-lead">Desk research on sleep apnea and CPAP adherence showed how big the problem is and where it breaks down. Around a billion people are affected worldwide, yet fewer than half still meet the insurer standard two years in. The strongest signal was timing: about 80% of people who were on track in their first month were still on track two years later, so the first month is where help changes the outcome.</p>
                 </div>
                 <div class="nx-stats is-4 nx-stagger">
                     <div class="nx-stat">
@@ -180,11 +224,12 @@
         </section>
 
         <!-- ===================== COMMUNITY RESEARCH (Reddit) ===================== -->
-        <section id="community" class="cs-section">
+        <section id="community" class="cs-section" data-full>
             <div class="nx-wrap">
                 <div class="nx-head">
                     <p class="nx-eyebrow">Community Research</p>
                     <h2 class="nx-h2">CPAP users online keep asking <em>what their numbers mean.</em></h2>
+                    <p class="nx-lead">I read through CPAP communities on Reddit, where people post screenshots of their machine’s data and ask strangers to explain it: what an AHI number means, why a mask leaks, what OSCAR’s charts are showing, or whether a night was good or bad. Underneath the frustration, the same quiet hope kept surfacing, in one user’s words: “I’m ready to start feeling better.”</p>
                 </div>
 
                 <!-- Each column's posts are duplicated (second set aria-hidden) so the
@@ -223,8 +268,8 @@
                     </div>
                 </div>
 
-                <p class="nx-reddit-turn">Underneath the frustration, the same quiet hope kept surfacing —</p>
-                <figure class="nx-reddit-final">
+                <p class="nx-reddit-turn" data-full>Underneath the frustration, the same quiet hope kept surfacing —</p>
+                <figure class="nx-reddit-final" data-full>
                     <img src="assets/nocta/reddit/reddit-final.svg" alt="A Reddit user: “I'm ready to start feeling better.”" loading="lazy">
                 </figure>
             </div>
@@ -233,8 +278,12 @@
         <!-- ===================== PRIMARY SURVEY (Feb 2025) ===================== -->
         <section id="survey" class="cs-section">
             <div class="nx-wrap">
+                <div class="nx-head">
+                    <p class="nx-eyebrow">User Survey</p>
+                    <h2 class="nx-h2">Mask fit came up more than anything else.</h2>
+                    <p class="nx-lead">In February 2025 I surveyed 14 CPAP users about their biggest challenges, what they had already changed and what they wished for. Mask problems dominated: 13 of 14 named mask comfort as the first thing they’d change, and 8 had already switched mask style or size. Just as telling, 9 of 14 wanted more guidance and better tracking of their therapy.</p>
+                </div>
                 <div class="nx-comp-group">
-                    <p class="nx-comp-label">User survey · 14 CPAP users</p>
                     <div class="nx-stats is-4 nx-stagger">
                         <div class="nx-stat">
                             <div class="nx-stat-num">8<span>/14</span></div>
@@ -263,9 +312,10 @@
                 <div class="nx-head">
                     <p class="nx-eyebrow">User Interviews</p>
                     <h2 class="nx-h2">I talked to six CPAP users <em>about what gets in their way.</em></h2>
+                    <p class="nx-lead">I interviewed six CPAP users at different stages of therapy: a software engineer who had tried nine masks, a veteran, a researcher who tunes her own settings with OSCAR and ChatGPT, a product designer, a 66-year-old lawyer, and a long-haul trucker whose license depends on passing compliance. Four themes came up in almost every conversation.</p>
                 </div>
 
-                <div class="nx-people nx-stagger">
+                <div class="nx-people nx-stagger" data-full>
                     <figure class="nx-person">
                         <div class="nx-person-top">
                             <span class="nx-person-avatar">KL</span>
@@ -329,25 +379,24 @@
                 </div>
 
                 <div class="nx-insights">
-                    <p class="nx-comp-label nx-interviews-sublabel">What I heard, again and again</p>
                     <div class="nx-rails nx-stagger">
                     <div class="nx-rail">
-                        <i class="hn hn-filter nx-rail-icon" aria-hidden="true"></i>
+                        <i class="ico nx-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg></i>
                         <h3 class="nx-rail-title">Mask fit is the real battle</h3>
                         <p class="nx-rail-body">Nearly everyone cycled through many masks (Kathy tried nine) before one stuck — and discomfort is exactly where people quit.</p>
                     </div>
                     <div class="nx-rail">
-                        <i class="hn hn-collapse nx-rail-icon" aria-hidden="true"></i>
+                        <i class="ico nx-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg></i>
                         <h3 class="nx-rail-title">Apps are all-or-nothing</h3>
                         <p class="nx-rail-body">myAir felt too shallow; OSCAR too complex. Everyone wanted the missing middle — real detail, without the overwhelm.</p>
                     </div>
                     <div class="nx-rail">
-                        <i class="hn hn-sparkles nx-rail-icon" aria-hidden="true"></i>
+                        <i class="ico nx-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z"/></svg></i>
                         <h3 class="nx-rail-title">They want a guide, not a dashboard</h3>
                         <p class="nx-rail-body">From “virtual assistant” to ChatGPT consults, users already reach for AI to interpret the data and say what to try next.</p>
                     </div>
                     <div class="nx-rail">
-                        <i class="hn hn-heart nx-rail-icon" aria-hidden="true"></i>
+                        <i class="ico nx-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></i>
                         <h3 class="nx-rail-title">It feels clinical — it should feel human</h3>
                         <p class="nx-rail-body">Compliance pressure makes therapy feel like being a medical device. People wanted warmth, autonomy, and encouragement.</p>
                     </div>
@@ -360,17 +409,25 @@
         <section id="problem" class="cs-section">
             <div class="nx-wrap">
                 <div class="nx-head">
-                    <p class="nx-eyebrow"><span class="nx-idx">02</span> The Problem</p>
+                    <p class="nx-eyebrow"><span class="nx-idx" data-num></span> The Problem</p>
                     <h2 class="nx-h2">Most people quit CPAP therapy <em>before it can help them.</em></h2>
+                    <p class="nx-lead">Putting the research together, the gap was clear. People already have their data, either as raw charts or as one nightly score, but nothing tells them what happened last night, why it happened, or what to change. And that gap sits right in the first month, when most people decide whether to keep going.</p>
                 </div>
                 <!-- the problem and what Nocta does about it, side by side (2026-11-05) -->
                 <div class="nx-ps">
                     <div class="nx-ps-card">
+                        <figure class="nx-ps-shot is-before">
+                            <img class="is-wide" src="assets/nocta/competition/oscar.png" alt="OSCAR: every signal the machine records, as a wall of raw charts" loading="lazy">
+                            <img class="is-phone" src="assets/nocta/competition/myair.png" alt="ResMed myAir: one nightly score" loading="lazy">
+                        </figure>
                         <p class="nx-ps-k">The problem</p>
                         <p class="nx-ps-text">CPAP apps either show raw charts or hide everything behind one score. Either way, people can’t tell what went wrong last night or what to change.</p>
                     </div>
-                    <i class="hn hn-arrow-right nx-ps-arrow" aria-hidden="true"></i>
+                    <i class="ico nx-ps-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></i>
                     <div class="nx-ps-card is-answer">
+                        <figure class="nx-ps-shot is-after">
+                            <img class="is-phone" src="assets/nocta/v6/tonight.jpg" alt="Nocta's Tonight screen: a few words on what happened last night, its horizon, and one thing to try" loading="lazy">
+                        </figure>
                         <p class="nx-ps-k">What Nocta does</p>
                         <p class="nx-ps-text">Nocta reads each night from the machine’s SD card and tells you what happened, what likely caused it, and <strong>one thing to try tonight</strong>.</p>
                     </div>
@@ -379,11 +436,12 @@
         </section>
 
         <!-- ===================== COMPETITIVE ANALYSIS ===================== -->
-        <section id="competitors" class="cs-section">
+        <section id="competitors" class="cs-section" data-full>
             <div class="nx-wrap">
                 <div class="nx-head">
                     <p class="nx-eyebrow">Competitive Analysis</p>
                     <h2 class="nx-h2">CPAP apps show the data without explaining it, <em>and sleep apps that explain well ignore CPAP.</em></h2>
+                    <p class="nx-lead">I compared six apps people already use: three CPAP tools built for the data (ResMed myAir, SleepHQ and OSCAR) and three consumer sleep and wellness apps built for the habit (Oura, Whoop and Pillow). The CPAP tools either shrink a night to one score or show every data point with no guidance, while the wellness apps explain beautifully but can’t read CPAP data. Nocta sits in the gap: clinical depth with a human voice.</p>
                     <!-- <p class="nx-lead">I scanned the apps people already use: the CPAP-specific tools built for the data, and the consumer wellness apps built for the habit. The gap between the two — clinical depth with a human voice — is where Nocta lives.</p> -->
                 </div>
 
@@ -392,7 +450,7 @@
                     <div class="nx-comp-grid nx-stagger">
                         
                         <figure class="nx-comp-card" role="button" tabindex="0" data-comp="myair" data-count="6" aria-label="ResMed myAir — view all screens">
-                            <div class="nx-comp-shot"><img src="assets/nocta/competition/myair.png" alt="ResMed myAir — the official CPAP app" loading="lazy"><span class="nx-comp-expand"><i class="hn hn-image" aria-hidden="true"></i> 6 screens</span></div>
+                            <div class="nx-comp-shot"><img src="assets/nocta/competition/myair.png" alt="ResMed myAir — the official CPAP app" loading="lazy"><span class="nx-comp-expand"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></i> 6 screens</span></div>
                             <figcaption class="nx-comp-meta">
                                 <p class="nx-comp-name">ResMed myAir</p>
                                 <p class="nx-comp-note">The official app — one nightly score, little of the “why”.</p>
@@ -400,7 +458,7 @@
                         </figure>
 
                         <figure class="nx-comp-card" role="button" tabindex="0" data-comp="sleephq" data-count="6" aria-label="SleepHQ — view all screens">
-                            <div class="nx-comp-shot"><img src="assets/nocta/competition/sleephq.png" alt="SleepHQ — CPAP data analytics" loading="lazy"><span class="nx-comp-expand"><i class="hn hn-image" aria-hidden="true"></i> 6 screens</span></div>
+                            <div class="nx-comp-shot"><img src="assets/nocta/competition/sleephq.png" alt="SleepHQ — CPAP data analytics" loading="lazy"><span class="nx-comp-expand"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></i> 6 screens</span></div>
                             <figcaption class="nx-comp-meta">
                                 <p class="nx-comp-name">SleepHQ</p>
                                 <p class="nx-comp-note">Deep CPAP analytics — powerful, but built for power users.</p>
@@ -408,7 +466,7 @@
                         </figure>
 
                         <figure class="nx-comp-card" role="button" tabindex="0" data-comp="oscar" data-count="4" aria-label="OSCAR — view all screens">
-                            <div class="nx-comp-shot"><img src="assets/nocta/competition/oscar.png" alt="OSCAR — open-source CPAP desktop software" loading="lazy"><span class="nx-comp-expand"><i class="hn hn-image" aria-hidden="true"></i> 4 screens</span></div>
+                            <div class="nx-comp-shot"><img src="assets/nocta/competition/oscar.png" alt="OSCAR — open-source CPAP desktop software" loading="lazy"><span class="nx-comp-expand"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></i> 4 screens</span></div>
                             <figcaption class="nx-comp-meta">
                                 <p class="nx-comp-name">OSCAR</p>
                                 <p class="nx-comp-note">Free desktop software — every data point, zero guidance.</p>
@@ -422,21 +480,21 @@
                     <p class="nx-comp-label">Indirect · Consumer wellness &amp; wearables</p>
                     <div class="nx-comp-grid nx-stagger">
                         <figure class="nx-comp-card" role="button" tabindex="0" data-comp="oura" data-count="6" aria-label="Oura — view all screens">
-                            <div class="nx-comp-shot"><img src="assets/nocta/competition/oura.png" alt="Oura — readiness and sleep tracking" loading="lazy"><span class="nx-comp-expand"><i class="hn hn-image" aria-hidden="true"></i> 6 screens</span></div>
+                            <div class="nx-comp-shot"><img src="assets/nocta/competition/oura.png" alt="Oura — readiness and sleep tracking" loading="lazy"><span class="nx-comp-expand"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></i> 6 screens</span></div>
                             <figcaption class="nx-comp-meta">
                                 <p class="nx-comp-name">Oura</p>
                                 <p class="nx-comp-note">Beautiful readiness scores — but blind to CPAP.</p>
                             </figcaption>
                         </figure>
                         <figure class="nx-comp-card" role="button" tabindex="0" data-comp="whoop" data-count="6" aria-label="Whoop — view all screens">
-                            <div class="nx-comp-shot"><img src="assets/nocta/competition/whoop.png" alt="Whoop — strain and recovery tracking" loading="lazy"><span class="nx-comp-expand"><i class="hn hn-image" aria-hidden="true"></i> 6 screens</span></div>
+                            <div class="nx-comp-shot"><img src="assets/nocta/competition/whoop.png" alt="Whoop — strain and recovery tracking" loading="lazy"><span class="nx-comp-expand"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></i> 6 screens</span></div>
                             <figcaption class="nx-comp-meta">
                                 <p class="nx-comp-name">Whoop</p>
                                 <p class="nx-comp-note">Strain &amp; recovery, gorgeously visualized and habit-forming.</p>
                             </figcaption>
                         </figure>
                         <figure class="nx-comp-card" role="button" tabindex="0" data-comp="pillow" data-count="6" aria-label="Pillow — view all screens">
-                            <div class="nx-comp-shot"><img src="assets/nocta/competition/pillow.png" alt="Pillow — iOS sleep tracking" loading="lazy"><span class="nx-comp-expand"><i class="hn hn-image" aria-hidden="true"></i> 6 screens</span></div>
+                            <div class="nx-comp-shot"><img src="assets/nocta/competition/pillow.png" alt="Pillow — iOS sleep tracking" loading="lazy"><span class="nx-comp-expand"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></i> 6 screens</span></div>
                             <figcaption class="nx-comp-meta">
                                 <p class="nx-comp-name">Pillow</p>
                                 <p class="nx-comp-note">Friendly iOS sleep tracking — warm, but light on depth.</p>
@@ -453,7 +511,7 @@
                 <div class="nx-head">
                     <p class="nx-eyebrow">Iterations</p>
                     <h2 class="nx-h2">The design went from paper sketches <em>to the final app in five versions.</em></h2>
-                    <p class="nx-lead">A 2025 grad-school capstone, designed by hand from paper to high fidelity, then rebuilt in code in 2026.</p>
+                    <p class="nx-lead">Nocta started as a 2025 grad-school capstone, designed by hand from paper sketches through low, medium and high fidelity. In 2026 I rebuilt it in code and kept iterating: Nox, the coach, moved into a tab of its own, and the final version keeps V4’s screens in the same order so the two compare screen for screen.</p>
                 </div>
 
                 <div class="nx-iter-toggle" role="tablist" aria-label="Design version">
@@ -524,8 +582,9 @@
         <section id="brand" class="cs-section">
             <div class="nx-wrap">
                 <div class="nx-head">
-                    <p class="nx-eyebrow"><span class="nx-idx">03</span> Brand &amp; Design System</p>
-                    <!-- <h2 class="nx-h2">A night sky, <em>not a hospital.</em></h2> -->
+                    <p class="nx-eyebrow"><span class="nx-idx" data-num></span> Brand &amp; Design System</p>
+                    <h2 class="nx-h2">A night sky, not a hospital.</h2>
+                    <p class="nx-lead">Most CPAP tools look like the machine they came from: grey, clinical, scored in red and green. Nocta is designed for the moment people actually open it: half-awake, in the dark, a little worried about a number. The name comes from nox, Latin for night; the logo went from the capstone’s pillow to a pillow with one breath cut through it; and one calm blue carries every chart, while peach is saved for Nox, the coach.</p>
                     <!-- <p class="nx-lead">Most CPAP tools look like the machine they came from: grey, clinical, scored in red and green. Nocta's brand starts from the moment people actually open it: half-awake, in the dark, a little worried about a number. The name, the logo, the sky, the coach and the voice all work toward one thing: <strong>lowering that worry.</strong></p> -->
                 </div>
 
@@ -703,8 +762,9 @@
         <section id="features" class="cs-section">
             <div class="nx-showcase">
                 <div class="nx-showcase-head">
-                    <p class="nx-eyebrow" style="justify-content:center;"><span class="nx-idx">04</span> The Result</p>
+                    <p class="nx-eyebrow"><span class="nx-idx" data-num></span> The Result</p>
                     <h2 class="nx-h2">Here’s what Nocta <em>looks like today.</em></h2>
+                    <p class="nx-lead">The finished app leads with a verdict on each night and keeps every chart one tap away. Tonight explains last night in a few words, the full night shows every signal the machine records, Trends zooms out to 7, 30 or 90 nights, and Nox answers questions about your own nights, within clear limits.</p>
                 </div>
             <div class="nx-showcase-fan nx-stagger">
                 <figure class="nx-showcase-item">
@@ -797,11 +857,12 @@
              Simplified 2026-11-05 for a one-pass read: what goes in → what the
              rules do → what you see, then how it learns. Facts from
              src/lib/insights.js and public/methods.html. -->
-        <section id="insights" class="cs-section">
+        <section id="insights" class="cs-section" data-full>
             <div class="nx-wrap">
                 <div class="nx-head">
-                    <p class="nx-eyebrow"><span class="nx-idx">05</span> How Insights Are Made</p>
+                    <p class="nx-eyebrow"><span class="nx-idx" data-num></span> How Insights Are Made</p>
                     <h2 class="nx-h2">How Nocta decides <em>what to suggest each morning.</em></h2>
+                    <p class="nx-lead">Every morning suggestion comes from 21 small rules rather than free-form AI, so each one can be read, tested and published. Each rule looks for one thing, like a leak, using last night’s data, your usual over the last 30 nights, your mask and sleep position, and this morning’s check-in. The most important finding goes first, and rules you’ve said were wrong rest for two weeks.</p>
                 </div>
 
                 <!-- one annotated function: how the morning headline is made
@@ -882,9 +943,9 @@
         <section id="beta" class="cs-section">
             <div class="nx-wrap">
                 <div class="nx-head">
-                    <p class="nx-eyebrow"><span class="nx-idx">06</span> Beta Findings</p>
+                    <p class="nx-eyebrow"><span class="nx-idx" data-num></span> Beta Findings</p>
                     <h2 class="nx-h2">Testers worried about who could read their health data, <em>so I locked it down.</em></h2>
-                    <p class="nx-lead">About 175 people tried the beta and 24 imported their own SD card. Within five days of their feedback, every place Nocta keeps their data was encrypted.</p>
+                    <p class="nx-lead">About 175 people tried the beta and 24 imported their own SD card. Their biggest worry wasn’t the design but who could read their health data. Within five days of that feedback, every place Nocta keeps their data was encrypted: nights are read in the browser, sent over HTTPS, locked with AES-256 on the server, and stored only in locked form.</p>
                 </div>
 
                 <!-- where a night goes, and what now protects it at each stop
@@ -892,29 +953,29 @@
                      were there before, so they carry no "new" mark) -->
                 <div class="nx-path" role="img" aria-label="A night's path: read in your browser, sent over HTTPS, locked with AES-256 on Nocta's server, stored only in locked form">
                     <div class="nx-node">
-                        <i class="hn hn-laptop" aria-hidden="true"></i>
+                        <i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg></i>
                         <p class="nx-node-k">Your computer</p>
                         <p class="nx-node-v">Reads the SD card in your browser</p>
                     </div>
-                    <div class="nx-link"><span class="nx-link-tag"><i class="hn hn-lock" aria-hidden="true"></i>HTTPS</span></div>
+                    <div class="nx-link"><span class="nx-link-tag"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i>HTTPS</span></div>
                     <div class="nx-node is-new">
-                        <i class="hn hn-cloud-upload" aria-hidden="true"></i>
+                        <i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l-4-4-4 4"/><path d="M12 12v9"/><path d="M20.4 18.4A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/></svg></i>
                         <p class="nx-node-k">Nocta’s server</p>
                         <p class="nx-node-v">Locks each night with AES-256</p>
                     </div>
-                    <div class="nx-link is-new"><span class="nx-link-tag"><i class="hn hn-lock" aria-hidden="true"></i>Locked</span></div>
+                    <div class="nx-link is-new"><span class="nx-link-tag"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i>Locked</span></div>
                     <div class="nx-node is-new">
-                        <i class="hn hn-lock-alt" aria-hidden="true"></i>
+                        <i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/></svg></i>
                         <p class="nx-node-k">Storage</p>
                         <p class="nx-node-v">Keeps only locked copies</p>
                     </div>
                 </div>
 
-                <div class="nx-guards nx-stagger">
-                    <div class="nx-guard"><i class="hn hn-heart" aria-hidden="true"></i><p>Oura and Whoop keys are encrypted and never reach the browser.</p></div>
-                    <div class="nx-guard"><i class="hn hn-eye-cross" aria-hidden="true"></i><p>Research copies have no name attached and are encrypted at rest.</p></div>
-                    <div class="nx-guard"><i class="hn hn-user" aria-hidden="true"></i><p>Passwords need upper, lower, a number and a symbol.</p></div>
-                    <div class="nx-guard"><i class="hn hn-exclamation-triangle" aria-hidden="true"></i><p>A written breach plan, with keys that can be swapped safely.</p></div>
+                <div class="nx-guards nx-stagger" data-full>
+                    <div class="nx-guard"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></i><p>Oura and Whoop keys are encrypted and never reach the browser.</p></div>
+                    <div class="nx-guard"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10 10 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.1-5.9"/><path d="M9.9 4.2A9 9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M1 1l22 22"/></svg></i><p>Research copies have no name attached and are encrypted at rest.</p></div>
+                    <div class="nx-guard"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><p>Passwords need upper, lower, a number and a symbol.</p></div>
+                    <div class="nx-guard"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></i><p>A written breach plan, with keys that can be swapped safely.</p></div>
                 </div>
             </div>
         </section>
@@ -923,30 +984,60 @@
         <section id="learnings" class="cs-section">
             <div class="nx-wrap">
                 <div class="nx-head">
-                    <p class="nx-eyebrow"><span class="nx-idx">07</span> What I Learned</p>
+                    <p class="nx-eyebrow"><span class="nx-idx" data-num></span> What I Learned</p>
                     <h2 class="nx-h2">What I learned <em>from shipping Nocta to real users.</em></h2>
+                    <p class="nx-lead">Putting Nocta in front of real users and their real data changed how I think about four things: how predictable AI should be, how messy real data gets, how a product’s voice is enforced, and where privacy belongs in the design.</p>
                 </div>
                 <div class="nx-rails nx-stagger">
                     <div class="nx-rail">
-                        <i class="hn hn-code nx-rail-icon"></i>
+                        <i class="ico nx-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg></i>
                         <h3 class="nx-rail-title">The safest AI is predictable</h3>
                         <p class="nx-rail-body">Rules can be read, tested and published. That mattered more than fluent prose.</p>
                     </div>
                     <div class="nx-rail">
-                        <i class="hn hn-file-import nx-rail-icon"></i>
+                        <i class="ico nx-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg></i>
                         <h3 class="nx-rail-title">Real data breaks the happy path</h3>
                         <p class="nx-rail-body">A real card brought 20-minute nights and nights in pieces. Each one needed a calm state.</p>
                     </div>
                     <div class="nx-rail">
-                        <i class="hn hn-comment nx-rail-icon"></i>
+                        <i class="ico nx-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i>
                         <h3 class="nx-rail-title">Voice is a system too</h3>
                         <p class="nx-rail-body">Hedged causes, one action, no diagnosis: enforced in every screen and every Nox answer.</p>
                     </div>
                     <div class="nx-rail">
-                        <i class="hn hn-eye-cross nx-rail-icon"></i>
+                        <i class="ico nx-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10 10 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.1-5.9"/><path d="M9.9 4.2A9 9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M1 1l22 22"/></svg></i>
                         <h3 class="nx-rail-title">Privacy is part of the design</h3>
                         <p class="nx-rail-body">Session replays mask every number and chart, and shared nights are anonymised.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SINCE LAUNCH =====================
+             PostHog, project 683540: www.noctaapp.com + the iOS app (host
+             localhost on iOS), Oct 25 – Dec 13 2026, test-account cohort
+             excluded. Analytics is opt-in, so every count is a floor.
+             Setup steps are counted per person, in any order (imports happen
+             inside setup). Pulled 2026-12-14. -->
+        <section id="launch" class="cs-section">
+            <div class="nx-wrap">
+                <div class="nx-head">
+                    <p class="nx-eyebrow"><span class="nx-idx" data-num></span> Since Launch</p>
+                    <h2 class="nx-h2">Two in three people stopped before finishing setup, but those who imported brought two months of nights.</h2>
+                    <p class="nx-lead">Since launch, 210 people have used Nocta on the web and the iPhone app, from 23 countries and mostly on a phone. Of the 202 who opened it, 68 finished setup and 27 imported their own SD card, bringing a median of 51 nights each and 5,850 in all. People who got that far used the parts built for them: they asked Nox 35 questions, logged morning check-ins and opened the report for their doctor. Keeping people coming back after that first import is the next problem to solve: of the 27, nine returned on another day and four a week later. These are counts of people who opted in to analytics, so they’re a floor.</p>
+                </div>
+
+                <ol class="cs-funnel" aria-label="Setup funnel: 202 opened Nocta, 68 finished setup, 27 imported their own SD card">
+                    <li style="--v:1"><span class="cs-funnel-bar"></span><b>202</b><span class="cs-funnel-k">Opened the app</span></li>
+                    <li style="--v:0.337"><span class="cs-funnel-bar"></span><b>68</b><span class="cs-funnel-k">Finished setup</span><em>34%</em></li>
+                    <li style="--v:0.134"><span class="cs-funnel-bar"></span><b>27</b><span class="cs-funnel-k">Imported their own SD card</span><em>13%</em></li>
+                </ol>
+
+                <div class="cs-impact-grid nx-stagger">
+                    <div class="cs-impact-card" data-chart="dots" data-count="35"><b>35</b><span>Questions asked of Nox</span></div>
+                    <div class="cs-impact-card" data-chart="dots" data-count="18"><b>18</b><span>People checked in</span></div>
+                    <div class="cs-impact-card" data-chart="dots" data-count="7"><b>7</b><span>Doctor reports opened</span></div>
+                    <div class="cs-impact-card" data-chart="dots" data-count="23"><b>23</b><span>Countries</span></div>
                 </div>
             </div>
         </section>
@@ -960,8 +1051,8 @@
                     <p class="nx-cta-sub">Nocta is on the App Store for iPhone and iPad, and on the web at noctaapp.com. Bring your own SD card, or look around with a sample month first.</p>
                     <div class="nx-cta-actions">
                         <a href="https://apps.apple.com/us/app/nocta-cpap-companion/id6836190000" target="_blank" rel="noopener" class="nx-store"><img src="assets/nocta/brand/app-store-badge.svg" alt="Download on the App Store"></a>
-                        <a href="https://www.noctaapp.com/" target="_blank" rel="noopener" class="nx-btn nx-btn-peach">noctaapp.com <i class="hn hn-external-link"></i></a>
-                        <a href="https://github.com/jmchiang1/nocta-card-readers" target="_blank" rel="noopener" class="nx-btn nx-btn-ghost"><i class="hn hn-github"></i> Card reader library</a>
+                        <a href="https://www.noctaapp.com/" target="_blank" rel="noopener" class="nx-btn nx-btn-peach">noctaapp.com <i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></i></a>
+                        <a href="https://github.com/jmchiang1/nocta-card-readers" target="_blank" rel="noopener" class="nx-btn nx-btn-ghost"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.3-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.6 5.1 1.9 5.1 1.9a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.5c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V23"/></svg></i> Card reader library</a>
                     </div>
                     <!-- <p class="nx-stack-line">HTML · CSS · JavaScript (React + Vite) · Chart.js · OpenAI API · SleepHQ API</p> -->
                 </div>
@@ -973,7 +1064,7 @@
     <!-- Competitor lightbox — populated on click by nocta.js -->
     <div class="nx-lightbox" id="nx-lightbox" hidden role="dialog" aria-modal="true" aria-label="Competitor screens">
         <button class="nx-lightbox-close" type="button" aria-label="Close">
-            <i class="hn hn-times" aria-hidden="true"></i>
+            <i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg></i>
         </button>
         <div class="nx-lightbox-inner">
             <p class="nx-lightbox-title"></p>
@@ -986,39 +1077,56 @@
         <h2 class="cs-next-heading">More case studies</h2>
         <div class="cs-next-grid">
             <a class="cs-next-card cs-next-card--skillcat" href="/skillcat">
-                <img class="sk-logo" src="assets/skillcat/skillcat-logo.png" alt="" aria-hidden="true">
-                <div class="sk-thumb">
-                    <div class="sk-thumb-desktop">
-                        <video class="sk-thumb-video" autoplay loop muted playsinline preload="metadata" poster="assets/skillcat/B2B/poster-assign.jpg" aria-label="SkillCat admin dashboard">
-                            <source src="assets/skillcat/B2B/assign.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="sk-thumb-phone">
-                        <video class="sk-thumb-video" autoplay loop muted playsinline preload="metadata" poster="assets/skillcat/poster-add-course.jpg" aria-label="SkillCat learner app">
-                            <source src="assets/skillcat/Add-Course.mp4" type="video/mp4">
-                        </video>
+                <div class="cs-next-media">
+                    <img class="sk-logo" src="assets/skillcat/skillcat-logo.png" alt="" aria-hidden="true">
+                    <div class="sk-thumb">
+                        <div class="sk-thumb-desktop">
+                            <video class="sk-thumb-video" autoplay loop muted playsinline preload="metadata" poster="assets/skillcat/B2B/poster-assign.jpg" aria-label="SkillCat admin dashboard">
+                                <source src="assets/skillcat/B2B/assign.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="sk-thumb-phone">
+                            <video class="sk-thumb-video" autoplay loop muted playsinline preload="metadata" poster="assets/skillcat/poster-add-course.jpg" aria-label="SkillCat learner app">
+                                <source src="assets/skillcat/Add-Course.mp4" type="video/mp4">
+                            </video>
+                        </div>
                     </div>
                 </div>
                 <div class="cs-next-info">
                     <span class="cs-next-tags">Brand Redesign · Trade Skills · 2026</span>
-                    <h3 class="cs-next-name">SkillCat <span class="cs-next-arrow" aria-hidden="true">→</span></h3>
+                    <h3 class="cs-next-name">SkillCat <span class="cs-next-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h3>
                 </div>
             </a>
             <a class="cs-next-card cs-next-card--scriptchain" href="/scriptchain">
-                <div class="sk-thumb">
-                    <div class="sk-thumb-desktop">
-                        <video class="sk-thumb-video" autoplay loop muted playsinline preload="metadata" poster="assets/scriptchain/poster-scriptchain-website.jpg" aria-label="ScriptChain Health dashboard">
-                            <source src="assets/scriptchain/scriptchain-website.mp4" type="video/mp4">
-                        </video>
+                <div class="cs-next-media">
+                    <div class="sk-thumb">
+                        <div class="sk-thumb-desktop">
+                            <video class="sk-thumb-video" autoplay loop muted playsinline preload="metadata" poster="assets/scriptchain/poster-scriptchain-website.jpg" aria-label="ScriptChain Health dashboard">
+                                <source src="assets/scriptchain/scriptchain-website.mp4" type="video/mp4">
+                            </video>
+                        </div>
                     </div>
                 </div>
                 <div class="cs-next-info">
                     <span class="cs-next-tags">0-1 Design · Health · 2025</span>
-                    <h3 class="cs-next-name">ScriptChain Health <span class="cs-next-arrow" aria-hidden="true">→</span></h3>
+                    <h3 class="cs-next-name">ScriptChain Health <span class="cs-next-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h3>
                 </div>
             </a>
         </div>
     </footer>
+    <div class="wrap">
+        <footer class="site-footer">
+            <span>Jonathan Chiang · Product Designer &amp; Design Engineer · Open to full-time roles</span>
+            <nav aria-label="Elsewhere">
+                <a href="https://www.linkedin.com/in/jmchiang5/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/jmchiang1" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+            </nav>
+        </footer>
+    </div>
+    <!-- Smooth scroll (Lenis, MIT) -->
+    <script src="assets/vendor/lenis.min.js"></script>
+    <script src="site.js"></script>
     <script src="cs-nav.js"></script>
     <script src="nocta.js"></script>
 </body>

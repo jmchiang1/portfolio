@@ -1,0 +1,906 @@
+/* ==========================================================================
+   site.css: the modern frame. Colour tokens for light and dark, the type, the
+   header (logo, nav, LinkedIn, Resume, theme switch) and the footer.
+
+   Pixel type is the accent, not the surface: Geist Pixel only for title words
+   and numbers, Geist for everything else. No borders on cards or buttons;
+   surfaces are told apart by a step in tone.
+
+   The theme lives on <html data-theme="dark|light">, set before first paint by
+   the inline script in each page's <head>, and switched by site.js.
+   ========================================================================== */
+
+@font-face {
+    font-family: 'Geist Pixel';
+    src: url('assets/fonts/GeistPixel-Square.woff2') format('woff2');
+    font-display: swap;
+}
+
+:root,
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #0d0d0c;
+    --card: #171715;
+    --ink: #ededE8;
+    --body: #c9c6bf;
+    --muted: #9b9891;
+    --pill: #171715;
+    --pill-on: #2a2a27;
+    --btn: #1f1f1d;
+    --btn-hover: #2a2a27;
+    --primary: #ededE8;
+    --on-primary: #0d0d0c;
+    --accent: #6cb4ff;
+    --led: #1180f9;
+    --media-bg: #22221f;
+}
+
+:root[data-theme='light'] {
+    color-scheme: light;
+    --bg: #f4f3ef;
+    --card: #ffffff;
+    --ink: #151513;
+    --body: #3d3b37;
+    --muted: #5f5d58;
+    --pill: #e8e6e0;
+    --pill-on: #ffffff;
+    --btn: #e8e6e0;
+    --btn-hover: #dcdad3;
+    --primary: #151513;
+    --on-primary: #f4f3ef;
+    --accent: #1f63d6;
+    --led: #4c9dff;
+    --media-bg: #ecebe6;
+}
+
+:root {
+    --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-pixel: 'Geist Pixel', 'Geist Mono', ui-monospace, monospace;
+    --page-max: 1320px;
+    --gutter: 40px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-16);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: var(--text-14);
+    font-weight: 500;
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+.wrap {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+/* ---- Header -------------------------------------------------------------- */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 28px 0;
+}
+
+/* On wide screens the nav sits at the page's true centre, whatever is to its
+   left (logo) or right (buttons, or a case study's Summary switch), so it
+   doesn't shift from page to page */
+@media (min-width: 961px) {
+    .site-header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+    }
+
+    .site-header > .site-actions {
+        justify-self: end;
+    }
+}
+
+.site-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 44px;
+    font-size: var(--text-15);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.site-logo svg {
+    flex: none;
+    width: 42px;
+    height: 36px;
+}
+
+/* The mark: pixel "jC", the j's dot the blue LED and the C as tall as the
+   j. 14 × 12 pixels drawn at 3px each, so it stays crisp */
+
+/* The mark's letters fill its lower three quarters (the LED dot sits above),
+   so the name is centred on the letters, not on the whole mark */
+.logo-name {
+    translate: 0 5px;
+}
+.logo-glyph { fill: var(--ink); }
+.logo-led { fill: var(--led); }
+
+.site-nav {
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--pill);
+}
+
+.site-nav a {
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: var(--text-14);
+    color: var(--muted);
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.site-nav a:hover {
+    color: var(--ink);
+}
+
+.site-nav a[aria-current='page'] {
+    background: var(--pill-on);
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.site-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pill-btn,
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--btn);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-14);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.pill-btn {
+    gap: 6px;
+    padding: 0 18px;
+}
+
+/* Arrow on links that open another site or file in a new tab */
+.ext-icon {
+    flex: none;
+    opacity: 0.6;
+    transition: translate 0.2s var(--ease-out), opacity 0.2s ease;
+}
+
+a:hover > .ext-icon {
+    opacity: 1;
+    translate: 1px -1px;
+}
+
+.theme-toggle {
+    width: 44px;
+    padding: 0;
+}
+
+.pill-btn:hover,
+.theme-toggle:hover {
+    background: var(--btn-hover);
+}
+
+.pill-btn:active,
+.theme-toggle:active {
+    transform: scale(0.97);
+}
+
+/* Shows the mode you'd switch to: a sun in dark, a moon in light */
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme='light'] .theme-toggle .icon-sun { display: none; }
+:root[data-theme='light'] .theme-toggle .icon-moon { display: block; }
+
+/* ---- Sticky header bar (case studies) ------------------------------------
+   Full-width bar that stays at the top while a long case study scrolls. The
+   page sets --header-bg to its own background so the bar blends in; it's a
+   solid colour, no glass blur. Markup:
+   <div class="site-header-bar"><div class="wrap"><header class="site-header">… */
+.site-header-bar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--header-bg, var(--bg));
+    transition: box-shadow 0.2s ease;
+}
+
+/* The bar's header uses the same padding as Home's (.site-header above) */
+
+.site-header-bar.is-scrolled {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme='light'] .site-header-bar.is-scrolled {
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Section links inside the header nav (case studies). cs-nav.js adds the
+   sliding .cs-nav-indicator pill behind the active link. */
+.site-nav.cs-nav-links {
+    position: relative;
+}
+
+.site-nav.cs-nav-links .nav-link {
+    position: relative;
+    z-index: 1;
+}
+
+.site-nav.cs-nav-links .nav-link.active {
+    color: var(--ink);
+}
+
+/* ---- Back to top --------------------------------------------------------- */
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 55;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: var(--btn);
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s var(--ease-out), background-color 0.15s ease;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.back-to-top:hover {
+    background: var(--btn-hover);
+}
+
+/* ---- Footer -------------------------------------------------------------- */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 80px;
+    padding: 28px 0 40px;
+    font-size: var(--text-13);
+    color: var(--muted);
+}
+
+.site-footer nav {
+    display: flex;
+    gap: 20px;
+}
+
+.site-footer a:hover {
+    color: var(--ink);
+}
+
+/* ==========================================================================
+   Motion. One system for the whole site, so every page moves the same way.
+   ========================================================================== */
+
+/* ---- Page transitions ----------------------------------------------------
+   Cross-document view transitions (Chrome, Edge, Safari 18.2+; other browsers
+   just navigate). The outgoing page fades out quickly, the new one fades up.
+   The header holds still (its current-page highlight cross-fades in place).
+   site.js unnames the header when it has scrolled out of view, so it never
+   swoops in from above, and hides videos as a page leaves (a snapshot can't
+   capture a playing video and would show a blank frame). */
+@view-transition {
+    navigation: auto;
+}
+
+.site-header {
+    view-transition-name: site-header;
+}
+
+/* Case studies: the whole sticky bar holds still, background included */
+.site-header-bar {
+    view-transition-name: site-header;
+}
+
+.site-header-bar .site-header {
+    view-transition-name: none;
+}
+
+html.vt-leaving video {
+    visibility: hidden;
+}
+
+/* Apollo keeps his spot from page to page */
+.mc-launcher {
+    view-transition-name: apollo-dog;
+}
+
+::view-transition-old(root) {
+    animation: vt-out 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+    animation: vt-in 0.42s var(--ease-out) 0.06s both;
+}
+
+::view-transition-group(site-header),
+::view-transition-group(apollo-dog) {
+    animation-duration: 0.45s;
+    animation-timing-function: var(--ease-out);
+}
+
+@keyframes vt-out {
+    to { opacity: 0; }
+}
+
+@keyframes vt-in {
+    from { opacity: 0; transform: translateY(12px); }
+}
+
+/* ---- Reveal on load and on scroll -----------------------------------------
+   Headlines rise in, staggered, when the page loads and as they scroll into
+   view; cards travel further and also grow into place (below). The hidden
+   state needs html.js (set in each page's <head> before first paint), so
+   without JavaScript everything simply shows. site.js adds .is-in and plays
+   the rise itself (Web Animations), so a card's own hover transition can't
+   cancel it; keep its REVEAL list in step with these selectors. Uses the
+   individual translate and scale properties, never transform. */
+html.js [data-reveal]:not(.is-in),
+html.js :is(
+    .hero > :not([data-words]), .page-head > *, .vis-hero > *, .typing-hero > *,
+    .about-hero > *, .cs-next-heading, .site-footer
+):not(.is-in) {
+    opacity: 0;
+    translate: 0 20px;
+}
+
+html.js :is(
+    .work-card, .motion-card, .vibes-card,
+    .equip-sheet, .equip-side > *, .select-panel, .cs-next-card
+):not(.is-in) {
+    opacity: 0;
+    translate: 0 40px;
+}
+
+/* ---- Scroll-linked motion -------------------------------------------------
+   Where the browser supports scroll timelines, cards also grow from 96% to
+   full size as they enter the screen, tied to the scroll itself, and the page
+   headline drifts up and dims as you scroll past it. */
+@supports (animation-timeline: view()) {
+    :is(.work-card, .motion-card, .vibes-card, .select-panel, .cs-next-card) {
+        animation: card-grow linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+
+    @keyframes card-grow {
+        from { scale: 0.96; }
+        to { scale: 1; }
+    }
+
+    :is(.hero, .page-head, .about-hero, .vis-hero, .typing-hero) {
+        animation: hero-drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 70vh;
+    }
+
+    @keyframes hero-drift {
+        to { translate: 0 -12vh; opacity: 0.15; }
+    }
+}
+
+/* ---- Reading progress on case studies ------------------------------------ */
+@supports (animation-timeline: scroll()) {
+    .site-header-bar::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: var(--ink);
+        opacity: 0.35;
+        transform-origin: left;
+        transform: scaleX(0);
+        animation: read-progress linear both;
+        animation-timeline: scroll(root);
+    }
+
+    @keyframes read-progress {
+        to { transform: scaleX(1); }
+    }
+}
+
+/* ---- Sticky header --------------------------------------------------------
+   The header stays at the top. Once you scroll it settles into a floating
+   bar (drawn by ::before, so the layout never shifts). site.js sets
+   .is-condensed. */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 70;
+}
+
+.site-header::before {
+    content: '';
+    position: absolute;
+    inset: 16px -16px;
+    z-index: -1;
+    border-radius: 24px;
+    background: var(--card);
+    box-shadow: 0 16px 40px -24px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    scale: 0.98;
+    transition: opacity 0.3s ease, scale 0.4s var(--ease-out), background-color 0.25s ease;
+}
+
+:root[data-theme='light'] .site-header::before {
+    box-shadow: 0 16px 40px -22px rgba(21, 21, 19, 0.22);
+}
+
+.site-header.is-condensed::before {
+    opacity: 1;
+    scale: 1;
+}
+
+/* Inside the condensed bar the nav track and buttons sit one step lighter */
+.site-header.is-condensed .site-nav,
+.site-header.is-condensed .pill-btn,
+.site-header.is-condensed .theme-toggle {
+    background: var(--btn);
+}
+
+.site-header.is-condensed .pill-btn:hover,
+.site-header.is-condensed .theme-toggle:hover {
+    background: var(--btn-hover);
+}
+
+/* The case-study bar already has its own sticky background */
+.site-header-bar .site-header {
+    position: static;
+}
+
+.site-header-bar .site-header::before {
+    display: none;
+}
+
+/* ---- Nav hover glide ------------------------------------------------------
+   A soft highlight glides between nav links as you move across them. */
+.site-nav {
+    position: relative;
+    isolation: isolate;
+}
+
+.site-nav a {
+    position: relative;
+    z-index: 1;
+}
+
+.nav-glide {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    z-index: 0;
+    height: calc(100% - 8px);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--pill-on) 60%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: translate 0.35s var(--ease-out), width 0.35s var(--ease-out), opacity 0.2s ease;
+}
+
+.nav-glide.is-on {
+    opacity: 1;
+}
+
+/* ---- Smooth scroll (Lenis) ------------------------------------------------ */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+html.lenis {
+    scroll-behavior: auto;
+}
+
+.lenis.lenis-stopped {
+    overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+/* ---- Theme switch ----------------------------------------------------------
+   To light: the new theme washes out in a circle from the button.
+   To dark: the same circle plays in reverse, the light theme shrinking back
+   into the button. */
+html.theme-vt .site-header,
+html.theme-vt .site-header-bar,
+html.theme-vt .mc-launcher {
+    view-transition-name: none;
+}
+
+html.theme-vt *,
+html.theme-vt *::before,
+html.theme-vt *::after {
+    transition: none !important;
+}
+
+html.theme-vt::view-transition-old(root) {
+    animation: none;
+}
+
+html.theme-vt::view-transition-new(root) {
+    animation: theme-wash 0.7s var(--ease-out) both;
+}
+
+html.theme-vt.theme-vt-dark::view-transition-new(root) {
+    animation: none;
+}
+
+html.theme-vt.theme-vt-dark::view-transition-old(root) {
+    z-index: 1;
+    animation: theme-wash 0.7s var(--ease-out) reverse both;
+}
+
+@keyframes theme-wash {
+    from { clip-path: circle(0 at var(--tx, 50%) var(--ty, 0)); }
+    to { clip-path: circle(var(--tr, 150vmax) at var(--tx, 50%) var(--ty, 0)); }
+}
+
+/* ---- Footer clock ---------------------------------------------------------- */
+.footer-clock {
+    font-family: var(--font-pixel);
+    font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+
+    html.js [data-reveal]:not(.is-in),
+    html.js :is(
+        .hero > :not([data-words]), .page-head > *, .vis-hero > *, .typing-hero > *,
+        .about-hero > *, .cs-next-heading, .site-footer,
+        .work-card, .motion-card, .vibes-card,
+        .equip-sheet, .equip-side > *, .select-panel, .cs-next-card
+    ):not(.is-in) {
+        opacity: 1;
+        translate: none;
+    }
+
+    :is(.work-card, .motion-card, .vibes-card, .select-panel, .cs-next-card,
+        .hero, .page-head, .about-hero, .vis-hero, .typing-hero) {
+        animation: none !important;
+    }
+}
+
+/* ---- Small screens ------------------------------------------------------- */
+@media (max-width: 960px) {
+    .site-header {
+        flex-wrap: wrap;
+        row-gap: 14px;
+    }
+
+    .site-nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .site-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .site-nav a {
+        flex: 1 0 auto;
+        text-align: center;
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --gutter: 20px;
+    }
+
+    .site-header {
+        padding: 18px 0;
+    }
+
+    .site-logo .logo-name {
+        display: none;
+    }
+
+    .pill-btn {
+        padding: 0 14px;
+    }
+
+    .site-nav a {
+        padding: 9px 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* ---- "View case study" pill beside the cursor (site.js) ---------------------
+   Follows the pointer over project cards; the cursor itself stays. The outer
+   layer only moves, the inner one pops in and shrinks out. */
+.cursor-pill {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 200;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.cursor-pill-in {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--font-sans);
+    font-size: var(--text-13);
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    scale: 0.6;
+    transform-origin: 0 0;
+    transition: opacity 0.15s ease, scale 0.2s ease;
+}
+
+.cursor-pill.is-on .cursor-pill-in {
+    opacity: 1;
+    scale: 1;
+    transition: opacity 0.2s ease, scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* When the words change (card → a button and back), they slide up into
+   place while the pill's width settles */
+.cursor-pill-in.is-swap .cursor-pill-text,
+.cursor-pill-in.is-swap .cursor-pill-go {
+    animation: cursor-pill-swap 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cursor-pill-swap {
+    from { opacity: 0; translate: 0 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor-pill-in,
+    .cursor-pill.is-on .cursor-pill-in {
+        scale: 1;
+        transition: opacity 0.15s ease;
+    }
+}
+
+/* ---- Gliding tabs (site.js) ---------------------------------------------------
+   The selected tab's pill and the hover highlight are layers behind the tabs,
+   so the tabs themselves stay transparent. */
+[data-glide-tabs] {
+    position: relative;
+    isolation: isolate;
+}
+
+[data-glide-tabs] > button,
+[data-glide-tabs] > a {
+    position: relative;
+    z-index: 1;
+}
+
+.tabs-thumb,
+.tabs-glide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0;
+    transition: translate 0.35s var(--ease-out), width 0.35s var(--ease-out), opacity 0.2s ease;
+}
+
+.tabs-thumb {
+    background: var(--pill-on);
+}
+
+:root[data-theme='light'] .tabs-thumb {
+    background: var(--card);
+}
+
+.tabs-glide {
+    background: color-mix(in srgb, var(--pill-on) 60%, transparent);
+}
+
+.tabs-thumb.is-on,
+.tabs-glide.is-on {
+    opacity: 1;
+}
+
+.tabs-thumb.no-slide,
+.tabs-glide.no-slide {
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tabs-thumb,
+    .tabs-glide {
+        transition: opacity 0.2s ease;
+    }
+}
+
+/* ---- Icon buttons in the header (LinkedIn, GitHub, Resume) -------------------
+   Same size and tone as the theme toggle. A small label drops in under each on
+   hover or keyboard focus, and lifts away again on leaving. */
+.icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--btn);
+    color: var(--ink);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.icon-btn:hover {
+    background: var(--btn-hover);
+}
+
+.icon-btn:active {
+    transform: scale(0.97);
+}
+
+.icon-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.icon-btn[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--font-sans);
+    font-size: var(--text-12);
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    translate: -50% -4px;
+    transition: opacity 0.12s ease, translate 0.12s ease;
+}
+
+.icon-btn:hover::after,
+.icon-btn:focus-visible::after {
+    opacity: 1;
+    translate: -50% 0;
+    transition: opacity 0.18s ease 0.15s, translate 0.25s var(--ease-out) 0.15s;
+}
+
+.site-header.is-condensed .icon-btn {
+    background: var(--btn);
+}
+
+.site-header.is-condensed .icon-btn:hover {
+    background: var(--btn-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icon-btn[data-tip]::after,
+    .icon-btn:hover::after,
+    .icon-btn:focus-visible::after {
+        translate: -50% 0;
+        transition: opacity 0.15s ease;
+    }
+}

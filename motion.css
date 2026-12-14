@@ -1,664 +1,109 @@
-/* Reset */
-*, *::before, *::after {
-    margin: 0;
+/* ==========================================================================
+   motion.css: Motion. A wall of small looping videos, every card the same
+   size, and one shared popup that plays the full file.
+
+   The frame (theme tokens, header, footer, fonts) is in site.css.
+   ========================================================================== */
+
+:root {
+    --logo-disc: #fff;
+    --motion-card-radius: 24px;
+    --motion-card-pad: 10px;
+    --motion-frame-radius: 14px;
+    --modal-radius: 28px;
+    --scrim: rgba(0, 0, 0, 0.72);
+    --chip-bg: rgba(13, 13, 12, 0.72);
+    --card-hover: var(--btn);
+}
+
+:root[data-theme='light'] {
+    --logo-disc: var(--media-bg);
+    --scrim: rgba(21, 21, 19, 0.5);
+    --card-hover: #ffffff;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
     padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    /* Clamp horizontal overflow at the html level. Setting overflow-x on
-       <body> would force computed overflow-y to "auto" (per CSS spec), turning
-       <body> into its own scroll container and blocking the viewport from
-       scrolling at all. Keeping it on <html> lets the page scroll normally. */
-    overflow-x: hidden;
-}
-
-body {
-    font-family: 'IBM Plex Sans', sans-serif;
-    background: #000C19;
-    color: #fff;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    cursor: url('assets/cursor.cur'), auto;
-    min-height: 100vh;
-}
-
-/* Hand cursor for interactive elements */
-a, button, [role="button"],
-.project-card, .layout-toggle, .bg-switch, .bg-visibility,
-.nav-link, .mobile-menu-link, .social-link, .hamburger,
-.footer-link, .modal-close, [data-modal] {
-    cursor: url('assets/pointer.cur'), pointer;
-}
-
-/* ============================================
-   Dotted Surface
-   ============================================ */
-#dotted-surface {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    transition: opacity 0.5s ease;
-}
-
-#dotted-surface.dots-hidden {
-    opacity: 0;
-}
-
-/* ============================================
-   Background Paths (SVG flowing curves)
-   ============================================ */
-#background-paths {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-}
-
-#background-paths.paths-visible {
-    opacity: 0.1;
-}
-
-/* ============================================
-   Background Grid (CSS pattern)
-   ============================================ */
-#background-grid {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-    background-size: 24px 24px;
-    -webkit-mask-image: radial-gradient(ellipse at center, black, transparent);
-    mask-image: radial-gradient(ellipse at center, black, transparent);
-}
-
-#background-grid.grid-visible {
-    opacity: 1;
-}
-
-@keyframes path-flow {
-    from {
-        stroke-dashoffset: 0;
-    }
-    to {
-        stroke-dashoffset: 2;
-    }
-}
-
-/* ============================================
-   Radial Glow — matches home page exactly
-   ============================================ */
-.glow {
-    display: none;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    width: 150vw;
-    height: 150vh;
-    border-radius: 8px;
-    pointer-events: none;
-    z-index: 0;
-    background: radial-gradient(
-        circle,
-        rgba(0, 120, 255, 0.95) 0%,
-        rgba(0, 90, 220, 0.7) 20%,
-        rgba(0, 60, 180, 0.35) 38%,
-        rgba(0, 35, 130, 0.12) 52%,
-        rgba(0, 20, 80, 0.04) 66%,
-        rgba(0, 10, 40, 0.01) 80%,
-        transparent 100%
-    );
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.6);
-    animation: glow-enter 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards,
-               glow-breathe 4s ease-in-out 2.1s infinite;
-}
-
-@keyframes glow-enter {
-    to {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
-}
-
-@keyframes glow-breathe {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
-}
-
-/* Page exit — matches home's exit (shrink to scale 0, fade) */
-.page-exit-active .glow {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0) !important;
-    animation: none !important;
-    transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1),
-                transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
-}
-
-/* ============================================
-   Navigation
-   ============================================ */
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    padding: 1.5rem 60px;
-}
-
-/* Progressive blur behind navbar — base layer: linear-gradient tint + light backdrop blur, fading out toward the bottom edge */
-.navbar::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    bottom: -40px;
-    z-index: -1;
-    background: linear-gradient(
-        to bottom,
-        rgba(0, 12, 25, 0.98) 0%,
-        rgba(0, 12, 25, 0.78) 25%,
-        rgba(0, 12, 25, 0.55) 50%,
-        rgba(0, 12, 25, 0.3) 75%,
-        rgba(0, 12, 25, 0) 100%
-    );
-    backdrop-filter: blur(8px) saturate(140%);
-    -webkit-backdrop-filter: blur(8px) saturate(140%);
-    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
-    transition: opacity 0.4s ease;
-}
-
-/* Progressive blur — heavier top layer that ramps off by the middle, stacking with the base for a graduated falloff */
-.navbar::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    bottom: -40px;
-    z-index: -1;
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 25%, transparent 60%);
-    mask-image: linear-gradient(to bottom, black 0%, black 25%, transparent 60%);
-    transition: opacity 0.4s ease;
-}
-
-.hamburger {
-    display: none;
-}
-
-.mobile-menu {
-    display: none;
-}
-
-.nav-logo {
-    position: absolute;
-    left: 60px;
-    top: 50%;
-    transform: translateY(-50%);
-    opacity: 0;
-    animation: nav-enter-logo 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
-}
-
-/* Navbar padding is symmetric (20px top/bottom), so the logo and nav-links
-   already share one centerline — no vertical nudge needed. */
-
-@keyframes nav-enter-logo {
-    to { opacity: 1; }
-}
-
-.nav-logo img {
-    height: 48px;
-    width: auto;
-    display: block;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 24px;
-    min-width: 115px;
-    border-radius: 8px;
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-weight: 600;
-    font-size: var(--text-16);
-    color: #fff;
-    text-decoration: none;
-    transition: color 0.2s ease, background 0.2s ease;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateY(-20px);
-    animation: nav-enter cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.nav-link:nth-child(1) { animation-delay: 0.2s; animation-duration: 0.5s; }
-.nav-link:nth-child(2) { animation-delay: 0.25s; animation-duration: 0.45s; }
-.nav-link:nth-child(3) { animation-delay: 0.3s; animation-duration: 0.4s; }
-.nav-link:nth-child(4) { animation-delay: 0.35s; animation-duration: 0.35s; }
-.nav-link:nth-child(5) { animation-delay: 0.4s; animation-duration: 0.3s; }
-
-@keyframes nav-enter {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.nav-link:hover {
-    background: rgba(255, 255, 255, 0.06);
-}
-
-.nav-link.active {
-    color: #1180f9;
-    background: rgba(17, 128, 249, 0.08);
-}
-
-/* Nav exit */
-.nav-exiting .nav-link {
-    opacity: 0 !important;
-    transform: translateY(-20px) !important;
-}
-
-.nav-exiting .nav-link:nth-child(5) { transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important; transition-delay: 0s !important; }
-.nav-exiting .nav-link:nth-child(4) { transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important; transition-delay: 0s !important; }
-.nav-exiting .nav-link:nth-child(3) { transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important; transition-delay: 0.05s !important; }
-.nav-exiting .nav-link:nth-child(2) { transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important; transition-delay: 0.1s !important; }
-.nav-exiting .nav-link:nth-child(1) { transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important; transition-delay: 0.15s !important; }
-
-/* ============================================
-   Background Controls — right side of navbar
-   ============================================ */
-.bg-controls {
-    position: absolute;
-    right: 60px;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    z-index: 10;
-    opacity: 0;
-    animation: nav-enter-logo 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
-}
-
-.bg-switch,
-.bg-visibility {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 4px;
-    border: none;
-    background: none;
-    color: #fff;
-    font-size: var(--text-28);
-    cursor: url('assets/pointer.cur'), pointer;
-    transition: color 0.2s ease, background 0.2s ease;
-}
-
-.bg-switch:hover,
-.bg-visibility:hover {
-    background: rgba(255, 255, 255, 0.08);
-}
-
-/* Tooltip — appears below on hover */
-.bg-switch::before,
-.bg-visibility::before {
-    content: attr(data-tooltip);
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%) translateY(-4px);
-    padding: 6px 12px;
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: 4px;
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: var(--text-12);
-    font-weight: 500;
-    color: #fff;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.bg-switch:hover::before,
-.bg-visibility:hover::before {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-}
-
-/* Dimmed when animation is hidden */
-.bg-switch.bg-hidden {
-    color: rgba(255, 255, 255, 0.3);
-}
-
-/* Nav exit — fade controls */
-.nav-exiting .bg-controls {
-    opacity: 0 !important;
-    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-/* ============================================
-   Motion Layout — page wrapper (mirrors .vibes-layout)
-   Owns the page-level padding (so the navbar offset and side gutters
-   live in one place) and a single fade-in that covers all children.
-   ============================================ */
-.motion-layout {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    min-height: 100dvh;
-    padding: 96px 120px 60px;
-    opacity: 0;
-    animation: motion-layout-fade 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
-}
-
-@keyframes motion-layout-fade {
-    to { opacity: 1; }
-}
-
-/* ============================================
-   Motion Hero — title with fanned tool logos
-   ============================================ */
-.motion-hero {
-    margin: 0 auto 80px;
-    text-align: center;
-}
-
-.hero-title-wrap {
-    position: relative;
-    display: inline-block;
-    margin-bottom: 24px;
-    padding: 0 60px;
-    /* Drives the chip fan-out distance — matches the title font-size */
-    --fan: 60px;
-}
-
-.motion-hero-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 800;
-    font-size: var(--text-60);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    color: #fff;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: motion-hero-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
-    position: relative;
-    z-index: 1;
-}
-
-.motion-hero-title-accent {
-    background: linear-gradient(135deg, #1180f9 0%, #66d2ff 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.motion-hero-blurb {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-weight: 400;
-    font-size: var(--text-18);
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.7);
-    max-width: 580px;
-    margin: 0 auto;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: motion-hero-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
-}
-
-@keyframes motion-hero-up {
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* Easter-egg hint — cursor-following tooltip; only appears while a chip is hovered */
-.hero-hint {
-    position: fixed;
-    top: 0;
-    left: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 14px 7px 12px;
-    border-radius: 4px;
-    background: rgba(17, 128, 249, 0.12);
-    border: 1px solid rgba(17, 128, 249, 0.25);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    font-family: 'Space Mono', monospace;
-    font-size: var(--text-12);
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.85);
-    letter-spacing: 0.01em;
-    opacity: 0;
-    transform: translate(16px, 16px);
-    pointer-events: none;
-    z-index: 1000;
-    transition: opacity 0.18s ease;
-    will-change: transform, opacity;
-}
-
-.hero-hint.is-visible {
-    opacity: 1;
-}
-
-.hero-hint i {
-    font-size: var(--text-14);
-    color: #5aa3ff;
-    animation: hint-pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes hint-pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(0.9); }
-}
-
-/* Click-bonk feedback — brief brightness flash (transform stays untouched
-   so the fan-out animation's forwards state isn't lost). */
-.hero-logo-chip.chip-bonk {
-    filter: brightness(1.7) drop-shadow(0 0 12px rgba(91, 163, 255, 0.65));
-    transition: filter 0.12s ease;
-}
-
-/* Fanned tool-logo chips — start stacked at the center of the title,
-   then fan outward to their final positions on entrance. */
-.hero-logo-chip {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    margin-top: -32px;  /* half of height — keeps chip centered */
-    margin-left: -32px; /* half of width */
-    width: 64px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    /* Bare tool logos — no keycap frame, just the icon. */
-    z-index: 0;
-    opacity: 0;
-    transform: translate(0, 0) scale(0.4) rotate(0deg);
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hero-logo-chip img {
-    width: 40px;
-    height: 40px;
-    display: block;
-}
-
-/* Chips are decorative — no hover state (they aren't clickable). */
-
-.hero-logo-tl { animation: fan-tl 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards; }
-.hero-logo-tr { animation: fan-tr 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.62s forwards; }
-.hero-logo-bl { animation: fan-bl 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.69s forwards; }
-.hero-logo-br { animation: fan-br 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.76s forwards; }
-
-@keyframes fan-tl {
-    to {
-        opacity: 1;
-        transform: translate(calc(var(--fan) * -2.8), calc(var(--fan) * -0.7)) scale(1) rotate(-14deg);
-    }
-}
-@keyframes fan-tr {
-    to {
-        opacity: 1;
-        transform: translate(calc(var(--fan) *  2.8), calc(var(--fan) * -0.75)) scale(1) rotate(12deg);
-    }
-}
-@keyframes fan-bl {
-    to {
-        opacity: 1;
-        transform: translate(calc(var(--fan) * -2.7), calc(var(--fan) *  0.85)) scale(1) rotate(10deg);
-    }
-}
-@keyframes fan-br {
-    to {
-        opacity: 1;
-        transform: translate(calc(var(--fan) *  2.7), calc(var(--fan) *  0.9)) scale(1) rotate(-12deg);
-    }
-}
-
-.hero-title-wrap:hover .hero-logo-tl { transform: translate(calc(var(--fan) * -2.85), calc(var(--fan) * -0.8)) scale(1) rotate(-18deg); }
-.hero-title-wrap:hover .hero-logo-tr { transform: translate(calc(var(--fan) *  2.85), calc(var(--fan) * -0.85)) scale(1) rotate(16deg); }
-.hero-title-wrap:hover .hero-logo-bl { transform: translate(calc(var(--fan) * -2.75), calc(var(--fan) *  0.95)) scale(1) rotate(14deg); }
-.hero-title-wrap:hover .hero-logo-br { transform: translate(calc(var(--fan) *  2.75), calc(var(--fan) *  1.0)) scale(1) rotate(-16deg); }
-
-/* ============================================
-   Motion Grid — vibes-style card grid
-   ============================================ */
-/* Bento: motion videos span two of four columns; interaction tiles take one */
-/* The video wall: three rows across the full width. Each card is a panel like
-   the UX/UI cards: the video at its own shape, then its name and a line about
-   it. flex-grow shares a row out in proportion to the videos' shapes (16:9 is
-   16, 3:4 is 6.75) after each card's 24px of padding, so the videos in a row
-   are all the same height and none are cropped. */
-.motion-grid {
-    --wall-gap: 16px;
-    flex: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--wall-gap);
-    width: min(100vw - 240px, 1440px);
-}
-
-.motion-row {
-    display: flex;
-    gap: var(--wall-gap);
-}
-
-.motion-card {
-    flex: 16 1 24px;
-    min-width: 0;
-}
-
-.motion-card.motion-card-tile {
-    flex: 6.75 1 24px;
-}
-
-.motion-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    background: rgba(255, 255, 255, 0.025);
-    /* border: 1px solid rgba(255, 255, 255, 0.08); */
-    border-radius: 4px;
     overflow: hidden;
-    cursor: url('assets/pointer.cur'), pointer;
-    transition: background 0.3s ease, border-color 0.3s ease;
-    opacity: 0;
-    transform: translateY(28px);
-    animation: motion-card-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
 }
 
-.motion-card:nth-child(1) { animation-delay: 0.6s; }
-.motion-card:nth-child(2) { animation-delay: 0.7s; }
-.motion-card:nth-child(3) { animation-delay: 0.8s; }
-.motion-card:nth-child(4) { animation-delay: 0.9s; }
-.motion-card:nth-child(5) { animation-delay: 1.0s; }
-.motion-card:nth-child(6) { animation-delay: 1.1s; }
-.motion-card:nth-child(7) { animation-delay: 1.2s; }
-.motion-card:nth-child(8) { animation-delay: 1.3s; }
-.motion-card:nth-child(9) { animation-delay: 1.4s; }
-.motion-card:nth-child(10) { animation-delay: 1.5s; }
-.motion-card:nth-child(11) { animation-delay: 1.6s; }
-.motion-card:nth-child(12) { animation-delay: 1.7s; }
-
-@keyframes motion-card-up {
-    to { opacity: 1; transform: translateY(0); }
+/* ---- Page title ---------------------------------------------------------- */
+.page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 72px 0 56px;
 }
+
+.page-head-line {
+    margin: 0;
+    font-size: var(--text-16);
+    color: var(--muted);
+}
+
+.page-head-title {
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 4.6vw, 4rem);
+    line-height: 1.02;
+}
+
+/* ---- Video wall ---------------------------------------------------------- */
+/* Three equal columns; every card is the same width and height. Wide videos
+   fill the 16:9 frame, portrait recordings sit whole in it on their own dark
+   stage. */
+.motion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.motion-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: var(--motion-card-pad);
+    border-radius: var(--motion-card-radius);
+    background: var(--card);
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+
+/* Entrance and scroll reveal come from site.css / site.js (shared Motion) */
 
 .motion-card:hover {
-    background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(255, 255, 255, 0.22);
+    background: var(--card-hover);
+}
+
+.motion-card:focus-visible {
+    outline-offset: 4px;
+    border-radius: var(--motion-card-radius);
 }
 
 .motion-card-preview {
     position: relative;
-    background: #0a0a0d;
-}
-
-/* Light-bg variant for cards whose source video has a white background */
-.motion-card-preview-light {
-    background: #fff;
-}
-.motion-card-preview-light .motion-card-frame {
-    background: #fff;
-}
-
-/* The panel (its square edge is in pixel-theme.css), with the video inset */
-.motion-card {
-    box-sizing: border-box;
-    gap: 10px;
-    padding: 12px;
-}
-
-.motion-card-preview {
     flex: none;
     aspect-ratio: 16 / 9;
-    box-shadow: 0 0 0 2px #0c0b0a;
-}
-
-.motion-card-tile .motion-card-preview {
-    aspect-ratio: 3 / 4;
-}
-
-.motion-card-frame {
-    height: 100%;
 }
 
 .motion-card-frame {
     position: relative;
     width: 100%;
+    height: 100%;
     overflow: hidden;
-    background: #0a0a0d;
+    border-radius: var(--motion-frame-radius);
+    background: var(--media-bg);
 }
 
 .motion-card-frame video {
@@ -667,386 +112,109 @@ a, button, [role="button"],
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
     transform: scale(1.001);
-    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.7s var(--ease-out);
+}
+
+/* Portrait recordings: whole, on the dark stage they were recorded on */
+.motion-card-tile .motion-card-frame {
+    background: #000;
+}
+
+.motion-card-tile .motion-card-frame video {
+    object-fit: contain;
 }
 
 .motion-card:hover .motion-card-frame video {
     transform: scale(1.03);
 }
 
-.motion-card-frame-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-        linear-gradient(to bottom, transparent 60%, rgba(0, 0, 2, 0.35) 100%),
-        radial-gradient(ellipse at top right, rgba(17, 128, 249, 0.08), transparent 60%);
-    opacity: 0.9;
-    transition: opacity 0.4s ease;
-}
-
-.motion-card:hover .motion-card-frame-overlay {
-    opacity: 0.4;
-}
-
-/* The name and a line about it sit under the video. The tags drop in at the
-   video's top right on hover, as on the UX/UI cards. */
-.motion-card-body {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-    padding: 2px 2px 0;
-}
-
-.motion-card-description {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
+/* Tag and year drop in over the video's top right on hover */
 .motion-card-tags {
     position: absolute;
-    top: 12px;
-    right: 12px;
+    top: 10px;
+    right: 10px;
     z-index: 2;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 6px 12px;
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: var(--text-14);
+    gap: 8px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--chip-bg);
     color: #fff;
+    font-size: var(--text-13);
+    line-height: 1.5;
     pointer-events: none;
     opacity: 0;
-    transform: translateY(-12px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.motion-card-tags span:last-child {
+    font-family: var(--font-pixel);
 }
 
 .motion-card-tag-divider {
     width: 1px;
-    height: 16px;
-    background: rgba(255, 255, 255, 0.4);
+    height: 12px;
+    background: rgba(255, 255, 255, 0.35);
 }
 
-.motion-card:hover .motion-card-tags {
+.motion-card:hover .motion-card-tags,
+.motion-card:focus-visible .motion-card-tags {
     opacity: 1;
     transform: none;
 }
 
-.motion-card-header {
+/* Name and a line about it under the video, one line each so every card
+   is the same height */
+.motion-card-body {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.motion-card-titlewrap {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
+    flex-direction: column;
+    gap: 6px;
     min-width: 0;
+    padding: 0 8px 8px;
 }
 
 .motion-card-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: var(--text-28);
-    letter-spacing: -0.01em;
-    color: #fff;
-    line-height: 1.1;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    font-size: var(--text-22);
+    line-height: 1.2;
+    color: var(--ink);
 }
 
 .motion-card-description {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: var(--text-15);
-    line-height: 1.55;
-    color: rgba(255, 255, 255, 0.82);
-}
-
-/* The specificity beats the page-wide title size in pixel-theme.css */
-.motion-grid .motion-card-title {
-    font-size: var(--text-24);
-    line-height: 1;
-}
-
-.motion-grid .motion-card-description {
-    font-size: var(--text-14);
-    line-height: 1.4;
-    color: #c9c8c6;
-}
-
-/* Too narrow for one screen: wide videos go full width, portrait ones pair up.
-   The rows dissolve so every card lands in the same two-column grid. */
-@media (max-width: 900px) {
-    .motion-layout {
-        display: block;
-        min-height: 0;
-        padding: 112px 20px 96px;
-    }
-
-    .motion-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: auto;
-    }
-
-    .motion-row {
-        display: contents;
-    }
-
-    .motion-card {
-        grid-column: 1 / -1;
-    }
-
-    .motion-card.motion-card-tile {
-        grid-column: auto;
-    }
-}
-
-/* ============================================
-   Project Cards (3D Carousel)
-   ============================================ */
-.project-card {
-    position: absolute;
-    width: 956px;
-    max-width: 58%;
-    height: 599px;
-    max-height: 36.3vw;
-    border-radius: 4px;
+    margin: 0;
     overflow: hidden;
-    opacity: 0;
-    transform: translateX(0) rotateY(0deg) scale(0.5);
-    z-index: 0;
-    pointer-events: none;
-    cursor: url('assets/pointer.cur'), pointer;
-}
-
-/* Dimming overlay */
-.project-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0);
-    z-index: 10;
-    border-radius: inherit;
-    pointer-events: none;
-}
-
-/* Enable transitions after initial positioning */
-.carousel-ready .project-card {
-    opacity: 1;
-    transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
-                opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
-                z-index 0s linear 0.2s;
-}
-
-/* After entrance — switch to snappier transitions for navigation */
-.carousel-ready.entrance-done .project-card {
-    transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
-                z-index 0s linear 0.2s;
-}
-
-.carousel-ready .project-card::after {
-    transition: background 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-/* Active center card */
-.project-card.pos-center {
-    transform: translateX(0) rotateY(0deg) scale(1);
-    z-index: 4;
-    pointer-events: auto;
-}
-
-.project-card.pos-center::after {
-    background: rgba(0, 0, 0, 0);
-}
-
-/* Left peek card */
-.project-card.pos-left {
-    transform: translateX(-105%) rotateY(30deg) scale(0.75);
-    z-index: 3;
-}
-
-.project-card.pos-left::after {
-    background: rgba(0, 0, 0, 0.45);
-}
-
-/* Right peek card */
-.project-card.pos-right {
-    transform: translateX(105%) rotateY(-30deg) scale(0.75);
-    z-index: 3;
-}
-
-.project-card.pos-right::after {
-    background: rgba(0, 0, 0, 0.45);
-}
-
-/* Back card (hidden behind center) */
-.project-card.pos-back {
-    transform: translateX(0) rotateY(0deg) scale(0.5);
-    z-index: 0;
-}
-
-.project-card.pos-back::after {
-    background: rgba(0, 0, 0, 1);
-}
-
-/* Placeholder for empty cards */
-.project-placeholder {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Video on card */
-.project-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    /* object-fit: cover; */
-    /* border-radius: 4px; */
-    z-index: 1;
-    background: black;
-}
-
-/* Full-height card (Clarity) — desktop only */
-.project-card.card-full-height {
-    height: 100%;
-}
-
-/* Hover: scale (center card only) */
-.project-card.pos-center:hover {
-    transform: translateX(0) rotateY(0deg) scale(1.02);
-}
-
-/* Page exit */
-.page-exit-active .motion-layout,
-.page-exit-active .social-links {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1),
-                transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-.page-exit-active #dotted-surface,
-.page-exit-active #background-paths,
-.page-exit-active #background-grid {
-    opacity: 0;
-    transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-.page-exit-active .nav-logo {
-    opacity: 0 !important;
-    transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
-}
-
-/* ============================================
-   Social Links
-   ============================================ */
-.social-links {
-    position: fixed;
-    bottom: 40px;
-    right: 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    z-index: 50;
-}
-
-.social-link {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 4px;
-    border: 1.5px solid rgba(255, 255, 255, 0.4);
-    color: rgba(255, 255, 255, 1);
-    font-size: var(--text-24);
-    text-decoration: none;
-    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    opacity: 0;
-    animation: social-enter cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.social-link:nth-child(1) { animation-delay: 0.4s; animation-duration: 1.0s; }
-.social-link:nth-child(2) { animation-delay: 0.5s; animation-duration: 0.9s; }
-.social-link:nth-child(3) { animation-delay: 0.6s; animation-duration: 0.8s; }
-
-@keyframes social-enter {
-    from {
-        opacity: 0;
-        transform: translateX(16px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-.social-link:hover {
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.8);
-    background: rgba(255, 255, 255, 0.08);
-}
-
-/* Tooltip — appears to the left on hover */
-.social-link::before {
-    content: attr(data-tooltip);
-    position: absolute;
-    right: calc(100% + 10px);
-    top: 50%;
-    transform: translateY(-50%) translateX(4px);
-    padding: 6px 12px;
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: 4px;
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: var(--text-12);
-    font-weight: 500;
-    color: #fff;
     white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    text-overflow: ellipsis;
+    font-size: var(--text-14);
+    line-height: 1.45;
+    color: var(--muted);
 }
 
-.social-link:hover::before {
-    opacity: 1;
-    transform: translateY(-50%) translateX(0);
-}
-
-/* ============================================
-   Modal — media card / pager
-   ============================================ */
+/* ---- Popup --------------------------------------------------------------- */
 .modal-overlay {
     position: fixed;
     inset: 0;
     z-index: 200;
-    background: rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 16px;
     padding: 24px 16px;
+    background: var(--scrim);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.35s ease;
-    /* Card width tracks the 16:9 video so the video + info always fit the
-       viewport: whatever's left after the pager and info panel. */
+    /* Card width tracks the 16:9 video so the video and info always fit the
+       viewport: whatever's left after the pager and info */
     --modal-w: min(1040px, 100%, calc((100svh - 356px) * 16 / 9));
 }
 
@@ -1055,31 +223,30 @@ a, button, [role="button"],
     pointer-events: auto;
 }
 
-/* Media card — non-scrolling shell so the close button stays pinned while
-   .modal-scroll (video + info + extra videos) scrolls underneath it. */
+/* Solid card. Doesn't scroll itself, so the close button stays put while
+   .modal-scroll moves underneath it */
 .modal-content {
     position: relative;
     display: flex;
     flex-direction: column;
+    flex: 0 1 auto;
     width: max(var(--modal-w), min(560px, 100%));
     min-height: 0;
-    flex: 0 1 auto;
-    background: var(--page-surface);
-    /* border: 1px solid rgba(255, 255, 255, 0.08); */
-    border-radius: 4px;
     overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-    transform: translateY(30px) scale(0.96);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: var(--modal-radius);
+    background: var(--card);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    transform: translateY(24px) scale(0.97);
+    transition: transform 0.35s var(--ease-out);
 }
 
 .modal-overlay.modal-open .modal-content {
-    transform: translateY(0) scale(1);
+    transform: none;
 }
 
-/* When opening via card animation, snap content to final position immediately */
+/* Opening from a card: the video flies in, so the card is already in place */
 .modal-overlay.modal-animated .modal-content {
-    transform: translateY(0) scale(1);
+    transform: none;
     transition: none;
 }
 
@@ -1096,40 +263,41 @@ a, button, [role="button"],
 
 .modal-close {
     position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 44px;
-    height: 44px;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: color-mix(in srgb, var(--page-bg) 55%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: #fff;
-    font-size: var(--text-20);
-    cursor: url('assets/pointer.cur'), pointer;
+    top: 14px;
+    right: 14px;
+    z-index: 10;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s ease, transform 0.16s ease;
-    z-index: 10;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .modal-close:hover {
-    background: color-mix(in srgb, var(--page-bg) 80%, transparent);
+    background: rgba(13, 13, 12, 0.9);
 }
 
 .modal-close:active {
     transform: scale(0.94);
 }
 
-/* Target slot where the flying video lands — full-bleed top of the card */
+/* Where the flying video lands: the top of the card. Its corners match the
+   card's so the hand-off from the flying copy is seamless (motion.js reads
+   this radius). */
 .modal-video-target {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #000;
     overflow: hidden;
+    border-radius: var(--modal-radius) var(--modal-radius) 0 0;
+    background: #000;
 }
 
 .modal-video-target video {
@@ -1138,12 +306,11 @@ a, button, [role="button"],
     width: 100%;
     height: 100%;
     object-fit: contain;
-    display: block;
     background: #000;
 }
 
-/* Portrait modal — mobile interaction recordings. The 3:4 video fills the
-   card's full height on the left; the info panel sits beside it. */
+/* Portrait popup: mobile recordings. The 3:4 video fills the card's height
+   on the left; the info sits beside it */
 .modal-overlay.modal-portrait {
     --portrait-h: min(760px, calc(100svh - 140px));
 }
@@ -1162,6 +329,7 @@ a, button, [role="button"],
     width: calc(var(--portrait-h) * 3 / 4);
     height: var(--portrait-h);
     aspect-ratio: auto;
+    border-radius: var(--modal-radius) 0 0 var(--modal-radius);
 }
 
 .modal-portrait .modal-panel:not([hidden]) {
@@ -1177,84 +345,91 @@ a, button, [role="button"],
     gap: 16px;
 }
 
-/* The info column is narrow beside a vertical video, so the title gets its own
+/* The info column is narrow beside a tall video, so the title takes its own
    line and the tag and year sit together underneath */
 .modal-portrait .modal-title {
     flex-basis: 100%;
 }
 
-/* Info panel */
+.modal-portrait .modal-year {
+    margin-left: 0;
+}
+
+/* Info */
 .modal-info {
-    padding: 28px 32px 30px;
-    font-family: 'IBM Plex Sans', sans-serif;
-    color: #fff;
+    padding: 28px 32px 32px;
+    color: var(--ink);
+}
+
+.modal-info p {
+    margin: 0;
 }
 
 .modal-info-head {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px 12px;
+    gap: 10px 12px;
 }
 
 .modal-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: var(--text-22);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-    color: #fff;
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    font-size: var(--text-28);
+    line-height: 1.1;
+    color: var(--ink);
 }
 
 .modal-tag {
     padding: 3px 10px;
-    border-radius: 4px;
-    background: rgba(17, 128, 249, 0.16);
-    color: #7cbcff;
-    font-size: var(--text-14);
+    border-radius: 8px;
+    background: var(--pill);
+    color: var(--body);
+    font-size: var(--text-13);
     font-weight: 500;
     line-height: 1.5;
 }
 
 .modal-year {
     margin-left: auto;
-    font-family: 'Space Mono', monospace;
-    font-size: var(--text-12);
-    color: rgba(255, 255, 255, 0.4);
+    font-family: var(--font-pixel);
+    font-size: var(--text-14);
+    color: var(--muted);
 }
 
 .modal-desc {
-    margin-top: 10px;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    font-size: var(--text-16);
-    line-height: 1.55;
-    color: rgba(255, 255, 255, 0.6);
     max-width: 68ch;
+    margin-top: 14px;
+    font-size: var(--text-16);
+    line-height: 1.6;
+    color: var(--body);
 }
 
 .modal-built {
-    margin-top: 24px;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
+    margin-top: 24px;
 }
 
 .modal-built-label {
-    font-size: var(--text-16);
+    font-size: var(--text-14);
+    color: var(--muted);
+}
+
+.modal-info .modal-built-tools {
+    margin-top: 2px;
+    font-size: var(--text-15);
     font-weight: 500;
-    color: #fff;
+    color: var(--ink);
 }
 
-.modal-built-tools {
-    margin-top: 4px;
-    font-size: var(--text-16);
-    color: rgba(255, 255, 255, 0.6);
-}
-
-/* Overlapping tool-logo stack */
+/* Tool logos: overlapping white circles, ringed in the card colour */
 .modal-tool-logos {
     display: flex;
     flex-shrink: 0;
@@ -1262,168 +437,159 @@ a, button, [role="button"],
 }
 
 .modal-tool-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 38px;
     height: 38px;
     margin-left: -10px;
     border-radius: 50%;
-    background: #fff;
-    border: 2px solid var(--page-surface);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: var(--logo-disc);
+    box-shadow: 0 0 0 3px var(--card);
 }
 
 .modal-tool-logo img {
     width: 20px;
     height: 20px;
-    display: block;
 }
 
-/* Additional videos for multi-video projects — stacked below the info */
+/* Extra videos for multi-video projects, stacked below the info */
 .modal-extras {
-    padding: 0 32px 32px;
     display: flex;
     flex-direction: column;
     gap: 20px;
+    padding: 0 32px 32px;
 }
 
 .modal-video-short {
     width: 100%;
-    background: #000;
-    border-radius: 4px;
     overflow: hidden;
+    border-radius: 16px;
+    background: #000;
 }
 
 .modal-video-short video {
     width: 100%;
     height: auto;
-    display: block;
 }
 
-/* Pager — prev / count / next */
+/* Pager: prev, count, next */
 .modal-pager {
     display: flex;
-    align-items: center;
-    gap: 12px;
     flex-shrink: 0;
-}
-
-/* Prev/next are keycaps matching the nav; the count is a flat plate */
-.modal-pager-btn,
-.modal-pager-count {
-    height: 48px;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    display: flex;
     align-items: center;
-    justify-content: center;
-}
-
-.modal-pager-btn {
-    width: 48px;
-    font-size: var(--text-20);
-    background: var(--page-surface-2);
-    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35);
-    color: var(--page-muted);
-    cursor: url('assets/pointer.cur'), pointer;
-    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.12s ease, translate 0.12s ease;
-}
-
-.modal-pager-btn:hover {
-    background: color-mix(in srgb, var(--page-surface-2) 80%, white 6%);
-    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
-    color: #fff;
-    translate: 0 2px;
-}
-
-.modal-pager-btn:active {
-    background: #fff;
-    border-color: #fff;
-    color: var(--page-bg);
-}
-
-.modal-pager-btn:focus-visible {
-    outline: 2px solid rgba(255, 255, 255, 0.8);
-    outline-offset: 2px;
-}
-
-.modal-pager-count {
-    background: var(--page-surface);
-    border-color: var(--page-line);
-    color: var(--page-muted);
-    min-width: 72px;
-    padding: 0 16px;
-    font-family: 'Space Mono', monospace;
-    font-size: var(--text-16);
-    font-variant-numeric: tabular-nums;
-}
-
-/* Pager drifts in with the overlay, and back out on close */
-.modal-pager {
+    gap: 6px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--card);
     opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.35s var(--ease-out);
 }
 
 .modal-overlay.modal-open .modal-pager {
     opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.15s;
+    transform: none;
+    transition-delay: 0.12s;
 }
 
-/* Flying video — animates from card to modal (and back on close) */
+.modal-pager-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--btn);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.modal-pager-btn:hover {
+    background: var(--btn-hover);
+}
+
+.modal-pager-btn:active {
+    transform: scale(0.94);
+}
+
+.modal-pager-count {
+    min-width: 56px;
+    padding: 0 8px;
+    text-align: center;
+    font-family: var(--font-pixel);
+    font-size: var(--text-15);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+/* The video in flight between a card and the popup (both ways) */
 .flying-video {
     position: fixed;
     z-index: 300;
-    border-radius: 4px;
     overflow: hidden;
-    /* Force clipping during GPU-composited animation */
+    /* Keeps the clip during the GPU-composited move */
     -webkit-mask-image: -webkit-radial-gradient(white, black);
     mask-image: radial-gradient(white, black);
-    transition: left 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                top 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                border-radius 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: left 0.5s var(--ease-out),
+                top 0.5s var(--ease-out),
+                width 0.5s var(--ease-out),
+                height 0.5s var(--ease-out),
+                border-radius 0.5s var(--ease-out);
 }
 
 .flying-video video {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    background: black;
+    background: #000;
 }
 
-/* Modal content fade-in for elements after the video */
+/* Info rises in after the video lands, and drops away first on close */
 .modal-fade-in {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.4s ease, transform 0.4s ease;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.35s var(--ease-out);
 }
 
 .modal-overlay.modal-open .modal-fade-in.revealed {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+}
+
+/* ---- Smaller screens ----------------------------------------------------- */
+@media (max-width: 1080px) {
+    .motion-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 640px) {
-    .modal-overlay {
+    .page-head {
         gap: 14px;
-        padding: 16px;
-        --modal-w: 100%;
+        padding: 40px 0 32px;
     }
 
-    .modal-content {
-        border-radius: 4px;
+    .motion-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .modal-overlay {
+        gap: 12px;
+        padding: 16px;
+        --modal-w: 100%;
+        --modal-radius: 22px;
     }
 
     .modal-close {
         top: 10px;
         right: 10px;
-        width: 34px;
-        height: 34px;
-        font-size: var(--text-16);
+        width: 36px;
+        height: 36px;
     }
 
     .modal-info {
@@ -1431,17 +597,11 @@ a, button, [role="button"],
     }
 
     .modal-title {
-        font-size: var(--text-18);
+        font-size: var(--text-22);
     }
 
-    .modal-tag {
-        font-size: var(--text-12);
-    }
-
-    .modal-desc,
-    .modal-built-label,
-    .modal-built-tools {
-        font-size: var(--text-14);
+    .modal-desc {
+        font-size: var(--text-15);
     }
 
     .modal-built {
@@ -1449,17 +609,13 @@ a, button, [role="button"],
     }
 
     .modal-extras {
-        padding: 0 20px 20px;
         gap: 14px;
-    }
-
-    .modal-pager-btn,
-    .modal-pager-count {
-        height: 42px;
+        padding: 0 20px 20px;
     }
 
     .modal-pager-btn {
-        width: 42px;
+        width: 38px;
+        height: 38px;
     }
 
     /* Portrait stacks: video on top, capped so the info still peeks in */
@@ -1476,344 +632,18 @@ a, button, [role="button"],
         height: auto;
         aspect-ratio: 3 / 4;
         max-height: calc(100svh - 260px);
+        border-radius: var(--modal-radius) var(--modal-radius) 0 0;
     }
 }
 
-/* ============================================
-   Responsive
-   ============================================ */
-@media (max-width: 1200px) {
-    .navbar {
-        padding: 16px 40px;
-    }
-
-    .nav-link {
-        padding: 8px 16px;
-        font-size: var(--text-13);
-    }
-
-}
-
-@media (max-width: 900px) {
-    .navbar {
-        padding: 12px 24px;
-    }
-
-    .nav-logo {
-        left: 24px;
-    }
-
-    .bg-controls {
-        right: 24px;
-    }
-
-    .nav-link {
-        padding: 6px 12px;
-        font-size: var(--text-12);
-    }
-
-    .nav-logo img {
-        height: 40px;
-    }
-
-}
-
-@media (max-width: 768px) {
-    .hero-title-wrap {
-        padding: 0 36px;
-    }
-
-    .hero-logo-chip {
-        width: 56px;
-        height: 56px;
-        margin-top: -28px;
-        margin-left: -28px;
-        border-radius: 4px;
-    }
-
-    .hero-logo-chip img {
-        width: 30px;
-        height: 30px;
-    }
-
-    .motion-hero-blurb {
-        font-size: var(--text-16);
-    }
-}
-
-@media (max-width: 640px) {
-    .navbar {
-        padding: 3rem;
-        z-index: 110;
-    }
-
-    .motion-hero-title {
-        font-size: var(--text-52);
-    }
-
-    .hero-title-wrap {
-        padding: 0 28px;
-        --fan: 56px;
-    }
-
-    .hero-logo-chip {
-        width: 48px;
-        height: 48px;
-        margin-top: -24px;
-        margin-left: -24px;
-        border-radius: 4px;
-    }
-
-    .hero-logo-chip img {
-        width: 26px;
-        height: 26px;
-    }
-
-    .nav-logo {
-        left: 16px;
-    }
-
-    .bg-controls {
-        position: static;
-        transform: none;
-    }
-
-    .bg-switch,
-    .bg-visibility {
-        width: 40px;
-        height: 40px;
-        font-size: var(--text-24);
-    }
-
-    .nav-links {
-        display: none !important;
-    }
-
-    .nav-logo img {
-        height: 3rem;
-    }
-
-    .project-card {
-        width: 90vw;
-        max-width: 90vw;
-        height: 70vh;
-        max-height: none;
-    }
-
-    .project-card.card-full-height {
-        height: 70vh;
-    }
-
-    .project-card.pos-left {
-        transform: translateX(-85%) rotateY(20deg) scale(0.65);
-        opacity: 0.4;
-    }
-
-    .project-card.pos-right {
-        transform: translateX(85%) rotateY(-20deg) scale(0.65);
-        opacity: 0.4;
-    }
-
-    .social-links {
-        display: none;
-    }
-
-    /* Hamburger button */
-    .hamburger {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 5px;
-        position: absolute;
-        right: 16px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
-        padding: 8px;
-        background: none;
-        border: none;
-        cursor: url('assets/pointer.cur'), pointer;
-        z-index: 110;
-        opacity: 0;
-        animation: nav-enter-logo 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
-    }
-
-    .hamburger-line {
-        display: block;
-        width: 100%;
-        height: 2px;
-        background: #fff;
-        border-radius: 2px;
-        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                    opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .hamburger.is-open .hamburger-line:nth-child(1) {
-        transform: translateY(7px) rotate(45deg);
-    }
-
-    .hamburger.is-open .hamburger-line:nth-child(2) {
-        opacity: 0;
-    }
-
-    .hamburger.is-open .hamburger-line:nth-child(3) {
-        transform: translateY(-7px) rotate(-45deg);
-    }
-
-    /* Mobile menu overlay */
-    .mobile-menu {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2rem;
-        position: fixed;
-        inset: 0;
-        z-index: 105;
-        background: rgba(0, 0, 2, 0.95);
-        backdrop-filter: blur(20px);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .mobile-menu.menu-open {
+@media (prefers-reduced-motion: reduce) {
+    .motion-card {
         opacity: 1;
-        pointer-events: auto;
-    }
-
-    .mobile-menu-link {
-        font-family: 'IBM Plex Sans', sans-serif;
-        font-weight: 600;
-        font-size: var(--text-24);
-        color: #fff;
-        text-decoration: none;
-        padding: 1rem 3rem;
-        border-radius: 8px;
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    .mobile-menu.menu-open .mobile-menu-link {
-        animation: nav-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(1) { animation-delay: 0.1s; }
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(2) { animation-delay: 0.15s; }
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(3) { animation-delay: 0.2s; }
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(4) { animation-delay: 0.25s; }
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(5) { animation-delay: 0.3s; }
-
-    /* Close animation — links slide down + fade out, overlay fades simultaneously */
-    .mobile-menu.menu-closing {
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
-    }
-
-    .mobile-menu.menu-closing .mobile-menu-link {
-        opacity: 1;
-        transform: translateY(0);
-        animation: menu-exit 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .mobile-menu.menu-closing .mobile-menu-link:nth-child(5) { animation-delay: 0s; }
-    .mobile-menu.menu-closing .mobile-menu-link:nth-child(4) { animation-delay: 0s; }
-    .mobile-menu.menu-closing .mobile-menu-link:nth-child(3) { animation-delay: 0.05s; }
-    .mobile-menu.menu-closing .mobile-menu-link:nth-child(2) { animation-delay: 0.1s; }
-    .mobile-menu.menu-closing .mobile-menu-link:nth-child(1) { animation-delay: 0.15s; }
-
-    @keyframes menu-exit {
-        from { opacity: 1; transform: translateY(0); }
-        to { opacity: 0; transform: translateY(12px); }
-    }
-
-    .mobile-menu-link.active {
-        color: #1180f9;
-        background: rgba(17, 128, 249, 0.08);
-    }
-
-    /* Mobile menu socials — horizontal row of icon buttons below the nav links */
-    .mobile-menu-socials {
-        display: flex;
-        gap: 16px;
-        margin-top: 1.5rem;
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    .mobile-menu.menu-open .mobile-menu-socials {
-        animation: nav-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        animation-delay: 0.3s;
-    }
-
-    .mobile-menu.menu-closing .mobile-menu-socials {
-        opacity: 1;
-        transform: translateY(0);
-        animation: menu-exit 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .mobile-menu-social {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 56px;
-        height: 56px;
-        border-radius: 4px;
-        border: 1.5px solid rgba(255, 255, 255, 0.35);
-        color: #fff;
-        font-size: var(--text-24);
-        text-decoration: none;
-        transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .mobile-menu-social:hover {
-        border-color: rgba(255, 255, 255, 0.7);
-        background: rgba(255, 255, 255, 0.08);
-    }
-
-    /* Nav exit — fade hamburger */
-    .nav-exiting .hamburger {
-        opacity: 0 !important;
-        transition: opacity 0.4s ease;
-    }
-}
-
-/* Navigation typography — Pixelify Sans for the keyboard/computer theme.
-   Appended as an override so it wins over each file's earlier .nav-link rule
-   without needing per-page edits to the original declarations. */
-.nav-link,
-.mobile-menu-link {
-    font-family: 'Space Grotesk', sans-serifns-serif;
-    letter-spacing: 0.02em;
-}
-
-/* ==========================================================================
-   Mobile navbar — standardized to match the index.html navbar exactly.
-   Appended last so it wins over this file's earlier navbar rules (logo size
-   was inconsistent and the bar height / logo position varied per page).
-   ========================================================================== */
-@media (max-width: 640px) {
-    .navbar {
-        padding: 0;
-        height: 64px;
-    }
-
-    .nav-logo {
-        left: 16px;
-        top: 22px;
         transform: none;
+        animation: none;
     }
 
-    .nav-logo img,
-    .nav-logo .nav-logo-svg {
-        height: 36px;
-    }
-
-    .hamburger {
-        right: 16px;
-        top: 22px;
-        transform: none;
+    .motion-card:hover .motion-card-frame video {
+        transform: scale(1.001);
     }
 }

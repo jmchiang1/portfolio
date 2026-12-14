@@ -1,5 +1,7 @@
-// Motion page — a wall of every video, playing at once
+// Motion page: a wall of every video, playing at once
 (function () {
+    'use strict';
+
     var cards = Array.from(document.querySelectorAll('.motion-card'));
 
     // Thumbnails loop muted while on screen so the grid feels alive.
@@ -23,10 +25,16 @@
     var modalScroll = modal.querySelector('.modal-scroll');
     var target = modal.querySelector('.modal-video-target');
     var pagerCount = modal.querySelector('.modal-pager-count');
-    var EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
-    var FLY_RADIUS = '4px';
+    var EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
     var currentIndex = -1;
     var busy = false;
+    var returnFocus = null;
+
+    // The flying copy takes the corners of wherever it's leaving and landing,
+    // so it hands off to the card frame and the popup without a jump
+    function radiusOf(el) {
+        return getComputedStyle(el).borderRadius || '0px';
+    }
 
     function cardVideo(i) {
         return cards[i].querySelector('video');
@@ -120,12 +128,11 @@
     // While the modal is still open (prev/next) it goes back paused.
     function mountInCard(video, i, paused) {
         var frame = cards[i].querySelector('.motion-card-frame');
-        var overlay = frame.querySelector('.motion-card-frame-overlay');
         video.muted = true;
         video.controls = false;
         fitToPanel(video, null);
         video.classList.add('project-video');
-        frame.insertBefore(video, overlay);
+        frame.appendChild(video);
         setSource(video, video.dataset.preview);
         if (paused) video.pause();
         else playQuietly(video);
@@ -187,7 +194,9 @@
         busy = true;
         currentIndex = i;
         var video = cardVideo(i);
-        var fromRect = video.getBoundingClientRect();
+        var frame = cards[i].querySelector('.motion-card-frame');
+        var fromRect = frame.getBoundingClientRect();
+        returnFocus = document.activeElement;
 
         // The opened video starts from the top; everything behind it stops
         pauseGrid();
@@ -201,9 +210,10 @@
         modal.offsetHeight;
 
         fitToPanel(video, panel);
-        fly(video, fromRect, target.getBoundingClientRect(), FLY_RADIUS, '0px', function (v) {
+        fly(video, fromRect, target.getBoundingClientRect(), radiusOf(frame), radiusOf(target), function (v) {
             mountInTarget(v, panel);
             revealFadeItems(panel);
+            modal.querySelector('.modal-close').focus({ preventScroll: true });
             busy = false;
         });
     }
@@ -235,12 +245,17 @@
         modal.classList.remove('modal-open', 'modal-animated');
         modal.setAttribute('aria-hidden', 'true');
 
-        fly(video, fromRect, frameRect, '0px', FLY_RADIUS, function (v) {
+        var fromRadius = radiusOf(target);
+        fly(video, fromRect, frameRect, fromRadius, radiusOf(frame), function (v) {
             mountInCard(v, i);
             resumeGrid();
             document.body.style.overflow = '';
             currentIndex = -1;
             busy = false;
+            // Focus goes back to the card that's now showing this video
+            var back = cards[i];
+            if (returnFocus && cards.indexOf(returnFocus) !== -1) back.focus({ preventScroll: true });
+            returnFocus = null;
         });
     }
 
@@ -280,8 +295,20 @@
         };
     }
 
+    // Cards open with a click, or Enter / Space from the keyboard
     cards.forEach(function (card, i) {
+        var title = card.querySelector('.motion-card-title');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-haspopup', 'dialog');
+        if (title) card.setAttribute('aria-label', 'Play ' + title.textContent.trim());
         card.addEventListener('click', function () { openModal(i); });
+        card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openModal(i);
+            }
+        });
     });
 
     modal.querySelector('.modal-close').addEventListener('click', closeModal);
@@ -301,48 +328,4 @@
         if (e.key === 'ArrowLeft') step(-1);
         else if (e.key === 'ArrowRight') step(1);
     });
-
-    // Desktop nav-link + logo exits — handled by the shared GSAP transitions module
-    if (window.PageTransitions) PageTransitions.bindNavLinks();
-
-    // Hamburger menu toggle (mobile)
-    var hamburger = document.querySelector('.hamburger');
-    var mobileMenu = document.querySelector('.mobile-menu');
-
-    if (hamburger && mobileMenu) {
-        function closeMenu(cb) {
-            hamburger.classList.remove('is-open');
-            mobileMenu.classList.remove('menu-open');
-            mobileMenu.classList.add('menu-closing');
-
-            setTimeout(function () {
-                mobileMenu.classList.remove('menu-closing');
-                if (cb) cb();
-            }, 450);
-        }
-
-        hamburger.addEventListener('click', function () {
-            if (mobileMenu.classList.contains('menu-open')) {
-                closeMenu();
-            } else {
-                mobileMenu.classList.remove('menu-closing');
-                hamburger.classList.add('is-open');
-                mobileMenu.classList.add('menu-open');
-            }
-        });
-
-        var mobileLinks = mobileMenu.querySelectorAll('.mobile-menu-link');
-        mobileLinks.forEach(function (link) {
-            var href = link.getAttribute('href');
-            if (!href || href === '#' || href.startsWith('#')) return;
-
-            link.addEventListener('click', function (e) {
-                e.preventDefault();
-                closeMenu(function () {
-                    if (window.PageTransitions) PageTransitions.exit(href);
-                    else window.location.href = href;
-                });
-            });
-        });
-    }
 })();

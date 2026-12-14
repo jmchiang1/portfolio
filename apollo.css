@@ -10,9 +10,14 @@
    gold ramp.
 
    Note on the background: every other case study on this site is dark and
-   shares this navbar, section-nav, and page-transition system, so this page
+   shares the site header and section nav (cs-nav.css), so this page
    stays dark. That happens to suit Apollo, whose base IS onyx.
    ========================================================================== */
+
+/* Site frame: the sticky header bar takes the page background (see cs-nav.css) */
+:root {
+    --header-bg: #050f0e;
+}
 
 :root {
     /* --- Apollo V2 identity, as specified --- */
@@ -106,7 +111,7 @@
     justify-content: center;
     text-align: center;
     gap: 4px;
-    padding: 72px 32px;
+    padding: 1.5rem 2rem;
     border-radius: 18px;
     /* border: 1px solid var(--sk-border);
     background:
@@ -115,9 +120,9 @@
 }
 .ap-logo-mark {
     width: auto;
-    height: clamp(120px, 15vw, 190px);
+    height: clamp(96px, 11vw, 150px);
     display: block;
-    margin-bottom: 26px;
+    margin-bottom: 22px;
 }
 .ap-logo-name {
     font-family: var(--sk-serif);
@@ -283,12 +288,8 @@
 html {
     scroll-behavior: smooth;
     overflow-y: scroll;
-    scrollbar-width: none;
 }
 
-html::-webkit-scrollbar {
-    display: none;
-}
 
 body {
     font-family: 'Manrope', system-ui, sans-serif;
@@ -307,219 +308,8 @@ body {
 
 a,
 button,
-[role="button"],
-.nav-link,
-.mobile-menu-link,
-.social-link,
-.hamburger {
+[role="button"] {
     cursor: url('assets/pointer.cur'), pointer;
-}
-
-/* ============================================
-   Navigation
-   ============================================ */
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    padding: 1.5rem 60px;
-}
-
-.navbar::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    bottom: -40px;
-    z-index: -1;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
-    transition: opacity 0.4s ease;
-}
-
-.nav-logo {
-    position: absolute;
-    left: 60px;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.nav-logo img {
-    height: 48px;
-    width: auto;
-    display: block;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-@keyframes sk-nav-enter {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.nav-entering .nav-link {
-    opacity: 0;
-    animation: sk-nav-enter cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.nav-entering .nav-link:nth-of-type(1) {
-    animation-delay: 0.15s;
-    animation-duration: 0.5s;
-}
-
-.nav-entering .nav-link:nth-of-type(2) {
-    animation-delay: 0.19s;
-    animation-duration: 0.47s;
-}
-
-.nav-entering .nav-link:nth-of-type(3) {
-    animation-delay: 0.23s;
-    animation-duration: 0.44s;
-}
-
-.nav-entering .nav-link:nth-of-type(4) {
-    animation-delay: 0.27s;
-    animation-duration: 0.41s;
-}
-
-.nav-entering .nav-link:nth-of-type(5) {
-    animation-delay: 0.31s;
-    animation-duration: 0.38s;
-}
-
-.nav-entering .nav-link:nth-of-type(6) {
-    animation-delay: 0.35s;
-    animation-duration: 0.35s;
-}
-
-.nav-entering .nav-link:nth-of-type(7) {
-    animation-delay: 0.39s;
-    animation-duration: 0.32s;
-}
-
-.nav-exiting .nav-link {
-    opacity: 0 !important;
-    transform: translateY(-20px) !important;
-}
-
-.nav-exiting .nav-link:nth-of-type(7) {
-    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    transition-delay: 0s !important;
-}
-
-.nav-exiting .nav-link:nth-of-type(6) {
-    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    transition-delay: 0.01s !important;
-}
-
-.nav-exiting .nav-link:nth-of-type(5) {
-    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    transition-delay: 0.02s !important;
-}
-
-.nav-exiting .nav-link:nth-of-type(4) {
-    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    transition-delay: 0.03s !important;
-}
-
-.nav-exiting .nav-link:nth-of-type(3) {
-    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    transition-delay: 0.04s !important;
-}
-
-.nav-exiting .nav-link:nth-of-type(2) {
-    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    transition-delay: 0.05s !important;
-}
-
-.nav-exiting .nav-link:nth-of-type(1) {
-    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    transition-delay: 0.06s !important;
-}
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 24px;
-    min-width: 115px;
-    border-radius: 8px;
-    font-family: 'Manrope', system-ui, sans-serif;
-    letter-spacing: 0.02em;
-    font-weight: 600;
-    font-size: var(--text-16);
-    color: var(--ap-ivory);
-    text-decoration: none;
-    transition: color 0.2s ease, background 0.2s ease;
-    white-space: nowrap;
-}
-
-.nav-link:hover {
-    background: rgba(255, 255, 255, 0.08);
-}
-
-.hamburger {
-    display: none;
-}
-
-.mobile-menu {
-    display: none;
-}
-
-/* ============================================
-   Back to top
-   ============================================ */
-.back-to-top {
-    position: fixed;
-    bottom: 40px;
-    right: 40px;
-    width: 48px;
-    height: 48px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid var(--sk-border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--ap-ivory);
-    text-decoration: none;
-    z-index: 99;
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease, box-shadow 0.2s ease;
-    pointer-events: none;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-.back-to-top.visible {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-}
-
-.back-to-top:hover {
-    background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 
 [id] {
@@ -534,12 +324,12 @@ button,
     margin: 0 auto;
     /* Side gutters match nocta's .nx-wrap (48 / 36 / 22 across breakpoints)
        so both case studies share the same content width + alignment. */
-    padding: 120px 48px 100px;
+    padding: 48px 48px 100px;
     display: flex;
     flex-direction: column;
-    /* Generous between-section gap (no dividers) — matches nocta's rhythm
-       (nocta uses 120px padding top + bottom on each section). */
-    gap: 240px;
+    /* Between-section gap (no dividers). 2026-12-14: tightened from 240px
+       to match Nocta's 8rem so the story reads as one piece. */
+    gap: 8rem;
 }
 
 /* Eyebrows / labels — nocta-style: Space Mono, uppercase, tracked, solid orange.
@@ -582,26 +372,25 @@ button,
 .cs-header {
     display: flex;
     flex-direction: column;
-    gap: 56px;
+    gap: 2.5rem;
 }
 
 /* Nocta-style hero: copy on the left, a device composition on the right. */
 .cs-hero-inner {
     position: relative;
     display: grid;
-    /* Copy column hugs its content (~480px); the media fills the rest. */
-    grid-template-columns: minmax(0, 30rem) 1fr;
+    /* Copy column hugs its content (~544px); the mark fills the rest. */
+    grid-template-columns: minmax(0, 34rem) 1fr;
     align-items: center;
     gap: 48px;
-    /* Fill most of the first screen so the content sits centered with generous
-       whitespace — like nocta's full-viewport hero — and "At a glance" only
-       appears once you scroll past it. */
-    min-height: calc(100vh - 140px);
+    /* Sized to its content (no longer a full screen): name, what it is, the
+       mark, then the facts row, all in the first view on a laptop. */
     /* Break out of the 1180px case-study column so the hero media runs wider
        than the page. Lives here (not on .cs-header) so the sibling .sk-meta
        stays aligned to the page's content padding. Capped to the available
        gutter so it never triggers horizontal scroll. */
-    margin-left: calc(-1 * min(170px, 50vw - 50% - 16px));
+    /* Text lines up with the page column; only the media breaks out, to the right */
+    margin-left: 0;
     margin-right: calc(-1 * min(170px, 50vw - 50% - 16px));
 }
 
@@ -617,12 +406,13 @@ button,
 
 .cs-title {
     font-family: var(--sk-serif);
-    font-size: clamp(1.875rem, 3.4vw, 3rem);
+    font-size: clamp(2.75rem, 5.4vw, 4.5rem);
     font-weight: 400;
     color: var(--ap-ivory);
-    line-height: 1.14;
-    letter-spacing: -0.015em;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
 }
+
 
 .cs-title em {
     font-style: italic;
@@ -633,7 +423,7 @@ button,
     font-size: var(--text-18);
     line-height: 1.7;
     color: var(--sk-muted);
-    max-width: 46ch;
+    max-width: 50ch;
 }
 
 /* Device composition — desktop capture with a phone overlapping in front. */
@@ -722,7 +512,8 @@ button,
 /* At a glance — meta */
 .sk-meta {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    /* Three across so the six facts sit in two rows under the hero */
+    grid-template-columns: repeat(3, 1fr);
     gap: 1px;
     background: var(--sk-border);
     border-radius: 8px;
@@ -735,7 +526,7 @@ button,
 }
 
 .sk-meta-wide {
-    grid-column: 1;
+    grid-column: auto;
 }
 
 .sk-meta-label {
@@ -798,7 +589,13 @@ button,
 .cs-section {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 28px;
+}
+
+/* Section number, filled in by cs-nav.js ([data-num]) so the Summary
+   version counts 01, 02, … without gaps */
+.cs-label-num {
+    font-variant-numeric: tabular-nums;
 }
 
 /* Per-section head — nocta .nx-head anatomy: eyebrow, big light serif heading, lead. */
@@ -1014,21 +811,19 @@ button,
     text-align: left;
     padding: 20px 22px;
     border-radius: 12px;
-    border: 1px solid var(--sk-border);
+    border: 0;
     background: var(--sk-surface);
     color: var(--ap-ivory);
     cursor: url('assets/pointer.cur'), pointer;
-    transition: border-color 0.2s ease, background 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .sk-feature-btn:hover {
-    border-color: rgba(198, 161, 91, 0.5);
     background: var(--sk-surface-2);
 }
 
 .sk-feature-btn.is-active {
-    border-color: var(--sk-orange);
-    background: var(--sk-orange-soft);
+    background: color-mix(in srgb, var(--sk-orange) 24%, transparent);
 }
 
 .sk-feature-btn:focus-visible {
@@ -1239,7 +1034,6 @@ button,
     word-break: break-all;
     max-width: 240px;
 }
-
 
 /* Replay button (badge animation) */
 .sk-replay {
@@ -1554,53 +1348,14 @@ button,
     text-decoration: underline;
 }
 
-/* ============================================
-   Page entrance & exit
-   ============================================ */
-.page-transition-cover {
-    position: fixed;
-    inset: 0;
-    background: var(--sk-bg);
-    z-index: 99;
-    pointer-events: none;
-}
-
-.cs-exiting .case-study,
-.cs-exiting .back-to-top,
-.cs-exiting .nav-logo,
-.cs-exiting .navbar::before {
-    opacity: 0;
-    transition: opacity 0.28s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-.cs-exiting::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: var(--sk-bg);
-    z-index: 98;
-    opacity: 0;
-    animation: sk-darken 0.24s ease 0.02s forwards;
-}
-
-@keyframes sk-darken {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
 /* Scroll reveal */
 .cs-section,
 .cs-header,
 .cs-divider {
     opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(24px);
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .cs-section.cs-visible,
@@ -1696,21 +1451,8 @@ button,
    ============================================ */
 @media (max-width: 1100px) {
     .case-study {
-        padding: 100px 36px 80px;
+        padding: 40px 36px 80px;
         gap: 72px;
-    }
-
-    .navbar {
-        padding: 16px 40px;
-    }
-
-    .nav-logo {
-        left: 40px;
-    }
-
-    .nav-link {
-        padding: 8px 16px;
-        font-size: var(--text-13);
     }
 
     .sk-flow-step {
@@ -1721,7 +1463,7 @@ button,
 
 @media (max-width: 820px) {
     .case-study {
-        padding: 90px 36px 60px;
+        padding: 32px 36px 60px;
         gap: 56px;
     }
 
@@ -1740,30 +1482,6 @@ button,
         margin: 0 auto;
     }
 
-    .navbar {
-        padding: 12px 24px;
-    }
-
-    .nav-logo {
-        left: 24px;
-    }
-
-    .nav-logo img {
-        height: 40px;
-    }
-
-    .nav-link {
-        padding: 6px 12px;
-        font-size: var(--text-12);
-    }
-
-    .back-to-top {
-        bottom: 24px;
-        right: 24px;
-        width: 40px;
-        height: 40px;
-    }
-
     .cs-two-col {
         gap: 12px;
     }
@@ -1779,7 +1497,7 @@ button,
     }
 
     .sk-meta {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
     }
 
     .sk-meta-wide {
@@ -1858,178 +1576,8 @@ button,
         width: 104px;
     }
 
-    .navbar {
-        padding: 2rem;
-        z-index: 110;
-    }
-
-    .nav-logo {
-        left: 16px;
-    }
-
-    .nav-links {
-        display: none !important;
-    }
-
-    .nav-logo img,
-    .nav-logo .nav-logo-svg {
-        height: 36px;
-    }
-
-    .hamburger {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 5px;
-        position: absolute;
-        right: 16px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
-        padding: 8px;
-        background: none;
-        border: none;
-        z-index: 110;
-    }
-
-    .hamburger-line {
-        display: block;
-        width: 100%;
-        height: 2px;
-        background: var(--ap-ivory);
-        border-radius: 2px;
-        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .hamburger.is-open .hamburger-line:nth-child(1) {
-        transform: translateY(7px) rotate(45deg);
-    }
-
-    .hamburger.is-open .hamburger-line:nth-child(2) {
-        opacity: 0;
-    }
-
-    .hamburger.is-open .hamburger-line:nth-child(3) {
-        transform: translateY(-7px) rotate(-45deg);
-    }
-
-    .mobile-menu {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2rem;
-        position: fixed;
-        inset: 0;
-        z-index: 105;
-        background: rgba(0, 12, 25, 0.95);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .mobile-menu.menu-open {
-        opacity: 1;
-        pointer-events: auto;
-    }
-
-    .mobile-menu-link {
-        font-family: 'Manrope', system-ui, sans-serif;
-        font-weight: 600;
-        font-size: var(--text-24);
-        color: var(--ap-ivory);
-        text-decoration: none;
-        padding: 1rem 3rem;
-        border-radius: 8px;
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    @keyframes sk-mobile-nav-enter {
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .mobile-menu.menu-open .mobile-menu-link {
-        animation: sk-mobile-nav-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(1) {
-        animation-delay: 0.1s;
-    }
-
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(2) {
-        animation-delay: 0.15s;
-    }
-
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(3) {
-        animation-delay: 0.2s;
-    }
-
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(4) {
-        animation-delay: 0.25s;
-    }
-
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(5) {
-        animation-delay: 0.3s;
-    }
-
-    .mobile-menu-link.active {
-        color: var(--sk-orange-2);
-        background: var(--sk-orange-soft);
-    }
-
-    /* Mobile menu socials — horizontal row of icon buttons below the nav links */
-    .mobile-menu-socials {
-        display: flex;
-        gap: 16px;
-        margin-top: 1.5rem;
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    .mobile-menu.menu-open .mobile-menu-socials {
-        animation: sk-mobile-nav-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        animation-delay: 0.3s;
-    }
-
-    .mobile-menu-social {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 56px;
-        height: 56px;
-        border-radius: 8px;
-        border: 1.5px solid rgba(255, 255, 255, 0.35);
-        color: var(--ap-ivory);
-        font-size: var(--text-24);
-        text-decoration: none;
-        transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .mobile-menu-social:hover {
-        border-color: rgba(255, 255, 255, 0.7);
-        background: rgba(255, 255, 255, 0.08);
-    }
-
-    .mobile-menu.menu-closing {
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
-    }
-
-    .nav-exiting .hamburger {
-        opacity: 0 !important;
-        transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    }
-
     .case-study {
-        padding: 80px 22px 40px;
+        padding: 24px 22px 40px;
         gap: 48px;
     }
 
@@ -2048,42 +1596,9 @@ button,
     background: rgba(198, 161, 91, 0.16);
 }
 
-.cs-nav-links .nav-link:hover,
-.cs-nav-links .nav-link.active {
-    color: var(--sk-orange-2);
-}
 /* ScriptChain: hero frames hold an <img> as well as <video> */
 .cs-hero-desktop img,
 .cs-hero-phone img { display:block; width:100%; height:100%; object-fit:cover; }
-
-/* ==========================================================================
-   Mobile navbar — standardized to match the index.html navbar exactly.
-   Appended last so it wins over this file's earlier navbar rules (logo size
-   was inconsistent and the bar height / logo position varied per page).
-   ========================================================================== */
-@media (max-width: 640px) {
-    .navbar {
-        padding: 0;
-        height: 64px;
-    }
-
-    .nav-logo {
-        left: 16px;
-        top: 22px;
-        transform: none;
-    }
-
-    .nav-logo img,
-    .nav-logo .nav-logo-svg {
-        height: 36px;
-    }
-
-    .hamburger {
-        right: 16px;
-        top: 22px;
-        transform: none;
-    }
-}
 
 /* Inline code inside decision lists (hex values, field names). */
 .sk-decisions code {
@@ -2442,15 +1957,19 @@ button,
     width: 38px;
     height: 38px;
     border-radius: 999px;
-    border: 1px solid var(--sk-border);
-    background: transparent;
+    border: 0;
+    background: var(--sk-surface-2);
     color: var(--sk-text);
     font-size: var(--text-16);
-    transition: background 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
+    cursor: pointer;
+    transition: background 0.22s ease, color 0.22s ease, opacity 0.22s ease, transform 0.15s ease;
 }
 .ap-carousel-btn:hover:not(:disabled) {
-    background: var(--sk-surface-2);
-    border-color: var(--sk-orange);
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--sk-orange);
+}
+.ap-carousel-btn:active:not(:disabled) {
+    transform: scale(0.96);
 }
 .ap-carousel-btn:disabled {
     opacity: 0.32;
@@ -2530,4 +2049,218 @@ button,
     .ap-logo img {
         height: 34px;
     }
+}
+
+/* ---- Hero, stacked (2026-12-14) ------------------------------------------
+   Name and description first, then the facts row, then the product picture
+   on its own full-width row (was text beside the picture). The inner wrapper
+   steps aside so all three line up in .cs-header's column. */
+.cs-hero-inner {
+    display: contents;
+}
+
+.cs-header-text {
+    order: 1;
+}
+
+.cs-header > .sk-meta {
+    order: 2;
+}
+
+.cs-hero-media {
+    order: 3;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    justify-self: stretch;
+}
+
+.cs-hero-sub {
+    max-width: 62ch;
+}
+
+/* The logo gets its own panel, like the other pages' product picture */
+.cs-hero-media .ap-logo-lockup {
+    padding: clamp(2.5rem, 6vw, 4.5rem) 2rem;
+    border-radius: 18px;
+    background: radial-gradient(60% 70% at 50% 40%, rgba(198, 161, 91, 0.12) 0%, transparent 70%), rgba(255, 255, 255, 0.03);
+}
+
+
+/* ---- Hero card + flat page (2026-12-14) ------------------------------------
+   The page-wide colour wash is gone; the project's colour now lives only in
+   the hero card's gradient (shared layout in cs-nav.css). */
+body {
+    background-image: none;
+}
+
+.apollo-hero-card {
+    --hero-grad: radial-gradient(70% 95% at 6% 100%, rgba(198,161,91,0.85) 0%, transparent 60%), radial-gradient(65% 85% at 98% 0%, #2d5446 0%, transparent 62%), radial-gradient(55% 60% at 60% 60%, rgba(120,98,52,0.55) 0%, transparent 70%), #13271f;
+}
+
+.apollo-hero-card .cs-hero-media {
+    width: auto;
+}
+
+.apollo-hero-card .ap-logo-lockup {
+    padding: 0;
+    background: none;
+}
+
+
+/* ---- Text runs the full content width (2026-12-14) -------------------------
+   No line-length caps on the words in case-study sections: headings, leads,
+   captions and descriptions all span their column. */
+.ap-linkout p,
+.cs-hero-sub,
+.cs-content,
+.sk-section-head,
+.sk-section-title,
+.sk-section-kicker,
+.sk-section-lead,
+.cs-tldr-v,
+.ap-mark-note,
+.sk-metrics-hint,
+.sk-flow-feature-text,
+.sk-feature-desc,
+.sk-demonstrates {
+    max-width: none;
+}
+
+/* ---- Section heads (2026-12-14) -------------------------------------------
+   Every section opens the same way, as on Nocta: the small label, a one-colour
+   summary of what was found or decided, then a lead on how I got there. Sized
+   like Nocta's .nx-h2 (was a 50px two-tone headline with an italic gold half). */
+.sk-section-head {
+    gap: 0;
+    margin-bottom: 1.25rem;
+}
+
+.sk-section-head .cs-label {
+    margin-bottom: 1rem;
+}
+
+.sk-section-title {
+    font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+}
+
+.sk-section-title em {
+    font-style: normal;
+    color: inherit;
+}
+
+.sk-section-lead {
+    margin-top: 0.875rem;
+    font-size: var(--text-18);
+    line-height: 1.65;
+    color: rgba(244, 238, 227, 0.72);
+}
+
+/* ---- Overview tokens (2026-12-14) -------------------------------------------
+   The shared overview rows (.cs-tldr in cs-nav.css) read the page's accent,
+   card tone and display font from these. */
+.case-study {
+    --cs-accent: var(--ap-gold);
+    --cs-surface: var(--sk-surface);
+    --cs-display: var(--sk-serif);
+}
+
+.cs-tldr-v {
+    color: rgba(244, 238, 227, 0.88);
+}
+
+/* ---- Flat sections (2026-12-14) ---------------------------------------------
+   No gradients on cards and no borders anywhere in the case study, except the
+   hero card's gradient. Surfaces are told apart by tone alone. */
+
+/* Hero facts: spaced apart instead of split by hairlines */
+.sk-meta {
+    gap: 1.75rem 2rem;
+    background: none;
+    border-radius: 0;
+    overflow: visible;
+}
+
+.sk-meta-item {
+    padding: 0;
+    background: none;
+}
+
+/* Link buttons: the outline goes, the ghost gets a tone instead (padding
+   grows by the old 1px border so the size holds) */
+.ap-link-primary,
+.ap-link-ghost {
+    border: 0;
+    padding: 11px 19px;
+}
+
+.ap-link-ghost {
+    background: var(--sk-surface-2);
+}
+
+.ap-link-ghost:hover {
+    background: rgba(244, 238, 227, 0.13);
+}
+
+/* V1 / V2 switch */
+.ap-ver-tabs {
+    border: 0;
+}
+
+/* Media placeholders (shown only until the real file loads) */
+.sk-video-ph {
+    background: #07100f;
+}
+
+.sk-video-ph-tag {
+    border: 0;
+    background: var(--sk-orange-soft);
+}
+
+/* CourtFit link-out: a flat tone card that lifts a shade on hover */
+.ap-linkout {
+    border: 0;
+    background: var(--sk-surface);
+    transition: background-color 0.24s ease, transform 0.24s ease;
+}
+
+.ap-linkout:hover {
+    background: var(--sk-surface-2);
+}
+
+/* Fielding note and skills line */
+.sk-metrics {
+    border: 0;
+}
+
+.sk-grounding {
+    border-left: 0;
+    padding-left: 0;
+}
+
+/* Research sub-labels drop their trailing hairline */
+.sk-block-label--sub::after {
+    display: none;
+}
+
+/* Whatever follows a section head starts at the section's own gap, so the
+   head-to-content spacing is the same in every section */
+.sk-section-head + * {
+    margin-top: 0;
+}
+
+
+/* ---- One background for every case study (2026-12-14) ----------------------
+   The page, the sticky bar and anything painted in the page colour use the
+   site's own background (--bg, the same as Home), not a per-project tint. */
+:root {
+    --header-bg: var(--bg);
+    --sk-bg: var(--bg);
+}
+
+html,
+body {
+    background-color: var(--bg);
 }

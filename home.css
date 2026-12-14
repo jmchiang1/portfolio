@@ -1,1196 +1,445 @@
-/* Reset */
-*, *::before, *::after {
+/* ==========================================================================
+   home.css: Home. The tagline is the biggest thing on the page, then five
+   case studies, all the same: one full-width card each, details on the left,
+   the project's picture or video on the right, shown whole.
+
+   The frame (theme tokens, header, footer, fonts) is in site.css.
+   ========================================================================== */
+
+/* ---- Hero ---------------------------------------------------------------- */
+.hero {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 104px 0 96px;
+}
+
+.hero-role {
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html, body {
-    height: 100%;
-    height: 100dvh;
-    overflow: hidden;
-}
-
-body {
-    font-family: 'IBM Plex Sans', sans-serif;
-    background: #000C19;
-    color: #fff;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    cursor: url('assets/cursor.cur'), auto;
-}
-
-/* Hand cursor for interactive elements */
-a, button, [role="button"],
-.project-card, .layout-toggle, .bg-switch, .bg-visibility,
-.nav-link, .mobile-menu-link, .social-link, .hamburger,
-.footer-link, .layout-toggle i, .bg-switch i, .bg-visibility i {
-    cursor: url('assets/pointer.cur'), pointer;
-}
-
-/* Container — no scrolling, all managed by JS */
-.scroll-container {
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
-    position: relative;
-}
-
-/* Sections — stacked on top of each other */
-.section {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-}
-
-/* ============================================
-   Dotted Surface (Three.js background)
-   ============================================ */
-#dotted-surface {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    transition: opacity 0.5s ease;
-}
-
-#dotted-surface.dots-hidden {
-    opacity: 0;
-}
-
-/* ============================================
-   Background Paths (SVG flowing curves)
-   ============================================ */
-#background-paths {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-}
-
-#background-paths.paths-visible {
-    opacity: 0.1;
-}
-
-/* ============================================
-   Background Grid (CSS pattern)
-   ============================================ */
-#background-grid {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-    background-size: 24px 24px;
-    -webkit-mask-image: radial-gradient(ellipse at center, black, transparent);
-    mask-image: radial-gradient(ellipse at center, black, transparent);
-}
-
-#background-grid.grid-visible {
-    opacity: 1;
-}
-
-@keyframes path-flow {
-    from {
-        stroke-dashoffset: 0;
-    }
-    to {
-        stroke-dashoffset: 2;
-    }
-}
-
-/* ============================================
-   Radial Glow
-   ============================================ */
-.glow {
-    display: none;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    width: 150vw;
-    height: 150vh;
-    border-radius: 8px;
-    pointer-events: none;
-    z-index: 0;
-    transform: translate(-50%, -50%) scale(1);
-    filter: hue-rotate(0deg) brightness(1);
-    background: radial-gradient(
-        circle,
-        rgba(0, 120, 255, 0.95) 0%,
-        rgba(0, 90, 220, 0.7) 20%,
-        rgba(0, 60, 180, 0.35) 38%,
-        rgba(0, 35, 130, 0.12) 52%,
-        rgba(0, 20, 80, 0.04) 66%,
-        rgba(0, 10, 40, 0.01) 80%,
-        transparent 100%
-    );
-    /* Entry animation */
-    animation: glow-enter 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
-    /* Start hidden for entry */
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.6);
-}
-
-.glow.glow-ready {
-    animation: glow-breathe 4s ease-in-out infinite;
-    transition: filter 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
-                transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
-                opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-/* Hero state — centered, full brightness */
-.glow.glow-ready:not(.glow-dimmed) {
-    filter: hue-rotate(0deg) brightness(1);
-    transform: translate(-50%, -50%) scale(1);
-}
-
-/* Carousel state — shifted down, colored per project */
-.glow.glow-ready.glow-dimmed {
-    transform: translate(-50%, -44%) scale(1);
-}
-
-.glow.glow-ready.glow-dimmed.glow-blue {
-    filter: hue-rotate(0deg) brightness(1);
-}
-
-.glow.glow-ready.glow-dimmed.glow-green {
-    filter: hue-rotate(-100deg) brightness(1) saturate(1.2);
-}
-
-.glow.glow-ready.glow-dimmed.glow-gold {
-    filter: hue-rotate(-170deg) brightness(1) saturate(1.5);
-}
-
-.glow.glow-ready.glow-dimmed.glow-orange {
-    filter: hue-rotate(-190deg) brightness(1) saturate(1.3);
-}
-
-/* Nova Core — deep violet/indigo matching the card's dark navy aesthetic */
-.glow.glow-ready.glow-dimmed.glow-violet {
-    filter: hue-rotate(30deg) brightness(0.9) saturate(1.3);
-}
-
-/* Mindscapes — warm pink/magenta matching the bubble artwork */
-.glow.glow-ready.glow-dimmed.glow-pink {
-    filter: hue-rotate(85deg) brightness(1) saturate(1.5);
-}
-
-@keyframes glow-enter {
-    to {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
-}
-
-@keyframes glow-breathe {
-    0%, 100% {
-        opacity: 0.5;
-    }
-    50% {
-        opacity: 1;
-    }
-}
-
-/* ============================================
-   Navigation (fixed) — matches case study navbar style
-   ============================================ */
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    padding: 1.5rem 60px;
-}
-
-/* Progressive blur behind navbar — base layer: linear-gradient tint + light backdrop blur, fading out toward the bottom edge */
-.navbar::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    bottom: -40px;
-    z-index: -1;
-    background: linear-gradient(
-        to bottom,
-        rgba(0, 12, 25, 0.98) 0%,
-        rgba(0, 12, 25, 0.78) 25%,
-        rgba(0, 12, 25, 0.55) 50%,
-        rgba(0, 12, 25, 0.3) 75%,
-        rgba(0, 12, 25, 0) 100%
-    );
-    backdrop-filter: blur(8px) saturate(140%);
-    -webkit-backdrop-filter: blur(8px) saturate(140%);
-    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
-    transition: opacity 0.4s ease;
-}
-
-/* Progressive blur — heavier top layer that ramps off by the middle, stacking with the base for a graduated falloff */
-.navbar::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    bottom: -40px;
-    z-index: -1;
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 25%, transparent 60%);
-    mask-image: linear-gradient(to bottom, black 0%, black 25%, transparent 60%);
-    transition: opacity 0.4s ease;
-}
-
-.nav-logo {
-    position: absolute;
-    left: 60px;
-    top: 50%;
-    transform: translateY(-50%);
-    opacity: 0;
-    animation: nav-enter-logo 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
-}
-
-@keyframes nav-enter-logo {
-    to {
-        opacity: 1;
-    }
-}
-
-.nav-logo img {
-    height: 48px;
-    width: auto;
-    display: block;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-/* Nav exit — staggered slide up (reverse of entrance) */
-.nav-exiting .nav-link {
-    opacity: 0 !important;
-    transform: translateY(-20px) !important;
-}
-
-.nav-exiting .nav-link:nth-child(5) { transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important; transition-delay: 0s !important; }
-.nav-exiting .nav-link:nth-child(4) { transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important; transition-delay: 0s !important; }
-.nav-exiting .nav-link:nth-child(3) { transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important; transition-delay: 0.05s !important; }
-.nav-exiting .nav-link:nth-child(2) { transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important; transition-delay: 0.1s !important; }
-.nav-exiting .nav-link:nth-child(1) { transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important; transition-delay: 0.15s !important; }
-
-/* ============================================
-   Hamburger Menu (hidden on desktop)
-   ============================================ */
-.hamburger {
-    display: none;
-}
-
-.mobile-menu {
-    display: none;
-}
-
-/* ============================================
-   Background Controls — right side of navbar
-   ============================================ */
-.bg-controls {
-    position: absolute;
-    right: 60px;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    z-index: 10;
-    opacity: 0;
-    animation: nav-enter-logo 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
-}
-
-/* Visual divider grouping layout-toggle from animation controls */
-.control-divider {
-    display: inline-block;
-    width: 1px;
-    height: 18px;
-    background: rgba(255, 255, 255, 0.18);
-    margin: 0 6px;
-}
-
-.bg-switch,
-.bg-visibility,
-.layout-toggle {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 4px;
-    border: none;
-    background: none;
-    color: #fff;
-    font-size: var(--text-28);
-    cursor: url('assets/pointer.cur'), pointer;
-    transition: color 0.2s ease, background 0.2s ease;
-}
-
-.bg-switch:hover,
-.bg-visibility:hover,
-.layout-toggle:hover {
-    background: rgba(255, 255, 255, 0.08);
-}
-
-/* Tooltip — appears below on hover */
-.bg-switch::before,
-.bg-visibility::before,
-.layout-toggle::before {
-    content: attr(data-tooltip);
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%) translateY(-4px);
-    padding: 6px 12px;
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: 4px;
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: var(--text-12);
-    font-weight: 500;
-    color: #fff;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.bg-switch:hover::before,
-.bg-visibility:hover::before,
-.layout-toggle:hover::before {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-}
-
-/* Dimmed when animation is hidden */
-.bg-switch.bg-hidden {
-    color: rgba(255, 255, 255, 0.3);
-}
-
-/* Nav exit — fade controls */
-.nav-exiting .bg-controls {
-    opacity: 0 !important;
-    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-/* ============================================
-   Bottom-left background controls (labeled pills)
-   ============================================ */
-.bg-controls-bottom {
-    position: fixed;
-    bottom: 40px;
-    left: 40px;
-    display: flex;
-    gap: 8px;
-    z-index: 50;
-    opacity: 0;
-    animation: nav-enter-logo 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
-}
-
-/* Override the circular .bg-switch / .bg-visibility styling when they're
-   in the bottom-left pill container */
-.bg-controls-bottom .bg-switch,
-.bg-controls-bottom .bg-visibility {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: auto;
-    height: auto;
-    padding: 8px 14px;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: var(--text-13);
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.85);
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.bg-controls-bottom .bg-switch i,
-.bg-controls-bottom .bg-visibility i {
-    font-size: var(--text-18);
-    color: rgba(255, 255, 255, 0.9);
-}
-
-.bg-controls-bottom .bg-switch:hover,
-.bg-controls-bottom .bg-visibility:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.3);
-    color: #fff;
-}
-
-.bg-pill-label {
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-}
-
-.bg-pill-state {
-    color: #fff;
-    font-weight: 600;
-}
-
-/* Dim the animation type pill slightly when animations are hidden */
-.bg-controls-bottom .bg-switch.bg-hidden {
-    color: rgba(255, 255, 255, 0.4);
-}
-
-.bg-controls-bottom .bg-switch.bg-hidden i,
-.bg-controls-bottom .bg-switch.bg-hidden .bg-pill-state {
-    color: rgba(255, 255, 255, 0.5);
-}
-
-/* Suppress the tooltip-on-hover pseudo-element — pills have visible labels */
-.bg-controls-bottom .bg-switch::before,
-.bg-controls-bottom .bg-visibility::before {
-    display: none;
-}
-
-/* Fade on page exit */
-.nav-exiting ~ .scroll-container .bg-controls-bottom,
-.page-exit-active .bg-controls-bottom {
-    opacity: 0;
-    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ============================================
-   Social Links — bottom right corner
-   ============================================ */
-.social-links {
-    position: fixed;
-    bottom: 40px;
-    right: 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    z-index: 50;
-}
-
-.social-link {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 4px;
-    border: 1.5px solid rgba(255, 255, 255, 0.4);
-    color: rgba(255, 255, 255, 1);
-    font-size: var(--text-24);
-    text-decoration: none;
-    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    opacity: 0;
-    animation: social-enter cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.social-link:nth-child(1) { animation-delay: 0.4s; animation-duration: 1.0s; }
-.social-link:nth-child(2) { animation-delay: 0.5s; animation-duration: 0.9s; }
-.social-link:nth-child(3) { animation-delay: 0.6s; animation-duration: 0.8s; }
-
-@keyframes social-enter {
-    from {
-        opacity: 0;
-        transform: translateX(16px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-.social-link:hover {
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.8);
-    background: rgba(255, 255, 255, 0.08);
-}
-
-/* Tooltip — appears to the left on hover */
-.social-link::before {
-    content: attr(data-tooltip);
-    position: absolute;
-    right: calc(100% + 10px);
-    top: 50%;
-    transform: translateY(-50%) translateX(4px);
-    padding: 6px 12px;
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: 4px;
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: var(--text-12);
-    font-weight: 500;
-    color: #fff;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.social-link:hover::before {
-    opacity: 1;
-    transform: translateY(-50%) translateX(0);
-}
-
-@keyframes nav-enter {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 24px;
-    min-width: 115px;
-    border-radius: 8px;
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-weight: 600;
     font-size: var(--text-16);
-    color: #fff;
-    text-decoration: none;
-    transition: color 0.2s ease, background 0.2s ease;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateY(-20px);
-    animation: nav-enter cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    color: var(--muted);
 }
 
-.nav-link:nth-child(1) { animation-delay: 0.2s; animation-duration: 0.5s; }
-.nav-link:nth-child(2) { animation-delay: 0.25s; animation-duration: 0.45s; }
-.nav-link:nth-child(3) { animation-delay: 0.3s; animation-duration: 0.4s; }
-.nav-link:nth-child(4) { animation-delay: 0.35s; animation-duration: 0.35s; }
-.nav-link:nth-child(5) { animation-delay: 0.4s; animation-duration: 0.3s; }
-
-.nav-link:hover {
-    background: rgba(255, 255, 255, 0.06);
-}
-
-.nav-link.active {
-    color: #1180f9;
-    background: rgba(17, 128, 249, 0.08);
-}
-
-/* ============================================
-   Hero Section
-   ============================================ */
-.section-hero {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 1;
-}
-
-.section-hero.section-hidden {
-    pointer-events: none;
-}
-
-.hero-content {
-    text-align: center;
-    width: 824px;
-    max-width: 90%;
-    opacity: 0;
-    transform: scale(0.85);
-    animation: hero-enter 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
-    transition: opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
-                transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-@keyframes hero-enter {
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-.hero-content.entered {
-    animation: none;
-    opacity: 1;
-    transform: scale(1);
-}
-
-.hero-content.hero-hidden {
-    opacity: 0 !important;
-    transform: scale(0.85) !important;
-}
-
-.hero-heading {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 800;
-    font-size: var(--text-88);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: #fff;
-}
-
-@keyframes cursor-blink {
-    50% { opacity: 0; }
-}
-
-/* Tagline sits below the name — smaller, lighter, with the code icon */
 .hero-tagline {
-    font-family: 'IBM Plex Sans', sans-serif;
+    margin: 0;
+    max-width: 14em;
+    font-family: var(--font-pixel);
     font-weight: 400;
-    font-size: var(--text-22);
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.75);
-    margin-top: 16px;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    font-size: clamp(3.25rem, 7.6vw, 6.75rem);
+    line-height: 1.02;
+    text-wrap: balance;
 }
 
 .hero-tagline em {
-    font-style: italic;
+    font-style: normal;
+    color: var(--accent);
 }
 
-.hero-tagline .code-icon {
-    width: 24px;
-    height: 20px;
-    flex-shrink: 0;
+/* Intro: site.js splits the tagline into words that rise into focus one
+   after another. Hidden until split so the whole line never flashes first. */
+html.js .hero-tagline[data-words]:not(.is-split) {
+    opacity: 0;
 }
 
-/* Mobile-only swipe hint — hidden on desktop */
-.hero-swipe-hint {
-    display: none;
-}
-
-/* Mobile-only condensed footer — hidden on desktop */
-.footer-mobile {
-    display: none;
-}
-
-.swipe-arrow {
+.hero-tagline .w {
     display: inline-block;
-    animation: swipe-arrow-pulse 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
-@keyframes swipe-arrow-pulse {
-    0%, 100% { transform: translateX(0); opacity: 0.7; }
-    50% { transform: translateX(6px); opacity: 1; }
-}
-
-.code-icon {
-    display: inline-block;
-    vertical-align: middle;
-    margin-left: 8px;
-    width: 31px;
-    height: 25px;
-}
-
-.footer-info {
-    position: absolute;
-    bottom: 80px;
-    left: 20vw;
-    right: 20vw;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    opacity: 0;
-    transform: translateY(40px);
-    animation: footer-enter 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
-    transition: opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
-                transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-@keyframes footer-enter {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.footer-info.entered {
-    animation: none;
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Desktop: footer matches the hero-content / hero-heading width (824px).
-   Use left:0/right:0/margin auto for centering so transform stays purely Y
-   (otherwise the slide-up/down animation drifts sideways) */
-@media (min-width: 901px) {
-    .footer-info,
-    .footer-info.entered,
-    .footer-info.footer-hidden {
-        width: 824px;
-        max-width: 90%;
-        left: 0;
-        right: 0;
-        margin: 0 auto;
-        /* Align footer's top edge with the top of the social-links column
-           (social-links: bottom 40px + 48×3 icons + 12×2 gaps = 208px tall stack) */
-        top: calc(100% - 208px);
-        bottom: auto;
-    }
-}
-
-.footer-info.footer-hidden {
-    opacity: 0 !important;
-    transform: translateY(40px) !important;
-}
-
-/* ============================================
-   Carousel Counter — bottom center, only visible in carousel view
-   ============================================ */
-.carousel-counter {
-    position: fixed;
-    bottom: 48px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    font-family: 'Space Grotesk', sans-serif;
-    color: rgba(255, 255, 255, 0.85);
-    z-index: 50;
-    opacity: 0;
-    pointer-events: none;
-    /* Match footer's animation timing/easing so they enter and exit in lockstep */
-    transition: opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
-                transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
-    user-select: none;
-}
-
-.carousel-counter.counter-visible {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-}
-
-.counter-current {
-    font-size: var(--text-24);
-    font-weight: 700;
-    color: #fff;
-    font-variant-numeric: tabular-nums;
-    transition: color 0.3s ease;
-}
-
-.counter-divider {
-    font-size: var(--text-18);
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.3);
-    margin: 0 2px;
-}
-
-.counter-total {
-    font-size: var(--text-18);
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.5);
-    font-variant-numeric: tabular-nums;
-}
-
-.counter-name {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: var(--text-14);
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.6);
-    margin-left: 12px;
-    padding-left: 12px;
-    border-left: 1px solid rgba(255, 255, 255, 0.15);
-    letter-spacing: 0.02em;
-    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.counter-name.counter-name-changing {
-    opacity: 0;
-    transform: translateY(4px);
-}
-
-/* Page exit fades the counter */
-.page-exit-active .carousel-counter {
-    opacity: 0;
-    transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-/* ============================================
-   Carousel prev/next nav — large laptop-friendly buttons
-   pinned to the viewport edges. Mirrors the counter's
-   visibility (carousel view only, hidden in grid mode + on mobile).
-   ============================================ */
-.carousel-nav {
-    position: fixed;
-    top: 50%;
-    transform: translateY(-50%) scale(0.92);
-    width: 56px;
-    height: 56px;
-    /* squared off to match the side social buttons */
-    border-radius: 4px;
-    border: 1.5px solid rgba(255, 255, 255, 0.4);
-    background: color-mix(in srgb, var(--page-surface) 45%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: rgba(255, 255, 255, 0.9);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--text-24);
-    cursor: url('assets/pointer.cur'), pointer;
-    z-index: 50;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.45s cubic-bezier(0.25, 0.1, 0.25, 1),
-                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                background 0.2s ease,
-                border-color 0.2s ease,
-                color 0.2s ease;
-}
-.carousel-nav-prev { left: 32px; }
-.carousel-nav-next { right: 32px; }
-
-.carousel-nav.nav-visible {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(-50%) scale(1);
-}
-
-.carousel-nav:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.8);
-    color: #fff;
-}
-.carousel-nav.nav-visible:hover {
-    transform: translateY(-50%) scale(1.06);
-}
-.carousel-nav:active {
-    background: rgba(255, 255, 255, 0.2);
-}
-
-/* Hide in grid mode (per-card nav doesn't apply) */
-body.grid-mode .carousel-nav {
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* Page exit fades the nav alongside the counter */
-.page-exit-active .carousel-nav {
-    opacity: 0;
-    transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-/* Hide on mobile — swipe + hero hint already cover this */
-@media (max-width: 900px) {
-    .carousel-nav { display: none; }
-}
-
-.footer-text {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-weight: 400;
-    font-size: var(--text-20);
-    color: #fff;
-    max-width: 30rem;
-    line-height: 1.5;
-}
-
-/* Name shown only in the grid-view hero's bottom intro (carousel uses the
-   big centered name headline instead). */
-.footer-name {
-    display: none;
-}
-
-.footer-text:last-child {
-    text-align: left;
-}
-
-/* Mobile-only line break (only renders on mobile to wrap "based in NYC") */
-.mobile-break {
-    display: none;
-}
-
-.footer-link {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    transition: color 0.2s ease;
-}
-
-.footer-link:hover {
-    color: #EA580C;
-}
-
-/* ============================================
-   Carousel Section
-   ============================================ */
-.section-carousel {
-    z-index: 1;
-    pointer-events: none;
-}
-
-.section-carousel.section-active {
-    pointer-events: auto;
-    z-index: 2;
-}
-
-.carousel-viewport {
+/* Code-review diff: hovering "shipped" adds it like a line in a pull
+   request. A green highlight sweeps in behind the word from the left, a +
+   appears in the margin, the word turns green, and "+1 line · approved" fades
+   in below. Leaving runs it back out, faster. site.js adds the pieces. */
+[data-ship] {
     position: relative;
-    width: 100%;
-    height: 100%;
-    perspective: 1200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: inline-block;
+    isolation: isolate;
+    cursor: default;
+    --diff-bg: rgba(76, 207, 122, 0.16);
+    --diff-ink: #7fe0a0;
+    --diff-mark: #4ccf7a;
 }
 
-/* ============================================
-   Project Cards (3D Carousel)
-   ============================================ */
-a.project-card {
-    text-decoration: none;
-    color: inherit;
-    cursor: url('assets/pointer.cur'), pointer;
+:root[data-theme='light'] [data-ship] {
+    --diff-bg: rgba(46, 160, 67, 0.14);
+    --diff-ink: #1a7f37;
+    --diff-mark: #1a7f37;
 }
 
-/* Page exit — fade out content but keep navbar visible */
-.page-exit-active .section,
-.page-exit-active .social-links {
-    opacity: 0;
-    transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+[data-ship] .w {
+    transition: color 0.25s ease;
 }
 
-.page-exit-active #dotted-surface,
-.page-exit-active #background-paths,
-.page-exit-active #background-grid {
-    opacity: 0;
-    transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-.page-exit-active .glow {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0) !important;
-    transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1),
-                transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
-}
-
-.page-exit-active .nav-logo {
-    opacity: 0 !important;
-    transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
-}
-
-.project-card {
+.ship-diff {
     position: absolute;
-    width: 956px;
-    max-width: 58%;
-    aspect-ratio: 956 / 599;
-    border-radius: 4px;
-    overflow: hidden;
-    /* Default: hidden far right */
-    opacity: 1;
-    transform: translateX(200%) rotateY(-45deg) scale(0.6);
-    z-index: 1;
+    /* extra room on the left is the diff gutter the + sits in */
+    inset: -0.04em -0.12em -0.08em -0.3em;
+    z-index: -1;
+    border-radius: 0.08em;
+    background: var(--diff-bg);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.ship-plus {
+    position: absolute;
+    /* inside the highlight's left gutter, right beside the word */
+    left: -0.62em;
+    top: 50%;
+    font-size: 0.4em;
+    line-height: 1;
+    translate: 0 -50%;
+    color: var(--diff-mark);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.ship-note {
+    position: absolute;
+    /* at the end of the line, like a review comment beside the code: right of
+       the highlight (which reaches ~13px past the word at the largest size;
+       an em here would be the note's own 14px), centred on the word */
+    left: 100%;
+    top: 50%;
+    margin-left: 28px;
+    font-family: var(--font-sans);
+    font-size: var(--text-14);
+    line-height: 1;
+    color: var(--muted);
+    white-space: nowrap;
+    opacity: 0;
+    translate: -6px -50%;
+    transition: opacity 0.15s ease, translate 0.15s ease;
     pointer-events: none;
 }
 
-/* Dimming overlay — avoids using opacity on the card so backdrop-filter works */
-.project-card::after {
+.ship-note b {
+    font-weight: 600;
+    color: var(--diff-mark);
+}
+
+.is-shipping .ship-diff {
+    transform: scaleX(1);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+}
+
+.is-shipping .ship-plus {
+    opacity: 1;
+    transition: opacity 0.2s ease 0.15s;
+}
+
+.is-shipping .w {
+    color: var(--diff-ink);
+}
+
+.is-shipping .ship-note {
+    opacity: 1;
+    translate: 0 -50%;
+    transition: opacity 0.3s ease 0.7s, translate 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.7s;
+}
+
+/* On phones the word can end anywhere on its line, so the note stays off */
+@media (max-width: 640px) {
+    .ship-note { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-ship] .w,
+    .ship-diff, .ship-plus, .ship-note,
+    .is-shipping .ship-diff, .is-shipping .ship-plus, .is-shipping .ship-note {
+        transition: none;
+    }
+}
+
+/* ---- Work ---------------------------------------------------------------- */
+.work {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Equal rows: every card is as tall as the tallest, so a two-line name
+   doesn't make one card stand out */
+.work-list {
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: 24px;
+}
+
+/* The picture fills the card's full inner height, so it sits the same 24px
+   from the top, right and bottom edges */
+.work-card {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    padding: 24px;
+    border-radius: 28px;
+    background: var(--card);
+    transition: background-color 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+}
+
+/* Each project's colour, used for the hover tint */
+.work--nocta { --brand: 123, 149, 216; }   /* the blue in Nocta's logo */
+.work--skillcat { --brand: 232, 85, 46; }
+.work--scriptchain { --brand: 72, 169, 166; }
+.work--robinhood { --brand: 0, 200, 5; }
+.work--reveal { --brand: 102, 210, 255; }
+
+/* Hover: a soft glow in the project's colour sits under the cursor and
+   trails it across the card (site.js eases --mx / --my toward the pointer),
+   on top of a faint overall wash. The devices in the picture lift too (see
+   the project art below). In light mode the card also gets a soft shadow. */
+.work-card {
+    position: relative;
+    isolation: isolate;
+}
+
+.work-card::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0);
-    z-index: 10;
+    z-index: -1;
     border-radius: inherit;
+    background: radial-gradient(560px circle at var(--mx, 30%) var(--my, 50%), rgba(var(--brand), 0.12), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-out);
     pointer-events: none;
 }
 
-/* Enable transitions after initial positioning */
-.carousel-ready .project-card {
-    transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
-                opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
-                filter 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
-                z-index 0s linear 0.2s;
+.work-card:hover::before {
+    opacity: 1;
 }
 
-.carousel-ready .project-card::after {
-    transition: background 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+.work-card:hover {
+    background: color-mix(in srgb, rgb(var(--brand)) 3%, var(--card));
 }
 
-/* Active center card */
-.project-card.pos-center {
-    transform: translateX(0) rotateY(0deg) scale(1);
-    z-index: 4;
-    pointer-events: auto;
+:root[data-theme='light'] .work-card::before {
+    background: radial-gradient(560px circle at var(--mx, 30%) var(--my, 50%), rgba(var(--brand), 0.08), transparent 70%);
 }
 
-.project-card.pos-center::after {
-    background: rgba(0, 0, 0, 0);
+:root[data-theme='light'] .work-card:hover {
+    background: color-mix(in srgb, rgb(var(--brand)) 2%, var(--card));
+    box-shadow: 0 18px 40px -24px rgba(21, 21, 19, 0.28);
 }
 
-/* Left peek card */
-.project-card.pos-left {
-    transform: translateX(-105%) rotateY(30deg) scale(0.75);
-    z-index: 3;
+.work-info {
+    flex: 1 1 auto;
+    align-self: stretch;
+    min-width: 0;
+    padding: 12px 40px 12px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-.project-card.pos-left::after {
-    background: rgba(0, 0, 0, 0.45);
+.work-name {
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    font-size: var(--text-56);
+    line-height: 0.98;
 }
 
-/* Right peek card */
-.project-card.pos-right {
-    transform: translateX(105%) rotateY(-30deg) scale(0.75);
-    z-index: 3;
+.work-line {
+    margin: 0;
+    font-size: var(--text-18);
+    line-height: 1.5;
+    color: var(--body);
 }
 
-.project-card.pos-right::after {
-    background: rgba(0, 0, 0, 0.45);
+.work-spacer {
+    flex: 1;
 }
 
-/* Far left (hidden) */
-.project-card.pos-far-left {
-    transform: translateX(-200%) rotateY(45deg) scale(0.6);
+.work-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    margin: 0;
+}
+
+.work-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+}
+
+.work-stats dd {
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: var(--text-32);
+    line-height: 1;
+}
+
+.work-stats dt {
+    font-size: var(--text-13);
+    color: var(--muted);
+}
+
+/* A card with a second link (Nocta's App Store button) is a plain box: the
+   link on its name stretches an invisible layer over the whole card, so the
+   card still opens the case study and the App Store button sits above it. */
+div.work-card {
+    cursor: pointer;
+}
+
+.work-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
     z-index: 1;
+    border-radius: 28px;
 }
 
-.project-card.pos-far-left::after {
-    background: rgba(0, 0, 0, 1);
+.work-card:has(.work-link:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
 }
 
-/* Hero peek — first card visible on the right edge */
-.project-card.pos-hero-peek {
-    transform: translateX(105%) rotateY(-30deg) scale(0.75);
-    z-index: 3;
+.work-link {
+    color: inherit;
 }
 
-/* Entrance animation — only before carousel transitions are enabled */
-.section-carousel:not(.carousel-ready) .project-card.pos-hero-peek {
-    animation: card-peek-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.4s both;
+.work-link:focus-visible {
+    outline: none;
 }
 
-@keyframes card-peek-enter {
-    from {
-        opacity: 0;
-        transform: translateX(200%) rotateY(-45deg) scale(0.6);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(105%) rotateY(-30deg) scale(0.75);
-    }
+.work-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.project-card.pos-hero-peek::after {
-    background: rgba(0, 0, 0, 0.45);
+.work-store {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 12px;
+    background: var(--btn);
+    color: var(--ink);
+    font-size: var(--text-15);
+    font-weight: 600;
+    transition: background-color 0.15s ease;
 }
 
-/* Far right (hidden) */
-.project-card.pos-far-right {
-    transform: translateX(200%) rotateY(-45deg) scale(0.6);
-    z-index: 1;
+.work-store:hover {
+    background: var(--btn-hover);
 }
 
-.project-card.pos-far-right::after {
-    background: rgba(0, 0, 0, 1);
+.work-card:hover .work-store {
+    background: var(--btn-hover);
 }
 
-/* ---- Orbit ring poses ----
-   The hero screen and the cards share one ring: the active slot is centred,
-   its neighbours peek left/right, and the rest wait on the far side. */
-/* The far side of the ring, tucked behind the front slot */
-.project-card.pos-back-left,
-.project-card.pos-back-right {
-    opacity: 0;
-    z-index: 0;
+.work-card:hover .work-store:hover {
+    background: var(--pill-on);
 }
 
-.project-card.pos-back-left {
-    transform: translateX(-55%) translateZ(-900px) rotateY(25deg);
+.apple-icon {
+    flex: none;
+    margin-top: -2px;
 }
 
-.project-card.pos-back-right {
-    transform: translateX(55%) translateZ(-900px) rotateY(-25deg);
+/* The picture keeps the art's own 956:599 shape, and stretches taller only if
+   the details ever need more room than it does */
+.work-media {
+    flex: 0 0 58%;
+    min-width: 0;
+    align-self: stretch;
 }
 
-/* Peeking cards are clickable — they rotate the ring toward themselves */
-.project-card.pos-left,
-.project-card.pos-right {
-    pointer-events: auto;
-}
-
-.project-card.pos-left:hover::after,
-.project-card.pos-right:hover::after {
-    background: rgba(0, 0, 0, 0.25);
+.project-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 956 / 599;
+    min-height: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--media-bg);
+    isolation: isolate;
 }
 
 .project-image {
     position: absolute;
-    /* bottom: -2rem;
-    right: -3rem; */
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 4px;
-    transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1),
-                opacity 0.4s ease;
-}
-
-/* Hover: image zoom (center card only) */
-.project-card.pos-center:hover .project-image {
-    transform: scale(1.05);
-}
-
-/* Video overlay — hidden by default, shown on hover */
-.project-video {
-    position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    border-radius: 4px;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    z-index: 1;
+    object-fit: contain;
 }
 
-.project-card.pos-center:hover .project-video {
-    opacity: 1;
-}
-
-/* Hide the static image and blur when the card has a video and is hovered */
-.project-card.pos-center:hover .project-image.has-video {
-    opacity: 0;
-}
-
-.project-card:has(.project-video).pos-center:hover .project-blur {
-    display: none;
-}
-
-/* Reveal card — full-bleed motion thumbnail. The branded AR animation autoplays
-   by default (no static mockup, no hover gate), matching the always-on video
-   treatment of the SkillCat / ScriptChain / Nocta cards. A separate class keeps
-   it clear of the .project-video hover play/pause logic in home.js. */
+/* Reveal's animation is 16:9 with flat edges (white, then navy), so filling
+   the frame only trims plain edge, never the art */
 .rv-card-video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 4px;
-    z-index: 1;
 }
 
+/* Robinhood's still and Reveal's video are one flat picture, so they zoom
+   gently instead of lifting */
+.project-image,
+.rv-card-video {
+    transition: transform 0.5s var(--ease-out);
+}
+
+.work-card:hover .project-image,
+.work-card:hover .rv-card-video {
+    transform: scale(1.025);
+}
+
+/* Entrance and scroll reveal come from site.css / site.js (shared Motion) */
+
+/* ---- Small screens ------------------------------------------------------- */
+@media (max-width: 1100px) {
+    .work-name { font-size: var(--text-44); }
+    .work-info { padding: 20px 28px 20px 20px; gap: 16px; }
+    .work-stats dd { font-size: var(--text-28); }
+}
+
+@media (max-width: 860px) {
+    .hero { padding: 64px 0 64px; gap: 24px; }
+
+    .work-card {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        padding: 16px;
+        border-radius: 24px;
+    }
+
+    .work-media { flex: none; }
+
+    /* Stacked cards size to their own content */
+    .work-list { grid-auto-rows: auto; }
+
+    .work-info { padding: 20px 8px 8px; }
+    .work-spacer { display: none; }
+}
+
+@media (max-width: 640px) {
+    .hero-tagline { font-size: clamp(2.5rem, 11vw, 3.25rem); }
+    .work-name { font-size: var(--text-40); }
+    .work-line { font-size: var(--text-16); }
+    .work-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+        gap: 12px 16px;
+    }
+    .work-stats dd { font-size: var(--text-28); }
+    .work-actions { flex-direction: column; }
+    .work-store { justify-content: center; }
+}
+
+/* ==========================================================================
+   Project art. The live compositions from the old carousel cards, unchanged
+   apart from their class names: each sizes itself with container units, so it
+   draws the same at any card width.
+   ========================================================================== */
 /* ===========================================================================
    Nocta card — animated thumbnail. The nightly-summary walkthrough plays inside
    a CSS iPhone mockup, set against a starry night sky that mirrors the app's
@@ -1198,7 +447,7 @@ a.project-card {
    few of the app's 4-point sparkles. Sizing uses container units so the
    device + sky scale with the card.
    =========================================================================== */
-.project-card--nocta .project-media {
+.work--nocta .project-media {
     container-type: size;
     background:
         radial-gradient(70% 55% at 50% 0%, rgba(138, 160, 224, 0.16), transparent 70%),
@@ -1220,7 +469,7 @@ a.project-card {
     box-shadow: 0 44px 72px -22px rgba(0, 0, 0, 0.82),
                 0 0 0 1px rgba(255, 255, 255, 0.07),
                 inset 0 0 0 0.2cqh rgba(255, 255, 255, 0.05);
-    transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
     z-index: 1;
 }
 
@@ -1253,8 +502,11 @@ a.project-card {
     z-index: 2;
 }
 
-.project-card--nocta.pos-center:hover .nocta-device {
-    transform: translate(-50%, -50%) scale(1.04);
+.work--nocta:hover .nocta-device {
+    transform: translate(-50%, calc(-50% - 2.5cqh));
+    box-shadow: 0 60px 90px -26px rgba(0, 0, 0, 0.9),
+                0 0 0 1px rgba(255, 255, 255, 0.07),
+                inset 0 0 0 0.2cqh rgba(255, 255, 255, 0.05);
 }
 
 /* Starry sky — sits behind the device. The element paints the dim star field,
@@ -1390,7 +642,7 @@ a.project-card {
    centered on a branded SkillCat-orange backdrop (mirrors the case-study hero
    and the nocta card: devices on a background, not a full-bleed video).
    =========================================================================== */
-.project-card--skillcat .project-media {
+.work--skillcat .project-media {
     container-type: size;
     background:
         radial-gradient(60% 60% at 50% 2%, rgba(255, 138, 92, 0.45), transparent 58%),
@@ -1411,7 +663,7 @@ a.project-card {
 
 /* Nocta's logo is its app icon now (the pillow on its lit tile, 2026-11-23),
    baked in like the other two, so it needs no frame of its own. */
-.project-card--nocta .sk-logo {
+.work--nocta .sk-logo {
     border-radius: 22%;
 }
 
@@ -1435,7 +687,7 @@ a.project-card {
     transform: translate(-50%, -50%);
     width: 64cqw;
     z-index: 1;
-    transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    transition: transform 0.5s var(--ease-out);
 }
 
 .sk-thumb-desktop {
@@ -1447,6 +699,7 @@ a.project-card {
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 36px 60px -22px rgba(0, 0, 0, 0.82),
                 0 0 0 1px rgba(255, 255, 255, 0.05);
+    transition: box-shadow 0.5s var(--ease-out);
 }
 
 .sk-thumb-phone {
@@ -1462,6 +715,7 @@ a.project-card {
     box-shadow: 0 24px 44px -14px rgba(0, 0, 0, 0.7);
     transform: rotate(-5deg);
     z-index: 2;
+    transition: transform 0.55s var(--ease-out), box-shadow 0.55s var(--ease-out);
 }
 
 .sk-thumb-video {
@@ -1471,8 +725,21 @@ a.project-card {
     object-fit: cover;
 }
 
-.project-card--skillcat.pos-center:hover .sk-thumb {
-    transform: translate(-50%, -50%) scale(1.03);
+/* Hover: the desktop lifts, and the phone in front lifts a little further
+   so the two read as separate objects */
+.work--skillcat:hover .sk-thumb,
+.work--scriptchain:hover .sk-thumb {
+    transform: translate(-50%, calc(-50% - 2.5cqh));
+}
+
+.work-card:hover .sk-thumb-desktop {
+    box-shadow: 0 54px 80px -24px rgba(0, 0, 0, 0.88),
+                0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.work-card:hover .sk-thumb-phone {
+    transform: rotate(-5deg) translateY(-2cqh);
+    box-shadow: 0 40px 60px -16px rgba(0, 0, 0, 0.78);
 }
 
 /* ===========================================================================
@@ -1480,1301 +747,28 @@ a.project-card {
    a branded backdrop), in ScriptChain's teal. Reuses the .sk-thumb frame; with
    no phone, the desktop is truly centered and a touch larger.
    =========================================================================== */
-.project-card--scriptchain .project-media {
+.work--scriptchain .project-media {
     container-type: size;
     background:
         radial-gradient(60% 60% at 50% 2%, rgba(126, 205, 201, 0.42), transparent 58%),
         linear-gradient(180deg, #48a9a6 0%, #235a58 30%, #0c2422 74%, #061413 100%);
 }
 
-.project-card--scriptchain .sk-thumb {
+.work--scriptchain .sk-thumb {
     top: 50%;
     width: 72cqw;
 }
 
-.project-card--scriptchain.pos-center:hover .sk-thumb {
-    transform: translate(-50%, -50%) scale(1.03);
-}
 
 /* The ScriptChain phone clip is mobile-only — on desktop the card shows just
    the contained website capture (see the 640px breakpoint). */
-.project-card--scriptchain .sk-thumb-phone {
+.work--scriptchain .sk-thumb-phone {
     display: none;
 }
 
-/* Tags pill (top-right) — hidden by default, revealed on hover */
-.project-tags {
-    position: absolute;
-    top: 24px;
-    right: 24px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 16px;
-    background: rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: 4px;
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-weight: 400;
-    font-size: var(--text-20);
-    color: #fff;
-    z-index: 2;
-    opacity: 0;
-    transform: translateY(-12px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-}
 
-.project-card.pos-center:hover .project-tags {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.tag-divider {
-    width: 1px;
-    height: 24px;
-    background: rgba(255, 255, 255, 0.4);
-}
-
-.tag-affiliation {
-    font-weight: 500;
-}
-
-.title-lock {
-    font-size: 0.6em;
-    color: rgba(255, 255, 255, 0.55);
-    margin-left: 0.4em;
-    vertical-align: middle;
-}
-
-/* External-link icon (bottom-right of card) for projects that link out */
-.project-external-icon {
-    position: absolute;
-    bottom: 16px;
-    right: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    font-size: var(--text-20);
-    color: #fff;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1.5px solid rgba(255, 255, 255, 0.4);
-    border-radius: 4px;
-    z-index: 5;
-    opacity: 0;
-    transition: opacity 0.3s ease, background 0.2s ease,
-                border-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.project-card.pos-center .project-external-icon,
-body.grid-mode .project-external-icon {
-    opacity: 1;
-}
-
-.project-card.pos-center:hover .project-external-icon,
-body.grid-mode .project-card:hover .project-external-icon {
-    background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.4);
-    transform: scale(1.08);
-}
-
-/* Tooltip — shown above the external icon on card hover */
-.project-external-tooltip {
-    position: absolute;
-    bottom: 64px;
-    right: 16px;
-    padding: 6px 12px;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 4px;
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: var(--text-12);
-    font-weight: 500;
-    color: #fff;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(4px);
-    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 6;
-}
-
-.project-card.pos-center:hover .project-external-tooltip,
-body.grid-mode .project-card:hover .project-external-tooltip {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* ============================================
-   Grid Mode — natural document flow: hero at top, then grid below
-   ============================================ */
-html:has(body.grid-mode),
-body.grid-mode {
-    overflow: auto;
-    height: auto;
-    -webkit-overflow-scrolling: touch;
-    /* Hide the scrollbar in grid mode (page still scrolls via wheel/trackpad).
-       Prevents both the gutter "margin" and any layout shift between modes. */
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-
-html:has(body.grid-mode)::-webkit-scrollbar,
-body.grid-mode::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
-}
-
-body.grid-mode .scroll-container {
-    overflow: visible;
-    height: auto;
-    min-height: 100dvh;
-}
-
-body.grid-mode .section {
-    position: relative;
-    height: auto;
-}
-
-body.grid-mode .section-carousel {
-    position: relative;
-    height: auto;
-    pointer-events: auto;
-    z-index: 1;
-}
-
-body.grid-mode .carousel-viewport {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    padding: 4rem 7rem 80px;
-    height: auto;
-    align-items: stretch;
-}
-
-/* Kill the carousel pos-* dimming overlay in grid mode so all cards show clean */
-body.grid-mode .project-card::after {
-    background: transparent !important;
-}
-
-/* ============================================
-   Grid Mode — Hero text at top (standard portfolio layout)
-   ============================================ */
-body.grid-mode .section-hero {
-    position: relative;
-    /* Tall hero: the statement sits up top, the name/role intro is pinned to
-       the bottom — mirrors the example heroes. */
-    min-height: 80vh;
-    justify-content: flex-start;
-    align-items: flex-start;
-    padding: 140px 7rem 56px;
-    z-index: 1;
-    pointer-events: auto;
-    gap: 0;
-}
-
-body.grid-mode .hero-content {
-    width: 100%;
-    max-width: none;
-    margin-top: 9vh;
-    text-align: left;
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-}
-
-/* Statement-led: the name lives in the bottom intro, so the big name headline
-   is hidden in grid view. */
-body.grid-mode .hero-heading {
-    display: none;
-}
-
-/* The tagline becomes the large statement headline. */
-body.grid-mode .hero-tagline {
-    display: block;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 500;
-    font-size: 6rem;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    color: #fff;
-    max-width: 16ch;
-    margin-top: 0;
-}
-
-/* No inline code glyph inside the big headline. */
-body.grid-mode .code-icon {
-    display: none;
-}
-
-/* Name + role intro pinned to the bottom-left; the note sits bottom-right. */
-body.grid-mode .footer-info,
-body.grid-mode .footer-info.entered {
-    position: static;
-    bottom: auto;
-    left: auto;
-    right: auto;
-    width: 100%;
-    max-width: none;
-    margin-top: auto;
-    flex-direction: row;
-    justify-content: left;
-    align-items: flex-end;
-    gap: 12rem;
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-}
-
-body.grid-mode .footer-name {
-    display: block;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: var(--text-22);
-    font-weight: 600;
-    color: #fff;
-    margin-bottom: 8px;
-}
-
-body.grid-mode .footer-text,
-body.grid-mode .footer-text:last-child {
-    font-size: var(--text-18);
-    text-align: left;
-    max-width: 30rem;
-    color: rgba(255, 255, 255, 0.62);
-}
-
-body.grid-mode .project-card {
-    /* Override carousel positioning — become flow-laid grid items */
-    position: relative;
-    width: auto;
-    max-width: none;
-    height: auto;
-    max-height: none;
-    transform: none;
-    pointer-events: auto;
-}
-
-/* In grid mode, cards are always visible regardless of view (standard portfolio layout) */
-body.grid-mode .project-card {
-    opacity: 1 !important;
-    filter: none !important;
-    pointer-events: auto;
-}
-
-/* Make sure the carousel section is interactive in grid mode even without section-active */
-body.grid-mode .section-carousel {
-    pointer-events: auto;
-    z-index: 2;
-}
-
-/* 7 cards: Nocta spans full width on top, 6 cards in 2-col rows below */
-body.grid-mode .project-card:nth-child(1) { grid-column: 1 / -1; grid-row: 1; }
-body.grid-mode .project-card:nth-child(2) { grid-column: 1 / 2; grid-row: 2; }
-body.grid-mode .project-card:nth-child(3) { grid-column: 2 / 3; grid-row: 2; }
-body.grid-mode .project-card:nth-child(4) { grid-column: 1 / 2; grid-row: 3; }
-body.grid-mode .project-card:nth-child(5) { grid-column: 2 / 3; grid-row: 3; }
-body.grid-mode .project-card:nth-child(6) { grid-column: 1 / 2; grid-row: 4; }
-body.grid-mode .project-card:nth-child(7) { grid-column: 2 / 3; grid-row: 4; }
-
-/* Hover lift on grid cards (only when grid-mode is active) */
-body.grid-mode .project-card:not(.grid-locked) {
-    cursor: url('assets/pointer.cur'), pointer;
-}
-
-/* Hide the carousel counter in grid mode (per-card state doesn't apply) */
-body.grid-mode .carousel-counter {
-    opacity: 0 !important;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-}
-
-/* The hover overlay (project-overlay) was designed for carousel — show project-tags by default in grid mode for context */
-body.grid-mode .project-card .project-tags {
-    opacity: 1;
-    transform: translateY(0);
-    font-size: var(--text-16);
-}
-
-/* Hover effects for ALL cards in grid mode (carousel only does pos-center) */
-body.grid-mode .project-card:hover .project-image {
-    transform: scale(1.05);
-}
-
-body.grid-mode .project-card:hover .project-video {
-    opacity: 1;
-}
-
-body.grid-mode .project-card:hover .project-image.has-video {
-    opacity: 0;
-}
-
-body.grid-mode .project-card:has(.project-video):hover .project-blur {
-    display: none;
-}
-
-body.grid-mode .project-card:hover .project-overlay {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-
-/* Bottom overlay container — hidden by default, revealed on hover */
-.project-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 316px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 40px 20px;
-    z-index: 2;
-    overflow: hidden;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-.project-card.pos-center:hover .project-overlay {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Blurred image copy — uses filter:blur instead of backdrop-filter for 3D compatibility */
-.project-blur {
-    position: absolute;
-    inset: 0;
-    /* Extend beyond edges to prevent blur fringing */
-    margin: -20px;
-    background: var(--card-bg) center / cover no-repeat;
-    /* Align to match the card image — offset for overlay position within card */
-    background-position: center bottom;
-    filter: blur(12px);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, black 100%);
-}
-
-/* Gradient darkening layer */
-.project-overlay-gradient {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.7) 100%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40%);
-    mask-image: linear-gradient(to bottom, transparent 0%, black 40%);
-}
-
-.project-info {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    /* gap: 16px; */
-    max-width: 677px;
-}
-
-.project-title {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-weight: 700;
-    font-size: var(--text-48);
-    line-height: 1.5;
-    color: #fff;
-}
-
-/* Grid view: smaller title than the carousel hero (which stays at --text-48). */
-body.grid-mode .project-title {
-    font-size: var(--text-32);
-}
-
-.project-description {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-weight: 400;
-    font-size: var(--text-20);
-    line-height: 1.5;
-    color: #fff;
-}
-
-/* ============================================
-   Responsive
-   ============================================ */
-
-/* Navbar padding is symmetric (20px top/bottom), so the logo, nav-links, and
-   layout-toggle already share one centerline — no vertical nudge needed. */
-
-@media (max-width: 1200px) {
-    .navbar {
-        padding: 16px 40px;
-    }
-
-    .nav-link {
-        padding: 8px 16px;
-        font-size: var(--text-13);
-    }
-
-    .hero-heading {
-        font-size: var(--text-72);
-    }
-
-    .hero-tagline {
-        font-size: var(--text-20);
-    }
-
-    .footer-info {
-        left: 40px;
-        right: 40px;
-    }
-
-    .project-card {
-        max-width: 55%;
-    }
-
-    .project-title {
-        font-size: var(--text-40);
-    }
-
-    .project-description {
-        font-size: var(--text-18);
-    }
-
-    .project-tags {
-        font-size: var(--text-16);
-    }
-}
-
-@media (max-width: 900px) {
-    .navbar {
-        padding: 12px 24px;
-    }
-
-    .nav-logo {
-        left: 24px;
-    }
-
-    .bg-controls {
-        right: 24px;
-    }
-
-    .social-links {
-        bottom: 24px;
-        right: 24px;
-    }
-
-    .nav-link {
-        padding: 6px 12px;
-        font-size: var(--text-12);
-    }
-
-    .nav-logo img {
-        height: 40px;
-    }
-
-    .hero-content {
-        width: 90%;
-    }
-
-    .hero-heading {
-        font-size: var(--text-56);
-    }
-
-    .hero-tagline {
-        font-size: var(--text-20);
-    }
-
-    .footer-info {
-        left: 24px;
-        right: 24px;
-        bottom: 50px;
-        gap: 40px;
-    }
-
-    .footer-text {
-        font-size: var(--text-16);
-        max-width: 280px;
-    }
-
-    .footer-text:last-child {
-        max-width: 240px;
-    }
-
-    .project-card {
-        max-width: 60%;
-    }
-
-    .project-card.pos-left {
-        transform: translateX(-95%) rotateY(25deg) scale(0.7);
-    }
-
-    .project-card.pos-right {
-        transform: translateX(95%) rotateY(-25deg) scale(0.7);
-    }
-
-    .project-title {
-        font-size: var(--text-32);
-    }
-
-    .project-description {
-        font-size: var(--text-16);
-    }
-
-    .project-tags {
-        font-size: var(--text-14);
-        gap: 8px;
-        padding: 6px 12px;
-    }
-
-    .project-overlay {
-        height: 240px;
-        padding: 24px 16px;
-    }
-}
-
+/* Logos and badges sit closer to the edge on a phone-sized picture */
 @media (max-width: 640px) {
-    /* Short navbar, but keep the logo/hamburger pinned near the top (their
-       original offset) instead of vertically centered — centering in a short
-       box is what pulled them up and clipped the logo. */
-    .navbar {
-        padding: 0;
-        height: 64px;
-        z-index: 110;
-    }
-
-    .navbar::before,
-    .navbar::after {
-        bottom: -8px;
-    }
-
-    .nav-logo {
-        left: 16px;
-        top: 22px;
-        transform: none;
-    }
-
-    .social-links {
-        bottom: 16px;
-        right: 16px;
-        gap: 8px;
-    }
-
-    .social-link {
-        width: 48px;
-        height: 48px;
-        font-size: var(--text-22);
-    }
-
-    .nav-link {
-        padding: 1rem;
-        font-size: var(--text-12);
-    }
-
-    .nav-logo img,
-    .nav-logo .nav-logo-svg {
-        height: 36px;
-    }
-
-    .hero-heading {
-        font-size: var(--text-72);
-        line-height: 1.05;
-        text-align: center;
-        letter-spacing: 1%;
-        /* Force "Jonathan" and "Chiang" onto separate lines — the natural
-           space between them becomes the wrap point because the heading is
-           narrower than the full name at this font size */
-        /* max-width: 5ch; */
-        margin: 0 auto;
-        word-spacing: 100vw;
-    }
-
-    .hero-tagline {
-        font-size: var(--text-20);
-        line-height: 1.4;
-        margin-top: 1.25rem;
-        /* Drop inline-flex so the icon flows inline with the wrapped text
-           and sits right next to "craft" instead of floating to the right */
-        display: block;
-        text-align: center;
-    }
-
-    .hero-tagline .code-icon {
-        width: 22px;
-        height: 18px;
-        margin-left: 6px;
-        vertical-align: -3px;
-    }
-
-    .code-icon {
-        width: 20px;
-        height: 16px;
-    }
-
-    /* Swipe hint — pinned to the bottom of the viewport as a subtle utility
-       cue, not part of the hero text block. Mirrors the desktop footer enter/exit
-       animation: slides up + fades in on load, slides down + fades out when the
-       user swipes into the carousel cards. */
-    .hero-swipe-hint {
-        display: block;
-        position: absolute;
-        bottom: 32px;
-        left: 50%;
-        margin-top: 0;
-        font-family: 'IBM Plex Sans', sans-serif;
-        font-size: var(--text-12);
-        font-weight: 500;
-        color: rgba(255, 255, 255, 0.4);
-        letter-spacing: 0.02em;
-        white-space: nowrap;
-        z-index: 2;
-        opacity: 0;
-        transform: translateX(-50%) translateY(40px);
-        animation: swipe-hint-enter 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
-        transition: opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
-                    transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
-    }
-
-    @keyframes swipe-hint-enter {
-        to {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-    }
-
-    .hero-swipe-hint.entered {
-        animation: none;
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-    }
-
-    .hero-swipe-hint.swipe-hint-hidden {
-        opacity: 0 !important;
-        transform: translateX(-50%) translateY(40px) !important;
-    }
-
-    /* Carousel-mode mobile: single condensed footer line, centered and raised
-       closer to the hero content. Social-links live in the hamburger menu. */
-    .footer-info {
-        gap: 16px;
-        bottom: 30%;
-        left: 16px;
-        right: 16px;
-        align-items: center;
-    }
-
-    .footer-info.entered {
-        flex-direction: column;
-    }
-
-    .footer-text,
-    .footer-text:last-child {
-        text-align: left;
-        max-width: none;
-    }
-
-    /* Swap footer versions on mobile */
-    .footer-desktop {
-        display: none;
-    }
-
-    .footer-mobile {
-        display: block;
-    }
-
-    /* Show the mobile-only line break inside the first footer text */
-    .mobile-break {
-        display: inline;
-    }
-
-    /* Mobile is carousel-only: hide the grid/carousel toggle button and the
-       swipe-hint label. */
-    .bg-controls,
-    .layout-toggle,
-    .hero-swipe-hint {
-        display: none !important;
-    }
-
-    body.grid-mode .footer-info,
-    body.grid-mode .footer-info.entered,
-    body.grid-mode .footer-info.footer-hidden {
-        flex-direction: column;
-        gap: 8px;
-        margin-top: 18px;
-    }
-
-    body.grid-mode .footer-text,
-    body.grid-mode .footer-text:last-child {
-        font-size: var(--text-15);
-        text-align: left;
-        max-width: none;
-    }
-
-    /* Counter — smaller on mobile, sits above the social-links */
-    .carousel-counter {
-        /* bottom: 84px; */
-    }
-
-    .counter-current {
-        font-size: var(--text-18);
-    }
-
-    .counter-divider,
-    .counter-total {
-        font-size: var(--text-14);
-    }
-
-    .counter-name {
-        font-size: var(--text-12);
-        margin-left: 8px;
-        padding-left: 8px;
-    }
-
-
-    .footer-text {
-        font-size: var(--text-16);
-    }
-
-    .project-card {
-        width: 90vw;
-        max-width: 90vw;
-        height: 70vh;
-        aspect-ratio: auto;
-    }
-
-    /* SkillCat & ScriptChain: on mobile, drop the wide desktop capture and
-       showcase just the app clip as a centered phone — same treatment as the
-       Nocta card (a device on the branded backdrop, not a tiny wide frame). */
-    .sk-logo,
-    .nocta-store-badge {
-        display: none;
-    }
-
-    .project-card--skillcat .sk-thumb-desktop,
-    .project-card--scriptchain .sk-thumb-desktop {
-        display: none;
-    }
-
-    .project-card--scriptchain .sk-thumb-phone {
-        display: block;
-    }
-
-    .project-card--skillcat .sk-thumb,
-    .project-card--scriptchain .sk-thumb {
-        top: 50%;
-        width: auto;
-    }
-
-    .project-card--skillcat .sk-thumb-phone,
-    .project-card--scriptchain .sk-thumb-phone {
-        position: static;
-        left: auto;
-        bottom: auto;
-        width: auto;
-        height: 84cqh;
-        aspect-ratio: 9 / 19.5;
-        transform: none;
-        border-radius: 5cqh;
-    }
-
-    .project-card.pos-left {
-        transform: translateX(-85%) rotateY(20deg) scale(0.65);
-        opacity: 0.4;
-    }
-
-    .project-card.pos-right {
-        transform: translateX(85%) rotateY(-20deg) scale(0.65);
-        opacity: 0.4;
-    }
-
-    .project-title {
-        font-size: var(--text-24);
-    }
-
-    .project-description {
-        font-size: var(--text-14);
-    }
-
-    /* Show tags, overlay, and info by default on center card (no hover on mobile) */
-    .project-card.pos-center .project-tags {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    .project-card.pos-center .project-overlay {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    /* Grid view on mobile — show overlay (title + description) by default
-       since touch devices don't have hover states */
-    body.grid-mode .project-card .project-overlay {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    .project-tags,
-    body.grid-mode .project-card .project-tags {
-        font-size: var(--text-12);
-        top: 12px;
-        right: 12px;
-        background-color: rgba(0, 0, 0, 0.2);
-    }
-
-    .project-overlay {
-        height: 50%;
-        padding: 20px 12px;
-    }
-
-    .project-blur {
-        -webkit-mask-image: linear-gradient(to bottom, transparent 50%, black 100%);
-        mask-image: linear-gradient(to bottom, transparent 50%, black 100%);
-    }
-
-    .project-overlay-gradient {
-        -webkit-mask-image: linear-gradient(to bottom, transparent 50%, black 100%);
-        mask-image: linear-gradient(to bottom, transparent 50%, black 100%);
-    }
-
-    .project-info {
-        gap: 8px;
-    }
-
-    /* On external-link cards (Hackathon → Figma), keep the description clear
-       of the bottom-right external icon. Icon is 38px wide + 16px from the
-       edge, so 62px right padding gives a comfortable gutter. */
-    .project-card:has(.project-external-icon) .project-info {
-        padding-right: 62px;
-    }
-
-    /* Social links — animate from column to row when leaving hero */
-    .social-link {
-        animation: none;
-        opacity: 1;
-        transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease,
-                    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* Column order: 1 (top), 2 (middle), 3 (bottom-right anchor).
-       Move 1 and 2 down+left so all three form a row ending at bottom-right.
-       48px icon + 8px gap = 56px per slot. */
-    .social-links.social-hidden .social-link:nth-child(1) {
-        transform: translate(-112px, 112px);
-    }
-
-    .social-links.social-hidden .social-link:nth-child(2) {
-        transform: translate(-56px, 56px);
-    }
-
-    .bg-controls {
-        position: static;
-        transform: none;
-    }
-
-    .bg-switch,
-    .bg-visibility {
-        width: 40px;
-        height: 40px;
-        font-size: var(--text-24);
-    }
-
-    /* Hide desktop nav-links, show hamburger */
-    .nav-links {
-        display: none !important;
-    }
-
-    .hamburger {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 5px;
-        position: absolute;
-        right: 16px;
-        top: 22px;
-        transform: none;
-        width: 40px;
-        height: 40px;
-        padding: 8px;
-        background: none;
-        border: none;
-        cursor: url('assets/pointer.cur'), pointer;
-        z-index: 110;
-        opacity: 0;
-        animation: nav-enter-logo 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
-    }
-
-    .hamburger-line {
-        display: block;
-        width: 100%;
-        height: 2px;
-        background: #fff;
-        border-radius: 2px;
-        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                    opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        transform-origin: center;
-    }
-
-    /* Hamburger → X animation */
-    .hamburger.is-open .hamburger-line:nth-child(1) {
-        transform: translateY(7px) rotate(45deg);
-    }
-
-    .hamburger.is-open .hamburger-line:nth-child(2) {
-        opacity: 0;
-    }
-
-    .hamburger.is-open .hamburger-line:nth-child(3) {
-        transform: translateY(-7px) rotate(-45deg);
-    }
-
-    /* Mobile menu overlay */
-    .mobile-menu {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2rem;
-        position: fixed;
-        inset: 0;
-        z-index: 105;
-        background: rgba(0, 0, 2, 0.95);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .mobile-menu.menu-open {
-        opacity: 1;
-        pointer-events: auto;
-    }
-
-    .mobile-menu-link {
-        font-family: 'IBM Plex Sans', sans-serif;
-        font-weight: 600;
-        font-size: var(--text-24);
-        color: #fff;
-        text-decoration: none;
-        padding: 1rem 3rem;
-        border-radius: 8px;
-        transition: color 0.2s ease, background 0.2s ease;
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    .mobile-menu.menu-open .mobile-menu-link {
-        animation: nav-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(1) { animation-delay: 0.1s; }
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(2) { animation-delay: 0.15s; }
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(3) { animation-delay: 0.2s; }
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(4) { animation-delay: 0.25s; }
-    .mobile-menu.menu-open .mobile-menu-link:nth-child(5) { animation-delay: 0.3s; }
-
-    /* Close animation — links slide down + fade out, overlay fades simultaneously */
-    .mobile-menu.menu-closing {
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
-    }
-
-    .mobile-menu.menu-closing .mobile-menu-link {
-        opacity: 1;
-        transform: translateY(0);
-        animation: menu-exit 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .mobile-menu.menu-closing .mobile-menu-link:nth-child(5) { animation-delay: 0s; }
-    .mobile-menu.menu-closing .mobile-menu-link:nth-child(4) { animation-delay: 0s; }
-    .mobile-menu.menu-closing .mobile-menu-link:nth-child(3) { animation-delay: 0.05s; }
-    .mobile-menu.menu-closing .mobile-menu-link:nth-child(2) { animation-delay: 0.1s; }
-    .mobile-menu.menu-closing .mobile-menu-link:nth-child(1) { animation-delay: 0.15s; }
-
-    @keyframes menu-exit {
-        from {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        to {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-    }
-
-    .mobile-menu-link:hover {
-        background: rgba(255, 255, 255, 0.06);
-    }
-
-    /* Mobile menu socials — horizontal row of icon buttons below the nav links */
-    .mobile-menu-socials {
-        display: flex;
-        gap: 16px;
-        margin-top: 1.5rem;
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    .mobile-menu.menu-open .mobile-menu-socials {
-        animation: nav-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        animation-delay: 0.25s;
-    }
-
-    .mobile-menu.menu-closing .mobile-menu-socials {
-        opacity: 1;
-        transform: translateY(0);
-        animation: menu-exit 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        animation-delay: 0s;
-    }
-
-    .mobile-menu-social {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 56px;
-        height: 56px;
-        border-radius: 4px;
-        border: 1.5px solid rgba(255, 255, 255, 0.35);
-        color: #fff;
-        font-size: var(--text-24);
-        text-decoration: none;
-        transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .mobile-menu-social:hover {
-        border-color: rgba(255, 255, 255, 0.7);
-        background: rgba(255, 255, 255, 0.08);
-    }
-
-    /* Hide the bottom-right floating social-links on mobile (they live in the menu now) */
-    .social-links {
-        display: none;
-    }
-
-    /* Hide the bottom-left bg-controls pills on mobile (hero is already dense) */
-    .bg-controls-bottom {
-        display: none;
-    }
-
-    .mobile-menu-link.active {
-        color: #1180f9;
-        background: rgba(17, 128, 249, 0.08);
-    }
-
-    /* Nav exit — also animate hamburger out */
-    .nav-exiting .hamburger {
-        opacity: 0 !important;
-        transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    }
-}
-
-/* Navigation typography — Pixelify Sans for the keyboard/computer theme.
-   Appended as an override so it wins over each file's earlier .nav-link rule
-   without needing per-page edits to the original declarations. */
-.nav-link,
-.mobile-menu-link {
-    font-family: 'Space Grotesk', sans-serifns-serif;
-    letter-spacing: 0.02em;
-}
-
-/* ============================================
-   Carousel layout. The cards have the page to themselves.
-
-   --deck-top and --deck-bottom are the space kept clear above and below the
-   centre card, for the nav and the counter. Cards shrink on short screens so
-   all of it always fits.
-   ============================================ */
-:root {
-    --deck-top: 86px;
-    --deck-bottom: 86px;
-    --card-w: min(956px, 58vw, calc((100dvh - var(--deck-top) - var(--deck-bottom)) * 956 / 599));
-    --card-h: calc(var(--card-w) * 599 / 956);
-    --deck-shift: calc((var(--deck-top) - var(--deck-bottom)) / 2);
-}
-
-body:not(.grid-mode) .carousel-viewport {
-    box-sizing: border-box;
-    padding-top: calc(var(--deck-shift) * 2);
-    perspective-origin: 50% calc(50% + var(--deck-shift));
-}
-
-body:not(.grid-mode) .project-card {
-    width: var(--card-w);
-    max-width: none;
-}
-
-.carousel-nav {
-    top: calc(50% + var(--deck-shift));
-}
-
-/* Clicks pass through to the cards */
-body:not(.grid-mode) .section-hero {
-    z-index: 3;
-    pointer-events: none;
-}
-
-/* The header stays in the page for screen readers, as the h1 only */
-body:not(.grid-mode) .home-header {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
-body:not(.grid-mode) .home-header .hero-tagline,
-body:not(.grid-mode) .home-header .footer-info {
-    display: none;
-}
-
-/* Grid mode — drop the wrapper so hero + footer lay out exactly as before */
-body.grid-mode .home-header {
-    display: contents;
-}
-
-/* On a phone the cards take the full height */
-@media (max-width: 640px) {
-    :root {
-        --deck-top: 84px;
-        --deck-bottom: 92px;
-        --card-w: 90vw;
-        --card-h: calc(100dvh - var(--deck-top) - var(--deck-bottom));
-    }
-
-    body:not(.grid-mode) .project-card {
-        height: var(--card-h);
-    }
-}
-
-/* ============================================
-   Cards show everything: the project's picture, then its name, a line about it
-   and three results. The tags still drop in at the picture's top right when
-   you hover the centre card.
-
-   The picture keeps the card's old 956:599 shape, so the artwork inside it
-   draws exactly as before; the art's background and container rules live on
-   .project-media. --info-h is the room the details take, so the whole card
-   still fits between the nav and the counter.
-   ============================================ */
-:root {
-    --info-h: 240px;
-    --card-w: min(956px, 58vw, calc((100dvh - var(--deck-top) - var(--deck-bottom) - var(--info-h)) * 956 / 599 + 32px));
-}
-
-/* The panel; its square edge comes from pixel-theme.css */
-.carousel-viewport .project-card {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    height: auto;
-    aspect-ratio: auto;
-    padding: 16px;
-    border-radius: 0;
-    background: #1f1e1c;
-}
-
-.project-media {
-    position: relative;
-    flex: none;
-    aspect-ratio: 956 / 599;
-    overflow: hidden;
-    background: #0d0d0d;
-    box-shadow: 0 0 0 2px #0c0b0a;
-}
-
-/* The card shows the project's name now, so the counter is just "01 / 05".
-   Its empty name slot would otherwise pull the digits left of centre. */
-.carousel-counter .counter-name {
-    display: none;
-}
-
-.project-details {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-width: 0;
-}
-
-.project-name {
-    margin: 0;
-    font-family: var(--px-font);
-    font-size: var(--text-40);
-    font-weight: 400;
-    line-height: 1;
-    color: #fff;
-}
-
-.project-summary {
-    display: -webkit-box;
-    margin: 0;
-    overflow: hidden;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: var(--text-16);
-    line-height: 1.45;
-    color: #c9c8c6;
-}
-
-.project-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 4px;
-    padding-top: 14px;
-    border-top: 1px solid #3f3e3a;
-}
-
-.project-stats > div {
-    min-width: 0;
-    padding-right: 12px;
-}
-
-.project-stats > div + div {
-    padding-left: 16px;
-    border-left: 1px solid #3f3e3a;
-}
-
-.project-stat {
-    display: block;
-    font-family: var(--px-font);
-    font-size: var(--text-36);
-    line-height: 1;
-    color: #fff;
-}
-
-.project-stat-label {
-    display: block;
-    margin-top: 6px;
-    overflow: hidden;
-    font-family: 'Space Mono', monospace;
-    font-size: var(--text-11);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    color: #8d8c88;
-}
-
-/* Phones: the card fills the height, so the picture takes what the details leave */
-@media (max-width: 640px) {
-    :root { --card-w: 90vw; }
-
-    .project-media {
-        flex: 1;
-        min-height: 0;
-        aspect-ratio: auto;
-    }
-
-    .carousel-viewport .project-card {
-        padding: 12px;
-        gap: 12px;
-    }
-
-    .project-name { font-size: var(--text-32); }
-    .project-stat { font-size: var(--text-28); }
+    .sk-logo { top: 12px; left: 12px; width: 2rem; height: 2rem; }
+    .nocta-store-badge { top: 14px; right: 12px; height: 1.75rem; }
 }

@@ -1,410 +1,228 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jonathan Chiang | Product Designer &amp; Design Engineer</title>
+    <meta name="description" content="Jonathan Chiang, Product Designer and Design Engineer with 4 years of experience in New York City. Turning product ideas into shipped experiences.">
     <link rel="canonical" href="https://jonathanchiang.com/">
+    <meta name="theme-color" content="#0d0d0c">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=DotGothic16&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="tokens.css">
-    <link rel="stylesheet" href="home.css">
-    <link rel="stylesheet" href="shell.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hackernoon/pixel-icon-library@1.1.0/fonts/iconfont.css">
-
-    <!-- Body starts hidden so GSAP's enter transition can fade it in cleanly.
-         CSS animation is a safety fallback in case GSAP fails to load — the
-         page still reveals itself instead of staying invisible. -->
-    <style>
-        body { opacity: 0; animation: jc-body-fade 0.4s ease 0.05s forwards; }
-        @keyframes jc-body-fade { to { opacity: 1; } }
-    </style>
-
-    <!-- Title screen flag. Set before first paint so the hero never flashes its
-         finished state. Plays on every arrival from outside the site and every
-         refresh, but not on the way back to Home from another page. ?title
-         replays it. title-screen.js clears these classes. -->
+    <!-- Theme before first paint: the visitor's saved choice, else their system's -->
     <script>
         (function () {
-            try {
-                var root = document.documentElement;
-                var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-                var forced = /[?&]title\b/.test(location.search);
-                var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-                var reloaded = nav && nav.type === 'reload';
-                var fromSite = document.referrer && document.referrer.indexOf(location.origin + '/') === 0;
-
-                // Anyone already browsing the site has come in. A refresh keeps
-                // the old referrer, so it's checked first.
-                if (fromSite && !forced && !reloaded) sessionStorage.setItem('jc_title_seen', '1');
-
-                if (forced || reloaded || !sessionStorage.getItem('jc_title_seen')) {
-                    root.classList.add('title-on', 'title-hold');
-                    if (reduce) root.classList.add('title-live');
-
-                    // If title-screen.js never loads, the page still has to appear
-                    setTimeout(function () {
-                        if (!window.TitleScreen) root.classList.remove('title-on', 'title-hold', 'title-live');
-                    }, 5000);
-                }
-            } catch (e) { /* storage unavailable: no title, page shows normally */ }
+            var t = null;
+            try { t = localStorage.getItem('jc-theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') {
+                t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            document.documentElement.setAttribute('data-theme', t);
+            // Motion: hide reveal targets until site.js brings them in (shown anyway if it never loads)
+            document.documentElement.classList.add('js');
+            setTimeout(function () { if (!window.__siteReady) document.documentElement.classList.remove('js'); }, 2500);
+            if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f3ef');
         })();
     </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=6">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=6">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=6">
+
+    <!-- Fonts: Geist for words, Geist Pixel (self-hosted, see site.css) for titles and numbers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="mascot-chat.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap">
-    <link rel="stylesheet" href="pixel-theme.css">
-    <link rel="stylesheet" href="title-screen.css">
 </head>
 <body>
-    <!-- Background Grid — CSS grid pattern -->
-    <div id="background-grid" class="grid-visible"></div>
+    <a class="skip-link" href="#work">Skip to the work</a>
 
-    <div class="scroll-container">
-        <!-- Radial Glow (fixed, shared across sections) -->
-        <div class="glow"></div>
-
-        <!-- Navigation (fixed) -->
-        <nav class="navbar">
-            <a href="/" class="nav-logo">
-                <img src="assets/logo-keycap.svg" alt="JC" />
+    <div class="wrap">
+        <header class="site-header">
+            <a href="/" class="site-logo" aria-label="Jonathan Chiang, home">
+                <svg viewBox="0 0 14 12" shape-rendering="crispEdges" aria-hidden="true">
+                        <path class="logo-glyph" d="M3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1z"/>
+                        <path class="logo-led" d="M4 0h1v1h-1zM5 0h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1z"/>
+                    </svg>
+                <span class="logo-name">Jonathan Chiang</span>
             </a>
-            <div class="nav-links">
-                <a href="#" class="nav-link active">UX/UI</a>
-                <!-- <a href="#" class="nav-link">Coding</a> -->
-                <a href="/motion" class="nav-link">Motion</a>
-                <a href="/vibes" class="nav-link">Vibes</a>
-                <a href="/about" class="nav-link">About</a>
-                <a href="/visitors" class="nav-link">Visitors</a>
-            </div>
-            <div class="bg-controls">
-                <button class="layout-toggle" aria-label="Switch to grid view" data-tooltip="Layout: Grid view">
-                    <i class="hn hn-grid"></i>
+
+            <nav class="site-nav" aria-label="Main">
+                <a href="/" aria-current="page">Work</a>
+                <a href="/motion">Motion</a>
+                <a href="/vibes">Vibes</a>
+                <a href="/about">About</a>
+                <a href="/visitors">Visitors</a>
+            </nav>
+
+            <div class="site-actions">
+                <a class="icon-btn" href="https://www.linkedin.com/in/jmchiang5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" data-tip="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+                <a class="icon-btn" href="https://github.com/jmchiang1" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" data-tip="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3"/></svg></a>
+                <a class="icon-btn" href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume, PDF (opens in a new tab)" data-tip="Resume"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></a>
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                 </button>
             </div>
-            <button class="hamburger" aria-label="Menu">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-            </button>
-        </nav>
+        </header>
 
-        <!-- Mobile Menu Overlay -->
-        <div class="mobile-menu">
-            <a href="#" class="mobile-menu-link active">UX/UI</a>
-            <a href="/motion" class="mobile-menu-link">Motion</a>
-            <a href="/vibes" class="mobile-menu-link">Vibes</a>
-            <a href="/about" class="mobile-menu-link">About</a>
-            <a href="/visitors" class="mobile-menu-link">Visitors</a>
+        <main>
+            <section class="hero" aria-labelledby="tagline">
+                <p class="hero-role">Product Designer / Design Engineer with 4 years of experience · New York City</p>
+                <h1 class="hero-tagline" id="tagline" data-words>Turning product ideas into <em data-ship>shipped</em> experiences.</h1>
+            </section>
 
-            <div class="mobile-menu-socials">
-                <a href="https://www.linkedin.com/in/jmchiang5/" target="_blank" rel="noopener noreferrer" class="mobile-menu-social" aria-label="LinkedIn">
-                    <i class="hn hn-linkedin"></i>
-                </a>
-                <a href="https://github.com/jmchiang1" target="_blank" rel="noopener noreferrer" class="mobile-menu-social" aria-label="GitHub">
-                    <i class="hn hn-github"></i>
-                </a>
-                <a href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" class="mobile-menu-social" aria-label="Resume">
-                    <i class="hn hn-notebook"></i>
-                </a>
-            </div>
-        </div>
+            <section class="work" id="work" aria-labelledby="work-title">
+                <h2 id="work-title" class="sr-only">Selected work</h2>
 
-        <!-- Social links — bottom right -->
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/jmchiang5/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" data-tooltip="LinkedIn">
-                <i class="hn hn-linkedin"></i>
-            </a>
-            <a href="https://github.com/jmchiang1" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub" data-tooltip="Github">
-                <i class="hn hn-github"></i>
-            </a>
-            <a href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Resume" data-tooltip="Resume">
-                <i class="hn hn-notebook"></i>
-            </a>
-        </div>
-
-        <!-- Section: Hero -->
-        <section class="section section-hero" id="hero">
-            <!-- Grid view's hero. The carousel keeps only the h1, for screen readers:
-                 there, this content lives on the title screen. -->
-            <div class="home-header">
-                <div class="hero-content">
-                    <h1 class="hero-heading">Jonathan Chiang</h1>
-                    <p class="hero-tagline">Turning product ideas into <em>shipped</em> experiences.</p>
+                <div class="work-list">
+                <!-- 01 Nocta -->
+                <div class="work-card work--nocta">
+                    <div class="work-info">
+                        <h3 class="work-name"><a class="work-link" href="/nocta">Nocta</a></h3>
+                        <p class="work-line">Nocta reads a CPAP machine's overnight data and turns it into one honest, plain-language story: what happened, what likely caused it, and the single next thing to try. I researched, designed, built and shipped it solo.</p>
+                        <div class="work-spacer"></div>
+                        <dl class="work-stats">
+                            <div><dt>people used it</dt><dd>210</dd></div>
+                            <div><dt>imported their data</dt><dd>27</dd></div>
+                            <div><dt>nights imported</dt><dd>5,850</dd></div>
+                        </dl>
+                        <div class="work-actions">
+                            <a class="work-store" href="https://apps.apple.com/us/app/nocta-cpap-companion/id6836190000" target="_blank" rel="noopener noreferrer" data-pill="Get it on the App Store"><svg class="apple-icon" width="15" height="17" viewBox="8.5 8.5 19 21" fill="currentColor" aria-hidden="true"><path d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z"/><path d="M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z"/></svg> App Store <svg class="ext-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.25 2.75L2.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        </div>
+                    </div>
+                    <div class="work-media">
+                        <div class="project-media">
+                            <img class="sk-logo" src="assets/nocta/brand/pillow-mark.svg" alt="">
+                            <img class="nocta-store-badge" src="assets/nocta/brand/app-store-badge.svg" alt="Available on the App Store">
+                            <div class="nocta-sky" aria-hidden="true">
+                                <span class="nocta-sparkle"></span><span class="nocta-sparkle"></span><span class="nocta-sparkle"></span><span class="nocta-sparkle"></span><span class="nocta-sparkle"></span>
+                            </div>
+                            <div class="nocta-device">
+                                <div class="nocta-screen">
+                                    <video class="nocta-video" data-autoplay loop muted playsinline preload="metadata"
+                                           poster="assets/nocta/v6/poster-sky.jpg" aria-label="Nocta app cycling through nights, its sky changing with each one">
+                                        <source src="assets/nocta/v6/flow-sky.mp4" type="video/mp4">
+                                    </video>
+                                </div>
+                                <span class="nocta-island" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <footer class="footer-info">
-                    <div class="footer-col-left">
-                        <p class="footer-name">Jonathan Chiang</p>
-                        <p class="footer-text footer-desktop">Product Designer &amp; Design Engineer <br>based in NYC</p>
-                    </div>
-                    <p class="footer-text footer-desktop">Open to full-time roles <br>Previously at <a href="https://www.skillcatapp.com/" target="_blank" rel="noopener noreferrer" class="footer-link">SkillCat</a></p>
-                </footer>
-            </div>
-        </section>
 
-        <!-- Carousel counter — visible only when in carousel view -->
-        <div class="carousel-counter" aria-hidden="true">
-            <span class="counter-current">01</span>
-            <span class="counter-divider">/</span>
-            <span class="counter-total">05</span>
-            <span class="counter-name">Nocta</span>
-        </div>
-
-        <!-- Carousel nav — large prev/next buttons. Visible only in carousel
-             view on desktop; mobile keeps swipe + the hero hint. -->
-        <button type="button" class="carousel-nav carousel-nav-prev" aria-label="Previous case study">
-            <i class="hn hn-angle-left"></i>
-        </button>
-        <button type="button" class="carousel-nav carousel-nav-next" aria-label="Next case study">
-            <i class="hn hn-angle-right"></i>
-        </button>
-
-        <!-- Section: Projects (cards rearrange between 3D carousel and grid via toggle) -->
-        <section class="section section-carousel" id="projects">
-            <div class="carousel-viewport">
-
-                    <!-- Project 1 — Nocta -->
-                <a href="/nocta" class="project-card project-card--nocta" style="--card-bg: url('assets/nocta/v6/tonight.jpg')">
-                    <div class="project-media">
-                    <img class="sk-logo" src="assets/nocta/brand/pillow-mark.svg" alt="Nocta logo">
-                    <!-- live on the App Store (Dec 2026): Apple's own badge, as a picture
-                         (the whole card is already a link to the case study) -->
-                    <img class="nocta-store-badge" src="assets/nocta/brand/app-store-badge.svg" alt="Available on the App Store">
-                    <div class="nocta-sky" aria-hidden="true">
-                        <span class="nocta-sparkle"></span><span class="nocta-sparkle"></span><span class="nocta-sparkle"></span><span class="nocta-sparkle"></span><span class="nocta-sparkle"></span>
-                    </div>
-                    <div class="nocta-device">
-                        <div class="nocta-screen">
-                            <video class="nocta-video" data-autoplay loop muted playsinline preload="metadata"
-                                   poster="assets/nocta/v6/poster-sky.jpg" aria-label="Nocta app cycling through nights, its sky changing with each one">
-                                <source src="assets/nocta/v6/flow-sky.mp4" type="video/mp4">
-                            </video>
+                <!-- 02 SkillCat -->
+                <div class="work-card work--skillcat">
+                    <div class="work-info">
+                        <h3 class="work-name"><a class="work-link" href="/skillcat">SkillCat</a></h3>
+                        <p class="work-line">A training app for HVAC, electrical and plumbing pros that takes learners from sign-up to their first certificate and first job. I designed the desktop screens, design system and the B2B dashboard for employers.</p>
+                        <div class="work-spacer"></div>
+                        <dl class="work-stats">
+                            <div><dt>screens produced</dt><dd>100+</dd></div>
+                            <div><dt>user interviews</dt><dd>~400</dd></div>
+                            <div><dt>iterations</dt><dd>20+</dd></div>
+                        </dl>
+                        <div class="work-actions">
+                            <a class="work-store" href="https://www.skillcatapp.com" target="_blank" rel="noopener noreferrer" data-pill="Visit SkillCat's website">Visit website <svg class="ext-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.25 2.75L2.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            <a class="work-store" href="https://skillcat-dashboard.vercel.app" target="_blank" rel="noopener noreferrer" data-pill="Try the live demo">Try the demo <svg class="ext-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.25 2.75L2.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                         </div>
-                        <span class="nocta-island" aria-hidden="true"></span>
                     </div>
-                    <div class="project-tags">
-                        <span class="tag-affiliation">Personal</span>
-                        <span class="tag-divider"></span>
-                        <span>0-1 Design</span>
-                        <span class="tag-divider"></span>
-                        <span>On the App Store</span>
-                        <span class="tag-divider"></span>
-                        <span>2026</span>
+                    <div class="work-media">
+                        <div class="project-media">
+                            <img class="sk-logo" src="assets/skillcat/skillcat-logo.png" alt="">
+                            <div class="sk-thumb">
+                                <div class="sk-thumb-desktop">
+                                    <video class="sk-thumb-video" data-autoplay loop muted playsinline preload="metadata"
+                                           poster="assets/skillcat/B2B/poster-hero.jpg" aria-label="SkillCat admin dashboard, touring home, people, notifications and library">
+                                        <source src="assets/skillcat/B2B/hero.mp4" type="video/mp4">
+                                    </video>
+                                </div>
+                                <div class="sk-thumb-phone">
+                                    <video class="sk-thumb-video" data-autoplay loop muted playsinline preload="metadata"
+                                           poster="assets/skillcat/poster-complete-task.jpg" aria-label="SkillCat learner app, completing a lesson">
+                                        <source src="assets/skillcat/Complete-Task.mp4" type="video/mp4">
+                                    </video>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                </div>
+
+                <!-- 03 ScriptChain Health -->
+                <a href="/scriptchain" class="work-card work--scriptchain">
+                    <div class="work-info">
+                        <h3 class="work-name">ScriptChain</h3>
+                        <p class="work-line">One agentic loop turns EHR signals into doctor-signed diet and exercise plans for metabolic syndrome, across four surfaces: a marketing site, a patient app, a clinician console and a version embedded inside Epic.</p>
+                        <div class="work-spacer"></div>
                     </div>
-                    <div class="project-details">
-                        <h2 class="project-name">Nocta</h2>
-                        <p class="project-summary">Transforming complex CPAP data into personalized, actionable insights to improve user confidence and long-term therapy</p>
-                        <div class="project-stats">
-                            <div><span class="project-stat">348</span><span class="project-stat-label">Unique visitors</span></div>
-                            <div><span class="project-stat">193</span><span class="project-stat-label">Active users</span></div>
-                            <div><span class="project-stat">5000+</span><span class="project-stat-label">Uploaded nights</span></div>
+                    <div class="work-media">
+                        <div class="project-media">
+                            <img class="sk-logo" src="assets/scriptchain/scriptchain-logo.png" alt="">
+                            <div class="sk-thumb">
+                                <div class="sk-thumb-desktop">
+                                    <video class="sk-thumb-video" data-autoplay loop muted playsinline preload="metadata"
+                                           poster="assets/scriptchain/poster-scriptchain-website.jpg" aria-label="ScriptChain Health patient data dashboard">
+                                        <source src="assets/scriptchain/scriptchain-website.mp4" type="video/mp4">
+                                    </video>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </a>
 
-                <!-- Project 2 — SkillCat -->
-                    <a href="/skillcat" class="project-card project-card--skillcat" style="--card-bg: url('assets/skillcat/B2B/poster-hero.jpg')">
-                    <div class="project-media">
-                    <img class="sk-logo" src="assets/skillcat/skillcat-logo.png" alt="SkillCat logo">
-                    <div class="sk-thumb">
-                        <div class="sk-thumb-desktop">
-                            <video class="sk-thumb-video" data-autoplay loop muted playsinline preload="metadata"
-                                    poster="assets/skillcat/B2B/poster-hero.jpg" aria-label="SkillCat admin dashboard — touring home, people, notifications and library">
-                                <source src="assets/skillcat/B2B/hero.mp4" type="video/mp4">
-                            </video>
-                        </div>
-                        <div class="sk-thumb-phone">
-                            <video class="sk-thumb-video" data-autoplay loop muted playsinline preload="metadata"
-                                    poster="assets/skillcat/poster-complete-task.jpg" aria-label="SkillCat learner app — completing a lesson">
-                                <source src="assets/skillcat/Complete-Task.mp4" type="video/mp4">
-                            </video>
-                        </div>
+                <!-- 04 Robinhood Mirror -->
+                <a href="/robinhood" class="work-card work--robinhood">
+                    <div class="work-info">
+                        <h3 class="work-name">Robinhood Mirror</h3>
+                        <p class="work-line">A feature concept adding public investor profiles and mirror trading, so first-time investors can learn from experienced ones and trade with confidence. Robinhood has since built a similar feature, Robinhood Social.</p>
+                        <div class="work-spacer"></div>
                     </div>
-                    <div class="project-tags">
-                        <span class="tag-affiliation">In-House</span>
-                        <span class="tag-divider"></span>
-                        <span>Brand Redesign</span>
-                        <span class="tag-divider"></span>
-                        <span>Handoff</span>
-                        <span class="tag-divider"></span>
-                        <span>2026</span>
-                    </div>
-                    </div>
-                    <div class="project-details">
-                        <h2 class="project-name">SkillCat</h2>
-                        <p class="project-summary">Reimagining how trade professionals learn, certify, and grow on mobile — currently in active development</p>
-                        <div class="project-stats">
-                            <div><span class="project-stat">100+</span><span class="project-stat-label">Screens produced</span></div>
-                            <div><span class="project-stat">~400</span><span class="project-stat-label">User Interviews</span></div>
-                            <div><span class="project-stat">20+</span><span class="project-stat-label">Iterations</span></div>
+                    <div class="work-media">
+                        <div class="project-media">
+                            <img class="project-image" src="assets/robinhood-mockup.png" alt="Robinhood Mirror investment profile on a phone" loading="lazy">
                         </div>
                     </div>
                 </a>
 
-                <!-- Project 3 — ScriptChain Health -->
-                <a href="/scriptchain" class="project-card project-card--scriptchain" style="--card-bg: url('assets/scriptchain/poster-scriptchain-website.jpg')">
-                    <div class="project-media">
-                    <img class="sk-logo" src="assets/scriptchain/scriptchain-logo.png" alt="ScriptChain Health logo">
-                    <div class="sk-thumb">
-                        <div class="sk-thumb-desktop">
-                            <video class="sk-thumb-video" data-autoplay loop muted playsinline preload="metadata"
-                                   poster="assets/scriptchain/poster-scriptchain-website.jpg" aria-label="ScriptChain Health — patient data dashboard">
-                                <source src="assets/scriptchain/scriptchain-website.mp4" type="video/mp4">
-                            </video>
-                        </div>
-                        <!-- Mobile-only: the iOS app walkthrough, shown as a centered phone on small screens (desktop frame is hidden there) -->
-                        <div class="sk-thumb-phone">
-                            <video class="sk-thumb-video" data-autoplay loop muted playsinline preload="metadata"
-                                   poster="assets/scriptchain/poster-mobile.jpg" aria-label="ScriptChain Health — mobile app walkthrough">
-                                <source src="assets/scriptchain/mobile-walkthrough.mp4" type="video/mp4">
+                <!-- 05 Reveal -->
+                <a href="/reveal" class="work-card work--reveal">
+                    <div class="work-info">
+                        <h3 class="work-name">Reveal</h3>
+                        <p class="work-line">An augmented reality concept that spots hostile architecture in public spaces, like benches swapped for leaning bars so no one can sit or sleep, explains who it keeps out, and helps people reimagine it for everyone.</p>
+                        <div class="work-spacer"></div>
+                    </div>
+                    <div class="work-media">
+                        <div class="project-media">
+                            <video class="rv-card-video" data-autoplay muted loop playsinline preload="metadata" poster="assets/reveal-mockup.png" aria-label="Reveal augmented reality concept">
+                                <source src="assets/Reveal-animation.mp4" type="video/mp4">
                             </video>
                         </div>
                     </div>
-                    <div class="project-tags">
-                        <span class="tag-affiliation">In-House</span>
-                        <span class="tag-divider"></span>
-                        <span>0-1 Design</span>
-                        <span class="tag-divider"></span>
-                        <span>Handoff</span>
-                        <span class="tag-divider"></span>
-                        <span>2025</span>
-                    </div>
-                    </div>
-                    <div class="project-details">
-                        <h2 class="project-name">ScriptChain Health</h2>
-                        <p class="project-summary">Reducing metabolic syndrome through custom diet and exercise plans, all without Nutritionists or Exercise Physiologists
-                            </p>
-                        <div class="project-stats">
-                            <div><span class="project-stat">4</span><span class="project-stat-label">Product surfaces</span></div>
-                            <div><span class="project-stat">1</span><span class="project-stat-label">Agentic loop</span></div>
-                            <div><span class="project-stat">Epic</span><span class="project-stat-label">Built in</span></div>
-                        </div>
-                    </div>
                 </a>
+                </div>
+            </section>
+        </main>
 
-                <!-- Project 4 — Robinhood Mirror -->
-                <a href="/robinhood" class="project-card" style="--card-bg: url('assets/robinhood-mockup.png')">
-                    <div class="project-media">
-                    <picture>
-                        <source media="(max-width: 640px)" srcset="assets/robinhood-large.png">
-                        <img src="assets/robinhood-mockup.png" alt="Robinhood Mirror — investment profile app" class="project-image">
-                    </picture>
-                    <div class="project-tags">
-                        <span class="tag-affiliation">Personal</span>
-                        <span class="tag-divider"></span>
-                        <span>Feature Add On</span>
-                        <span class="tag-divider"></span>
-                        <span>Finance</span>
-                        <span class="tag-divider"></span>
-                        <span>2024</span>
-                    </div>
-                    </div>
-                    <div class="project-details">
-                        <h2 class="project-name">Robinhood Mirror</h2>
-                        <p class="project-summary">Introducing Public Profiles and Mirror Trading to help young investors build financial expertise and confidence</p>
-                        <div class="project-stats">
-                            <div><span class="project-stat">Feature</span><span class="project-stat-label">developed by Robinhood (Robinhood Social)</span></div>
-                            <!-- <div><span class="project-stat">3</span><span class="project-stat-label">Experience tiers</span></div>
-                            <div><span class="project-stat">26.5M</span><span class="project-stat-label">Robinhood users</span></div> -->
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Project 5 — Reveal -->
-                <a href="/reveal" class="project-card project-card--reveal" style="--card-bg: url('assets/reveal-mockup.png')">
-                    <div class="project-media">
-                    <video class="rv-card-video" data-autoplay muted loop playsinline preload="metadata" poster="assets/reveal-mockup.png" aria-label="Reveal — augmented reality concept">
-                        <source src="assets/Reveal-animation.mp4" type="video/mp4">
-                    </video>
-                    <div class="project-tags">
-                        <span class="tag-affiliation">Personal</span>
-                        <span class="tag-divider"></span>
-                        <span>Motion Design</span>
-                        <span class="tag-divider"></span>
-                        <span>AR/VR</span>
-                        <span class="tag-divider"></span>
-                        <span>2024</span>
-                    </div>
-                    </div>
-                    <div class="project-details">
-                        <h2 class="project-name">Reveal</h2>
-                        <p class="project-summary">Using augmented reality to uncover, reimagine, and raise awareness for hostile architecture</p>
-                        <div class="project-stats">
-                            <div><span class="project-stat">3</span><span class="project-stat-label">Hostile designs mapped</span></div>
-                            <div><span class="project-stat">5</span><span class="project-stat-label">Core features</span></div>
-                            <!-- <div><span class="project-stat">AR</span><span class="project-stat-label">Headset app</span></div> -->
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Project 6 — Nova Core -->
-                <!-- <a href="https://www.figma.com/deck/GsLOp0YPH8dvlu3frkEhwx/NovaCore---Skynet4o-Ai-Hackathon--Copy-?node-id=18-361&t=zM4QiM7bLTEmiT4o-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noopener noreferrer" class="project-card" style="--card-bg: url('assets/novacore.png')">
-                    <img src="assets/novacore.png" alt="Nova Core — NYC transit system redesign" class="project-image">
-                    <div class="project-tags">
-                        <span class="tag-affiliation">Hackathon</span>
-                        <span class="tag-divider"></span>
-                        <span>AI Design</span>
-                        <span class="tag-divider"></span>
-                        <span>Infrastructure</span>
-                        <span class="tag-divider"></span>
-                        <span>2025</span>
-                    </div>
-                    <i class="hn hn-external-link project-external-icon" aria-label="Opens in Figma"></i>
-                    <span class="project-external-tooltip">Opens in new tab</span>
-                    <div class="project-overlay">
-                        <div class="project-blur"></div>
-                        <div class="project-overlay-gradient"></div>
-                        <div class="project-info">
-                            <h2 class="project-title" style="display: none;">Nova Core</h2>
-                            <p class="project-description">Reimagining the NYC transit system experience for a more intuitive, modern commute</p>
-                        </div>
-                    </div>
-                </a> -->
-
-                <!-- Project 7 — Mindscapes -->
-                <!-- <a href="https://www.figma.com/deck/drethUbSZNNpxI52qbfwjG/Neuronauts--Mindscapes--Copy-?node-id=1-311&t=VuChBKjQhsNzrclz-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noopener noreferrer" class="project-card" style="--card-bg: url('assets/mindscapes.png')">
-                    <img src="assets/mindscapes.png" alt="Mindscapes — relive memories through visual landscapes" class="project-image">
-                    <div class="project-tags">
-                        <span class="tag-affiliation">Hackathon</span>
-                        <span class="tag-divider"></span>
-                        <span>Product Design</span>
-                        <span class="tag-divider"></span>
-                        <span>Wellness</span>
-                        <span class="tag-divider"></span>
-                        <span>2025</span>
-                    </div>
-                    <i class="hn hn-external-link project-external-icon" aria-label="Opens in Figma"></i>
-                    <span class="project-external-tooltip">Opens in new tab</span>
-                    <div class="project-overlay">
-                        <div class="project-blur"></div>
-                        <div class="project-overlay-gradient"></div>
-                        <div class="project-info">
-                            <h2 class="project-title" style="display: none;">Mindscapes</h2>
-                            <p class="project-description">An immersive tool that helps users relive and reflect on memories through generative visual landscapes</p>
-                        </div>
-                    </div>
-                </a> -->
-
-            </div>
-        </section>
+        <footer class="site-footer">
+            <span>Jonathan Chiang · Product Designer &amp; Design Engineer · Open to full-time roles</span>
+            <nav aria-label="Elsewhere">
+                <a href="https://www.linkedin.com/in/jmchiang5/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/jmchiang1" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+            </nav>
+        </footer>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="transitions.js"></script>
-    <script src="home.js"></script>
-    <script src="title-screen.js"></script>
-    <script src="mascot-chat.js" defer></script>
-    <script src="pixel-bg.js"></script>
+    <!-- Smooth scroll (Lenis, MIT) -->
+    <script src="assets/vendor/lenis.min.js"></script>
+    <script src="site.js"></script>
     <script src="video-budget.js"></script>
+    <script src="mascot-chat.js" defer></script>
 </body>
 </html>

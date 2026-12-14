@@ -1,660 +1,630 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Motion | Jonathan Chiang</title>
+    <meta name="description" content="Motion work by Jonathan Chiang: product animations, promos and interaction studies.">
     <link rel="canonical" href="https://jonathanchiang.com/motion">
+    <meta name="theme-color" content="#0d0d0c">
+
+    <!-- Theme before first paint: the visitor's saved choice, else their system's -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('jc-theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') {
+                t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            document.documentElement.setAttribute('data-theme', t);
+            // Motion: hide reveal targets until site.js brings them in (shown anyway if it never loads)
+            document.documentElement.classList.add('js');
+            setTimeout(function () { if (!window.__siteReady) document.documentElement.classList.remove('js'); }, 2500);
+            if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f3ef');
+        })();
+    </script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=6">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=6">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=6">
 
-    <!-- Fonts -->
+    <!-- Fonts: Geist for words, Geist Pixel (self-hosted, see site.css) for titles and numbers -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=DotGothic16&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="motion.css">
-    <link rel="stylesheet" href="shell.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hackernoon/pixel-icon-library@1.1.0/fonts/iconfont.css">
-    <link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=DotGothic16&display=swap" rel="stylesheet">
-
-    <!-- Body starts hidden so GSAP's enter transition can fade it in cleanly.
-         CSS animation is a safety fallback in case GSAP fails to load — the
-         page still reveals itself instead of staying invisible. -->
-    <style>
-        body { opacity: 0; animation: jc-body-fade 0.4s ease 0.05s forwards; }
-        @keyframes jc-body-fade { to { opacity: 1; } }
-    </style>
-    <link rel="stylesheet" href="mascot-chat.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap">
-    <link rel="stylesheet" href="pixel-theme.css">
 </head>
 <body>
-    <!-- Background Grid — CSS grid pattern -->
-    <div id="background-grid" class="grid-visible"></div>
+    <a class="skip-link" href="#motion-wall">Skip to the videos</a>
 
-    <!-- Pulsing radial glow — entrance mirrors home page exit (scale 0 → 1) -->
-    <div class="glow"></div>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-        <a href="/" class="nav-logo">
-            <img src="assets/logo-keycap.svg" alt="JC" />
-        </a>
-        <div class="nav-links">
-            <a href="/" class="nav-link">UX/UI</a>
-            <!-- <a href="#" class="nav-link">Coding</a> -->
-            <a href="#" class="nav-link active">Motion</a>
-            <a href="/vibes" class="nav-link">Vibes</a>
-            <a href="/about" class="nav-link">About</a>
-            <a href="/visitors" class="nav-link">Visitors</a>
-        </div>
-        <button class="hamburger" aria-label="Menu">
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-        </button>
-    </nav>
-
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu">
-        <a href="/" class="mobile-menu-link">UX/UI</a>
-        <a href="#" class="mobile-menu-link active">Motion</a>
-        <a href="/vibes" class="mobile-menu-link">Vibes</a>
-        <a href="/about" class="mobile-menu-link">About</a>
-        <a href="/visitors" class="mobile-menu-link">Visitors</a>
-
-        <div class="mobile-menu-socials">
-            <a href="https://www.linkedin.com/in/jmchiang5/" target="_blank" rel="noopener noreferrer" class="mobile-menu-social" aria-label="LinkedIn">
-                <i class="hn hn-linkedin"></i>
+    <div class="wrap">
+        <header class="site-header">
+            <a href="/" class="site-logo" aria-label="Jonathan Chiang, home">
+                <svg viewBox="0 0 14 12" shape-rendering="crispEdges" aria-hidden="true">
+                        <path class="logo-glyph" d="M3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1z"/>
+                        <path class="logo-led" d="M4 0h1v1h-1zM5 0h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1z"/>
+                    </svg>
+                <span class="logo-name">Jonathan Chiang</span>
             </a>
-            <a href="https://github.com/jmchiang1" target="_blank" rel="noopener noreferrer" class="mobile-menu-social" aria-label="GitHub">
-                <i class="hn hn-github"></i>
-            </a>
-            <a href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" class="mobile-menu-social" aria-label="Resume">
-                <i class="hn hn-notebook"></i>
-            </a>
-        </div>
+
+            <nav class="site-nav" aria-label="Main">
+                <a href="/">Work</a>
+                <a href="/motion" aria-current="page">Motion</a>
+                <a href="/vibes">Vibes</a>
+                <a href="/about">About</a>
+                <a href="/visitors">Visitors</a>
+            </nav>
+
+            <div class="site-actions">
+                <a class="icon-btn" href="https://www.linkedin.com/in/jmchiang5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" data-tip="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+                <a class="icon-btn" href="https://github.com/jmchiang1" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" data-tip="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3"/></svg></a>
+                <a class="icon-btn" href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume, PDF (opens in a new tab)" data-tip="Resume"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></a>
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section class="page-head" aria-labelledby="page-title">
+                <h1 class="page-head-title" id="page-title">Motion</h1>
+            </section>
+
+            <!-- Video wall: every card the same size. Cards play a small preview;
+                 the popup switches to the full file in data-full. Portrait
+                 recordings sit whole inside the same 16:9 frame. -->
+            <section class="motion-grid" id="motion-wall" aria-label="Motion work">
+                <!-- Card — Robinhood -->
+                <article class="motion-card" data-modal="robinhood-product-modal">
+                    <div class="motion-card-preview">
+                        <div class="motion-card-frame">
+                            <video class="project-video" src="assets/Motion/previews/robinhood.mp4" data-full="assets/Motion/Robinhood.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <div class="motion-card-tags">
+                            <span>Product motion</span>
+                            <span class="motion-card-tag-divider" aria-hidden="true"></span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+                    <div class="motion-card-body">
+                        <div class="motion-card-header">
+                            <div class="motion-card-titlewrap">
+                                <h2 class="motion-card-title">Robinhood</h2>
+                            </div>
+                        </div>
+                        <p class="motion-card-description">Portfolio growth, animated.</p>
+                    </div>
+                </article>
+
+                <!-- Card — SkillCat -->
+                <article class="motion-card" data-modal="skillcat-modal">
+                    <div class="motion-card-preview">
+                        <div class="motion-card-frame">
+                            <video class="project-video" src="assets/Motion/previews/skillcat.mp4" data-full="assets/Motion/SkillCat.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <div class="motion-card-tags">
+                            <span>Brand motion</span>
+                            <span class="motion-card-tag-divider" aria-hidden="true"></span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+                    <div class="motion-card-body">
+                        <div class="motion-card-header">
+                            <div class="motion-card-titlewrap">
+                                <h2 class="motion-card-title">SkillCat</h2>
+                            </div>
+                        </div>
+                        <p class="motion-card-description">A promo for the SkillCat learning app.</p>
+                    </div>
+                </article>
+
+                <!-- Card — SkillCat Lesson Card -->
+                <article class="motion-card motion-card-tile" data-modal="skillcat-lesson-modal">
+                    <div class="motion-card-preview">
+                        <div class="motion-card-frame">
+                            <video class="project-video" src="assets/Motion/previews/skillcat-lesson.mp4" data-full="assets/Motion/SkillCat Lesson Card.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <div class="motion-card-tags">
+                            <span>Interaction design</span>
+                            <span class="motion-card-tag-divider" aria-hidden="true"></span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+                    <div class="motion-card-body">
+                        <div class="motion-card-header">
+                            <div class="motion-card-titlewrap">
+                                <h2 class="motion-card-title">SkillCat Lesson Card</h2>
+                            </div>
+                        </div>
+                        <p class="motion-card-description">A floating card that morphs into a sheet.</p>
+                    </div>
+                </article>
+
+                <!-- Card — SkillCat Course Added -->
+                <article class="motion-card motion-card-tile" data-modal="skillcat-added-modal">
+                    <div class="motion-card-preview">
+                        <div class="motion-card-frame">
+                            <video class="project-video" src="assets/Motion/previews/skillcat-added.mp4" data-full="assets/Motion/SkillCat Course Added.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <div class="motion-card-tags">
+                            <span>Interaction design</span>
+                            <span class="motion-card-tag-divider" aria-hidden="true"></span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+                    <div class="motion-card-body">
+                        <div class="motion-card-header">
+                            <div class="motion-card-titlewrap">
+                                <h2 class="motion-card-title">SkillCat Course Added</h2>
+                            </div>
+                        </div>
+                        <p class="motion-card-description">A badge that flips, lands and sparks.</p>
+                    </div>
+                </article>
+
+                <!-- Card — Nocta -->
+                <article class="motion-card" data-modal="nocta-modal">
+                    <div class="motion-card-preview">
+                        <div class="motion-card-frame">
+                            <video class="project-video" src="assets/Motion/previews/nocta.mp4" data-full="assets/Motion/Nocta.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <div class="motion-card-tags">
+                            <span>Product promo</span>
+                            <span class="motion-card-tag-divider" aria-hidden="true"></span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+                    <div class="motion-card-body">
+                        <div class="motion-card-header">
+                            <div class="motion-card-titlewrap">
+                                <h2 class="motion-card-title">Nocta</h2>
+                            </div>
+                        </div>
+                        <p class="motion-card-description">Sleep data that shows its work.</p>
+                    </div>
+                </article>
+
+                <!-- Card — SkillCat Certificate -->
+                <article class="motion-card motion-card-tile" data-modal="skillcat-cert-modal">
+                    <div class="motion-card-preview">
+                        <div class="motion-card-frame">
+                            <video class="project-video" src="assets/Motion/previews/skillcat-certificate.mp4" data-full="assets/Motion/SkillCat Certificate.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <div class="motion-card-tags">
+                            <span>Interaction design</span>
+                            <span class="motion-card-tag-divider" aria-hidden="true"></span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+                    <div class="motion-card-body">
+                        <div class="motion-card-header">
+                            <div class="motion-card-titlewrap">
+                                <h2 class="motion-card-title">SkillCat Certificate</h2>
+                            </div>
+                        </div>
+                        <p class="motion-card-description">Passing the exam, celebrated.</p>
+                    </div>
+                </article>
+
+                <!-- Card — SkillCat Certificate Spin -->
+                <article class="motion-card motion-card-tile" data-modal="skillcat-spin-modal">
+                    <div class="motion-card-preview">
+                        <div class="motion-card-frame">
+                            <video class="project-video" src="assets/Motion/previews/skillcat-certificate-spin.mp4" data-full="assets/Motion/SkillCat Certificate Spin.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <div class="motion-card-tags">
+                            <span>Interaction design</span>
+                            <span class="motion-card-tag-divider" aria-hidden="true"></span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+                    <div class="motion-card-body">
+                        <div class="motion-card-header">
+                            <div class="motion-card-titlewrap">
+                                <h2 class="motion-card-title">SkillCat Certificate Spin</h2>
+                            </div>
+                        </div>
+                        <p class="motion-card-description">Drag the certificate to spin it.</p>
+                    </div>
+                </article>
+
+                <!-- Card — Like I Do (J.Tajor & sunkis) -->
+                <article class="motion-card" data-modal="sunkis-modal">
+                    <div class="motion-card-preview">
+                        <div class="motion-card-frame">
+                            <video class="project-video" src="assets/Motion/previews/like-i-do.mp4" data-full="assets/Motion/Sunkis-trim.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <div class="motion-card-tags">
+                            <span>Lyric video</span>
+                            <span class="motion-card-tag-divider" aria-hidden="true"></span>
+                            <span>2025</span>
+                        </div>
+                    </div>
+                    <div class="motion-card-body">
+                        <div class="motion-card-header">
+                            <div class="motion-card-titlewrap">
+                                <h2 class="motion-card-title">Like I Do</h2>
+                            </div>
+                        </div>
+                        <p class="motion-card-description">A synthwave lyric video for J.Tajor &amp; sunkis.</p>
+                    </div>
+                </article>
+
+                <!-- Card — Momi -->
+                <article class="motion-card" data-modal="momi-modal">
+                    <div class="motion-card-preview">
+                        <div class="motion-card-frame">
+                            <video class="project-video" src="assets/Motion/previews/momi.mp4" data-full="assets/Motion/MOMI.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <div class="motion-card-tags">
+                            <span>Logo animation</span>
+                            <span class="motion-card-tag-divider" aria-hidden="true"></span>
+                            <span>2025</span>
+                        </div>
+                    </div>
+                    <div class="motion-card-body">
+                        <div class="motion-card-header">
+                            <div class="motion-card-titlewrap">
+                                <h2 class="motion-card-title">Museum of the Moving Image</h2>
+                            </div>
+                        </div>
+                        <p class="motion-card-description">The museum's logo, in motion.</p>
+                    </div>
+                </article>
+
+                <!-- Card — ScriptChain Health Demo -->
+                <!-- <article class="motion-card" data-modal="scriptchain-modal">
+                    <div class="motion-card-preview">
+                        <div class="motion-card-frame">
+                            <video class="project-video" src="assets/Motion/Scriptchain Health Demo.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <div class="motion-card-tags">
+                            <span>Product demo</span>
+                            <span class="motion-card-tag-divider" aria-hidden="true"></span>
+                            <span>2025</span>
+                        </div>
+                    </div>
+                    <div class="motion-card-body">
+                        <div class="motion-card-header">
+                            <div class="motion-card-titlewrap">
+                                <h2 class="motion-card-title">ScriptChain Health</h2>
+                            </div>
+                        </div>
+                        <p class="motion-card-description">Health dashboards, animated.</p>
+                    </div>
+                </article> -->
+
+                <!-- Card — Clarity -->
+                <!-- <article class="motion-card" data-modal="clarity-modal">
+                    <div class="motion-card-preview">
+                        <div class="motion-card-frame">
+                            <video class="project-video" src="assets/Motion/clarity-web.mp4" muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <div class="motion-card-tags">
+                            <span>Music video</span>
+                            <span class="motion-card-tag-divider" aria-hidden="true"></span>
+                            <span>2025</span>
+                        </div>
+                    </div>
+                    <div class="motion-card-body">
+                        <div class="motion-card-header">
+                            <div class="motion-card-titlewrap">
+                                <h2 class="motion-card-title">Clarity</h2>
+                            </div>
+                        </div>
+                        <p class="motion-card-description">A generative type music video.</p>
+                    </div>
+                </article> -->
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <span>Jonathan Chiang · Product Designer &amp; Design Engineer · Open to full-time roles</span>
+            <nav aria-label="Elsewhere">
+                <a href="https://www.linkedin.com/in/jmchiang5/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/jmchiang1" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+            </nav>
+        </footer>
     </div>
 
-    <!-- Motion Content -->
-    <main class="motion-layout">
-        <h1 class="visually-hidden">Motion</h1>
-
-    <!-- Video wall: every video on one screen. Cards play a small preview;
-         the popup switches to the full file in data-full. -->
-    <section class="motion-grid">
-        <div class="motion-row">
-        <!-- Card — Robinhood -->
-        <article class="motion-card" data-modal="robinhood-product-modal">
-            <div class="motion-card-preview">
-                <div class="motion-card-frame">
-                    <video class="project-video" src="assets/Motion/previews/robinhood.mp4" data-full="assets/Motion/Robinhood.mp4" muted loop playsinline preload="metadata"></video>
-                    <div class="motion-card-frame-overlay" aria-hidden="true"></div>
-                </div>
-                <div class="motion-card-tags">
-                    <span>Product motion</span>
-                    <span class="motion-card-tag-divider" aria-hidden="true"></span>
-                    <span>2026</span>
-                </div>
-            </div>
-            <div class="motion-card-body">
-                <div class="motion-card-header">
-                    <div class="motion-card-titlewrap">
-                        <h2 class="motion-card-title">Robinhood</h2>
-                    </div>
-                </div>
-                <p class="motion-card-description">Portfolio growth, animated.</p>
-            </div>
-        </article>
-
-        <!-- Card — SkillCat -->
-        <article class="motion-card" data-modal="skillcat-modal">
-            <div class="motion-card-preview">
-                <div class="motion-card-frame">
-                    <video class="project-video" src="assets/Motion/previews/skillcat.mp4" data-full="assets/Motion/SkillCat.mp4" muted loop playsinline preload="metadata"></video>
-                    <div class="motion-card-frame-overlay" aria-hidden="true"></div>
-                </div>
-                <div class="motion-card-tags">
-                    <span>Brand motion</span>
-                    <span class="motion-card-tag-divider" aria-hidden="true"></span>
-                    <span>2026</span>
-                </div>
-            </div>
-            <div class="motion-card-body">
-                <div class="motion-card-header">
-                    <div class="motion-card-titlewrap">
-                        <h2 class="motion-card-title">SkillCat</h2>
-                    </div>
-                </div>
-                <p class="motion-card-description">A promo for the SkillCat learning app.</p>
-            </div>
-        </article>
-
-        <!-- Card — SkillCat Lesson Card -->
-        <article class="motion-card motion-card-tile" data-modal="skillcat-lesson-modal">
-            <div class="motion-card-preview">
-                <div class="motion-card-frame">
-                    <video class="project-video" src="assets/Motion/previews/skillcat-lesson.mp4" data-full="assets/Motion/SkillCat Lesson Card.mp4" muted loop playsinline preload="metadata"></video>
-                    <div class="motion-card-frame-overlay" aria-hidden="true"></div>
-                </div>
-                <div class="motion-card-tags">
-                    <span>Interaction design</span>
-                    <span class="motion-card-tag-divider" aria-hidden="true"></span>
-                    <span>2026</span>
-                </div>
-            </div>
-            <div class="motion-card-body">
-                <div class="motion-card-header">
-                    <div class="motion-card-titlewrap">
-                        <h2 class="motion-card-title">SkillCat Lesson Card</h2>
-                    </div>
-                </div>
-                <p class="motion-card-description">A floating card that morphs into a sheet.</p>
-            </div>
-        </article>
-        </div>
-
-        <div class="motion-row">
-        <!-- Card — SkillCat Course Added -->
-        <article class="motion-card motion-card-tile" data-modal="skillcat-added-modal">
-            <div class="motion-card-preview">
-                <div class="motion-card-frame">
-                    <video class="project-video" src="assets/Motion/previews/skillcat-added.mp4" data-full="assets/Motion/SkillCat Course Added.mp4" muted loop playsinline preload="metadata"></video>
-                    <div class="motion-card-frame-overlay" aria-hidden="true"></div>
-                </div>
-                <div class="motion-card-tags">
-                    <span>Interaction design</span>
-                    <span class="motion-card-tag-divider" aria-hidden="true"></span>
-                    <span>2026</span>
-                </div>
-            </div>
-            <div class="motion-card-body">
-                <div class="motion-card-header">
-                    <div class="motion-card-titlewrap">
-                        <h2 class="motion-card-title">SkillCat Course Added</h2>
-                    </div>
-                </div>
-                <p class="motion-card-description">A badge that flips, lands and sparks.</p>
-            </div>
-        </article>
-
-        <!-- Card — Nocta -->
-        <article class="motion-card" data-modal="nocta-modal">
-            <div class="motion-card-preview">
-                <div class="motion-card-frame">
-                    <video class="project-video" src="assets/Motion/previews/nocta.mp4" data-full="assets/Motion/Nocta.mp4" muted loop playsinline preload="metadata"></video>
-                    <div class="motion-card-frame-overlay" aria-hidden="true"></div>
-                </div>
-                <div class="motion-card-tags">
-                    <span>Product promo</span>
-                    <span class="motion-card-tag-divider" aria-hidden="true"></span>
-                    <span>2026</span>
-                </div>
-            </div>
-            <div class="motion-card-body">
-                <div class="motion-card-header">
-                    <div class="motion-card-titlewrap">
-                        <h2 class="motion-card-title">Nocta</h2>
-                    </div>
-                </div>
-                <p class="motion-card-description">Sleep data that shows its work.</p>
-            </div>
-        </article>
-
-        <!-- Card — SkillCat Certificate -->
-        <article class="motion-card motion-card-tile" data-modal="skillcat-cert-modal">
-            <div class="motion-card-preview">
-                <div class="motion-card-frame">
-                    <video class="project-video" src="assets/Motion/previews/skillcat-certificate.mp4" data-full="assets/Motion/SkillCat Certificate.mp4" muted loop playsinline preload="metadata"></video>
-                    <div class="motion-card-frame-overlay" aria-hidden="true"></div>
-                </div>
-                <div class="motion-card-tags">
-                    <span>Interaction design</span>
-                    <span class="motion-card-tag-divider" aria-hidden="true"></span>
-                    <span>2026</span>
-                </div>
-            </div>
-            <div class="motion-card-body">
-                <div class="motion-card-header">
-                    <div class="motion-card-titlewrap">
-                        <h2 class="motion-card-title">SkillCat Certificate</h2>
-                    </div>
-                </div>
-                <p class="motion-card-description">Passing the exam, celebrated.</p>
-            </div>
-        </article>
-        </div>
-
-        <div class="motion-row">
-        <!-- Card — SkillCat Certificate Spin -->
-        <article class="motion-card motion-card-tile" data-modal="skillcat-spin-modal">
-            <div class="motion-card-preview">
-                <div class="motion-card-frame">
-                    <video class="project-video" src="assets/Motion/previews/skillcat-certificate-spin.mp4" data-full="assets/Motion/SkillCat Certificate Spin.mp4" muted loop playsinline preload="metadata"></video>
-                    <div class="motion-card-frame-overlay" aria-hidden="true"></div>
-                </div>
-                <div class="motion-card-tags">
-                    <span>Interaction design</span>
-                    <span class="motion-card-tag-divider" aria-hidden="true"></span>
-                    <span>2026</span>
-                </div>
-            </div>
-            <div class="motion-card-body">
-                <div class="motion-card-header">
-                    <div class="motion-card-titlewrap">
-                        <h2 class="motion-card-title">SkillCat Certificate Spin</h2>
-                    </div>
-                </div>
-                <p class="motion-card-description">Drag the certificate to spin it.</p>
-            </div>
-        </article>
-
-        <!-- Card — Like I Do (J.Tajor & sunkis) -->
-        <article class="motion-card" data-modal="sunkis-modal">
-            <div class="motion-card-preview">
-                <div class="motion-card-frame">
-                    <video class="project-video" src="assets/Motion/previews/like-i-do.mp4" data-full="assets/Motion/Sunkis-trim.mp4" muted loop playsinline preload="metadata"></video>
-                    <div class="motion-card-frame-overlay" aria-hidden="true"></div>
-                </div>
-                <div class="motion-card-tags">
-                    <span>Lyric video</span>
-                    <span class="motion-card-tag-divider" aria-hidden="true"></span>
-                    <span>2025</span>
-                </div>
-            </div>
-            <div class="motion-card-body">
-                <div class="motion-card-header">
-                    <div class="motion-card-titlewrap">
-                        <h2 class="motion-card-title">Like I Do</h2>
-                    </div>
-                </div>
-                <p class="motion-card-description">A synthwave lyric video for J.Tajor &amp; sunkis.</p>
-            </div>
-        </article>
-
-        <!-- Card — Momi -->
-        <article class="motion-card" data-modal="momi-modal">
-            <div class="motion-card-preview">
-                <div class="motion-card-frame">
-                    <video class="project-video" src="assets/Motion/previews/momi.mp4" data-full="assets/Motion/MOMI.mp4" muted loop playsinline preload="metadata"></video>
-                    <div class="motion-card-frame-overlay" aria-hidden="true"></div>
-                </div>
-                <div class="motion-card-tags">
-                    <span>Logo animation</span>
-                    <span class="motion-card-tag-divider" aria-hidden="true"></span>
-                    <span>2025</span>
-                </div>
-            </div>
-            <div class="motion-card-body">
-                <div class="motion-card-header">
-                    <div class="motion-card-titlewrap">
-                        <h2 class="motion-card-title">Museum of the Moving Image</h2>
-                    </div>
-                </div>
-                <p class="motion-card-description">The museum's logo, in motion.</p>
-            </div>
-        </article>
-        </div>
-
-        <!-- Card — ScriptChain Health Demo -->
-        <!-- <article class="motion-card" data-modal="scriptchain-modal">
-            <div class="motion-card-preview">
-                <div class="motion-card-frame">
-                    <video class="project-video" src="assets/Motion/Scriptchain Health Demo.mp4" muted loop playsinline preload="metadata"></video>
-                    <div class="motion-card-frame-overlay" aria-hidden="true"></div>
-                </div>
-                <div class="motion-card-tags">
-                    <span>Product demo</span>
-                    <span class="motion-card-tag-divider" aria-hidden="true"></span>
-                    <span>2025</span>
-                </div>
-            </div>
-            <div class="motion-card-body">
-                <div class="motion-card-header">
-                    <div class="motion-card-titlewrap">
-                        <h2 class="motion-card-title">ScriptChain Health</h2>
-                    </div>
-                </div>
-                <p class="motion-card-description">Health dashboards, animated.</p>
-            </div>
-        </article> -->
-
-        <!-- Card — Clarity -->
-        <!-- <article class="motion-card" data-modal="clarity-modal">
-            <div class="motion-card-preview">
-                <div class="motion-card-frame">
-                    <video class="project-video" src="assets/Motion/clarity-web.mp4" muted loop playsinline preload="metadata"></video>
-                    <div class="motion-card-frame-overlay" aria-hidden="true"></div>
-                </div>
-                <div class="motion-card-tags">
-                    <span>Music video</span>
-                    <span class="motion-card-tag-divider" aria-hidden="true"></span>
-                    <span>2025</span>
-                </div>
-            </div>
-            <div class="motion-card-body">
-                <div class="motion-card-header">
-                    <div class="motion-card-titlewrap">
-                        <h2 class="motion-card-title">Clarity</h2>
-                    </div>
-                </div>
-                <p class="motion-card-description">A generative type music video.</p>
-            </div>
-        </article> -->
-    </section>
-    </main>
-
-    <!-- Project Modal — one shared shell. The opened card's video flies into
+    <!-- Project popup: one shared shell. The opened card's video flies into
          .modal-video-target; the matching .modal-panel (by data-project) is
          shown underneath it. Prev/next steps through cards in grid order. -->
     <div class="modal-overlay" id="motion-modal" aria-hidden="true">
         <div class="modal-content" role="dialog" aria-modal="true">
-            <button class="modal-close" aria-label="Close">
-                <i class="hn hn-times" aria-hidden="true"></i>
+            <button type="button" class="modal-close" aria-label="Close">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </button>
 
             <div class="modal-scroll">
                 <div class="modal-video-target"></div>
 
-                <!-- Robinhood -->
-                <div class="modal-panel" data-project="robinhood-product-modal" data-unmute hidden>
-                    <div class="modal-info modal-fade-in">
-                        <div class="modal-info-head">
-                            <h3 class="modal-title">Robinhood</h3>
-                            <span class="modal-tag">Motion graphics</span>
-                            <span class="modal-year">2026</span>
-                        </div>
-                        <div class="modal-desc">
-                            <p>Portfolio allocation and growth projections, brought to life.</p>
-                        </div>
-                        <div class="modal-built">
-                            <div>
-                                <p class="modal-built-label">Built with</p>
-                                <p class="modal-built-tools">Claude</p>
+                    <!-- Robinhood -->
+                    <div class="modal-panel" data-project="robinhood-product-modal" data-unmute hidden>
+                        <div class="modal-info modal-fade-in">
+                            <div class="modal-info-head">
+                                <h3 class="modal-title">Robinhood</h3>
+                                <span class="modal-tag">Motion graphics</span>
+                                <span class="modal-year">2026</span>
                             </div>
-                            <div class="modal-tool-logos" aria-hidden="true">
-                                <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                            <div class="modal-desc">
+                                <p>Portfolio allocation and growth projections, brought to life.</p>
+                            </div>
+                            <div class="modal-built">
+                                <div>
+                                    <p class="modal-built-label">Built with</p>
+                                    <p class="modal-built-tools">Claude</p>
+                                </div>
+                                <div class="modal-tool-logos" aria-hidden="true">
+                                    <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- SkillCat -->
-                <div class="modal-panel" data-project="skillcat-modal" data-unmute hidden>
-                    <div class="modal-info modal-fade-in">
-                        <div class="modal-info-head">
-                            <h3 class="modal-title">SkillCat</h3>
-                            <span class="modal-tag">Motion graphics</span>
-                            <span class="modal-year">2026</span>
-                        </div>
-                        <div class="modal-desc">
-                            <p>A promo video for SkillCat, created with Claude.</p>
-                        </div>
-                        <div class="modal-built">
-                            <div>
-                                <p class="modal-built-label">Built with</p>
-                                <p class="modal-built-tools">Claude</p>
+                    <!-- SkillCat -->
+                    <div class="modal-panel" data-project="skillcat-modal" data-unmute hidden>
+                        <div class="modal-info modal-fade-in">
+                            <div class="modal-info-head">
+                                <h3 class="modal-title">SkillCat</h3>
+                                <span class="modal-tag">Motion graphics</span>
+                                <span class="modal-year">2026</span>
                             </div>
-                            <div class="modal-tool-logos" aria-hidden="true">
-                                <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                            <div class="modal-desc">
+                                <p>A promo video for SkillCat, created with Claude.</p>
+                            </div>
+                            <div class="modal-built">
+                                <div>
+                                    <p class="modal-built-label">Built with</p>
+                                    <p class="modal-built-tools">Claude</p>
+                                </div>
+                                <div class="modal-tool-logos" aria-hidden="true">
+                                    <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- SkillCat Lesson Card -->
-                <div class="modal-panel" data-project="skillcat-lesson-modal" data-unmute data-video-bg="#0d0d0d" data-portrait hidden>
-                    <div class="modal-info modal-fade-in">
-                        <div class="modal-info-head">
-                            <h3 class="modal-title">SkillCat Lesson Card</h3>
-                            <span class="modal-tag">Interaction design</span>
-                            <span class="modal-year">2026</span>
-                        </div>
-                        <div class="modal-desc">
-                            <p>Opening the learning path, the nodes draw in and the next lesson floats up above the nav. Tapping the list morphs it into a full lesson sheet: it widens to the edges, drops over the nav and staggers its rows in while the path dims.</p>
-                        </div>
-                        <div class="modal-built">
-                            <div>
-                                <p class="modal-built-label">Built with</p>
-                                <p class="modal-built-tools">Figma, React Native, Claude Code</p>
+                    <!-- SkillCat Lesson Card -->
+                    <div class="modal-panel" data-project="skillcat-lesson-modal" data-unmute data-video-bg="#0d0d0d" data-portrait hidden>
+                        <div class="modal-info modal-fade-in">
+                            <div class="modal-info-head">
+                                <h3 class="modal-title">SkillCat Lesson Card</h3>
+                                <span class="modal-tag">Interaction design</span>
+                                <span class="modal-year">2026</span>
                             </div>
-                            <div class="modal-tool-logos" aria-hidden="true">
-                                <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/figma.svg" alt=""></span>
-                                <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/react.svg" alt=""></span>
-                                <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                            <div class="modal-desc">
+                                <p>Opening the learning path, the nodes draw in and the next lesson floats up above the nav. Tapping the list morphs it into a full lesson sheet: it widens to the edges, drops over the nav and staggers its rows in while the path dims.</p>
+                            </div>
+                            <div class="modal-built">
+                                <div>
+                                    <p class="modal-built-label">Built with</p>
+                                    <p class="modal-built-tools">Figma, React Native, Claude Code</p>
+                                </div>
+                                <div class="modal-tool-logos" aria-hidden="true">
+                                    <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/figma.svg" alt=""></span>
+                                    <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/react.svg" alt=""></span>
+                                    <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- SkillCat Course Added -->
-                <div class="modal-panel" data-project="skillcat-added-modal" data-unmute data-video-bg="#0d0d0d" data-portrait hidden>
-                    <div class="modal-info modal-fade-in">
-                        <div class="modal-info-head">
-                            <h3 class="modal-title">SkillCat Course Added</h3>
-                            <span class="modal-tag">Interaction design</span>
-                            <span class="modal-year">2026</span>
-                        </div>
-                        <div class="modal-desc">
-                            <p>Adding a course earns a badge. It rises oversized and leaning back, flips once, then stamps down to size as the chevron lights up and sparks fly, with sound locked to the impact.</p>
-                        </div>
-                        <div class="modal-built">
-                            <div>
-                                <p class="modal-built-label">Built with</p>
-                                <p class="modal-built-tools">Figma, React Native, Claude Code</p>
+                    <!-- SkillCat Course Added -->
+                    <div class="modal-panel" data-project="skillcat-added-modal" data-unmute data-video-bg="#0d0d0d" data-portrait hidden>
+                        <div class="modal-info modal-fade-in">
+                            <div class="modal-info-head">
+                                <h3 class="modal-title">SkillCat Course Added</h3>
+                                <span class="modal-tag">Interaction design</span>
+                                <span class="modal-year">2026</span>
                             </div>
-                            <div class="modal-tool-logos" aria-hidden="true">
-                                <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/figma.svg" alt=""></span>
-                                <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/react.svg" alt=""></span>
-                                <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                            <div class="modal-desc">
+                                <p>Adding a course earns a badge. It rises oversized and leaning back, flips once, then stamps down to size as the chevron lights up and sparks fly, with sound locked to the impact.</p>
+                            </div>
+                            <div class="modal-built">
+                                <div>
+                                    <p class="modal-built-label">Built with</p>
+                                    <p class="modal-built-tools">Figma, React Native, Claude Code</p>
+                                </div>
+                                <div class="modal-tool-logos" aria-hidden="true">
+                                    <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/figma.svg" alt=""></span>
+                                    <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/react.svg" alt=""></span>
+                                    <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- SkillCat Certificate -->
-                <div class="modal-panel" data-project="skillcat-cert-modal" data-unmute data-video-bg="#0d0d0d" data-portrait hidden>
-                    <div class="modal-info modal-fade-in">
-                        <div class="modal-info-head">
-                            <h3 class="modal-title">SkillCat Certificate</h3>
-                            <span class="modal-tag">Interaction design</span>
-                            <span class="modal-year">2026</span>
-                        </div>
-                        <div class="modal-desc">
-                            <p>Passing the certification exam is the biggest moment in the app. The certificate spins down, slams in with a screen shake and sparks, then turns to landscape as the copy settles in.</p>
-                        </div>
-                        <div class="modal-built">
-                            <div>
-                                <p class="modal-built-label">Built with</p>
-                                <p class="modal-built-tools">Figma, React Native, Claude Code</p>
+                    <!-- SkillCat Certificate -->
+                    <div class="modal-panel" data-project="skillcat-cert-modal" data-unmute data-video-bg="#0d0d0d" data-portrait hidden>
+                        <div class="modal-info modal-fade-in">
+                            <div class="modal-info-head">
+                                <h3 class="modal-title">SkillCat Certificate</h3>
+                                <span class="modal-tag">Interaction design</span>
+                                <span class="modal-year">2026</span>
                             </div>
-                            <div class="modal-tool-logos" aria-hidden="true">
-                                <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/figma.svg" alt=""></span>
-                                <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/react.svg" alt=""></span>
-                                <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                            <div class="modal-desc">
+                                <p>Passing the certification exam is the biggest moment in the app. The certificate spins down, slams in with a screen shake and sparks, then turns to landscape as the copy settles in.</p>
+                            </div>
+                            <div class="modal-built">
+                                <div>
+                                    <p class="modal-built-label">Built with</p>
+                                    <p class="modal-built-tools">Figma, React Native, Claude Code</p>
+                                </div>
+                                <div class="modal-tool-logos" aria-hidden="true">
+                                    <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/figma.svg" alt=""></span>
+                                    <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/react.svg" alt=""></span>
+                                    <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- SkillCat Certificate Spin -->
-                <div class="modal-panel" data-project="skillcat-spin-modal" data-unmute data-video-bg="#0d0d0d" data-portrait hidden>
-                    <div class="modal-info modal-fade-in">
-                        <div class="modal-info-head">
-                            <h3 class="modal-title">SkillCat Certificate Spin</h3>
-                            <span class="modal-tag">Interaction design</span>
-                            <span class="modal-year">2026</span>
-                        </div>
-                        <div class="modal-desc">
-                            <p>Once it settles, the certificate can be dragged to spin. It follows the finger, keeps the speed of a flick as it coasts, and always comes to rest on its face.</p>
-                        </div>
-                        <div class="modal-built">
-                            <div>
-                                <p class="modal-built-label">Built with</p>
-                                <p class="modal-built-tools">Figma, React Native, Claude Code</p>
+                    <!-- SkillCat Certificate Spin -->
+                    <div class="modal-panel" data-project="skillcat-spin-modal" data-unmute data-video-bg="#0d0d0d" data-portrait hidden>
+                        <div class="modal-info modal-fade-in">
+                            <div class="modal-info-head">
+                                <h3 class="modal-title">SkillCat Certificate Spin</h3>
+                                <span class="modal-tag">Interaction design</span>
+                                <span class="modal-year">2026</span>
                             </div>
-                            <div class="modal-tool-logos" aria-hidden="true">
-                                <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/figma.svg" alt=""></span>
-                                <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/react.svg" alt=""></span>
-                                <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                            <div class="modal-desc">
+                                <p>Once it settles, the certificate can be dragged to spin. It follows the finger, keeps the speed of a flick as it coasts, and always comes to rest on its face.</p>
+                            </div>
+                            <div class="modal-built">
+                                <div>
+                                    <p class="modal-built-label">Built with</p>
+                                    <p class="modal-built-tools">Figma, React Native, Claude Code</p>
+                                </div>
+                                <div class="modal-tool-logos" aria-hidden="true">
+                                    <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/figma.svg" alt=""></span>
+                                    <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/react.svg" alt=""></span>
+                                    <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Like I Do (J.Tajor & sunkis) -->
-                <div class="modal-panel" data-project="sunkis-modal" data-unmute hidden>
-                    <div class="modal-info modal-fade-in">
-                        <div class="modal-info-head">
-                            <h3 class="modal-title">Like I Do</h3>
-                            <span class="modal-tag">Motion graphics</span>
-                            <span class="modal-year">2025</span>
-                        </div>
-                        <div class="modal-desc">
-                            <p>A synthwave lyric video for “Like I Do” by J.Tajor &amp; sunkis — neon script and chrome type set against a striped sunset, with a car cruising down an outrun grid highway.</p>
-                        </div>
-                        <div class="modal-built">
-                            <div>
-                                <p class="modal-built-label">Built with</p>
-                                <p class="modal-built-tools">Claude Code</p>
+                    <!-- Like I Do (J.Tajor & sunkis) -->
+                    <div class="modal-panel" data-project="sunkis-modal" data-unmute hidden>
+                        <div class="modal-info modal-fade-in">
+                            <div class="modal-info-head">
+                                <h3 class="modal-title">Like I Do</h3>
+                                <span class="modal-tag">Motion graphics</span>
+                                <span class="modal-year">2025</span>
                             </div>
-                            <div class="modal-tool-logos" aria-hidden="true">
-                                <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                            <div class="modal-desc">
+                                <p>A synthwave lyric video for “Like I Do” by J.Tajor &amp; sunkis — neon script and chrome type set against a striped sunset, with a car cruising down an outrun grid highway.</p>
+                            </div>
+                            <div class="modal-built">
+                                <div>
+                                    <p class="modal-built-label">Built with</p>
+                                    <p class="modal-built-tools">Claude Code</p>
+                                </div>
+                                <div class="modal-tool-logos" aria-hidden="true">
+                                    <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Museum of the Moving Image -->
-                <div class="modal-panel" data-project="momi-modal" data-unmute hidden>
-                    <div class="modal-info modal-fade-in">
-                        <div class="modal-info-head">
-                            <h3 class="modal-title">Museum of the Moving Image</h3>
-                            <span class="modal-tag">Motion graphics</span>
-                            <span class="modal-year">Spring 2025</span>
-                        </div>
-                        <div class="modal-desc">
-                            <p>The history of motion, through the lens of The Museum of the Moving Image </p>
-                        </div>
-                        <div class="modal-built">
-                            <div>
-                                <p class="modal-built-label">Built with</p>
-                                <p class="modal-built-tools">Claude Code</p>
+                    <!-- Museum of the Moving Image -->
+                    <div class="modal-panel" data-project="momi-modal" data-unmute hidden>
+                        <div class="modal-info modal-fade-in">
+                            <div class="modal-info-head">
+                                <h3 class="modal-title">Museum of the Moving Image</h3>
+                                <span class="modal-tag">Motion graphics</span>
+                                <span class="modal-year">Spring 2025</span>
                             </div>
-                            <div class="modal-tool-logos" aria-hidden="true">
-                                <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                            <div class="modal-desc">
+                                <p>The history of motion, through the lens of The Museum of the Moving Image </p>
+                            </div>
+                            <div class="modal-built">
+                                <div>
+                                    <p class="modal-built-label">Built with</p>
+                                    <p class="modal-built-tools">Claude Code</p>
+                                </div>
+                                <div class="modal-tool-logos" aria-hidden="true">
+                                    <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Nocta -->
-                <div class="modal-panel" data-project="nocta-modal" data-unmute hidden>
-                    <div class="modal-info modal-fade-in">
-                        <div class="modal-info-head">
-                            <h3 class="modal-title">Nocta</h3>
-                            <span class="modal-tag">Motion graphics</span>
-                            <span class="modal-year">2026</span>
-                        </div>
-                        <div class="modal-desc">
-                            <p>A product promo for Nocta — a night of CPAP data resolves into plain-language insights, then trends and wearable data line up behind them.</p>
-                        </div>
-                        <div class="modal-built">
-                            <div>
-                                <p class="modal-built-label">Built with</p>
-                                <p class="modal-built-tools">Claude Code</p>
+                    <!-- Nocta -->
+                    <div class="modal-panel" data-project="nocta-modal" data-unmute hidden>
+                        <div class="modal-info modal-fade-in">
+                            <div class="modal-info-head">
+                                <h3 class="modal-title">Nocta</h3>
+                                <span class="modal-tag">Motion graphics</span>
+                                <span class="modal-year">2026</span>
                             </div>
-                            <div class="modal-tool-logos" aria-hidden="true">
-                                <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                            <div class="modal-desc">
+                                <p>A product promo for Nocta — a night of CPAP data resolves into plain-language insights, then trends and wearable data line up behind them.</p>
+                            </div>
+                            <div class="modal-built">
+                                <div>
+                                    <p class="modal-built-label">Built with</p>
+                                    <p class="modal-built-tools">Claude Code</p>
+                                </div>
+                                <div class="modal-tool-logos" aria-hidden="true">
+                                    <span class="modal-tool-logo"><img src="assets/skillcat/ai-logos/claude.svg" alt=""></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- ScriptChain Health -->
-                <div class="modal-panel" data-project="scriptchain-modal" data-unmute hidden>
-                    <div class="modal-info modal-fade-in">
-                        <div class="modal-info-head">
-                            <h3 class="modal-title">ScriptChain Health</h3>
-                            <span class="modal-tag">Motion graphics</span>
-                            <span class="modal-year">2025</span>
-                        </div>
-                        <div class="modal-desc">
-                            <p>A product demo of ScriptChain Health's patient dashboards.</p>
-                        </div>
-                        <div class="modal-built">
-                            <div>
-                                <p class="modal-built-label">Built with</p>
-                                <p class="modal-built-tools">Adobe After Effects, Figma</p>
+                    <!-- ScriptChain Health -->
+                    <div class="modal-panel" data-project="scriptchain-modal" data-unmute hidden>
+                        <div class="modal-info modal-fade-in">
+                            <div class="modal-info-head">
+                                <h3 class="modal-title">ScriptChain Health</h3>
+                                <span class="modal-tag">Motion graphics</span>
+                                <span class="modal-year">2025</span>
                             </div>
-                            <div class="modal-tool-logos" aria-hidden="true">
-                                <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/adobe-after-effects.svg" alt=""></span>
-                                <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/figma.svg" alt=""></span>
+                            <div class="modal-desc">
+                                <p>A product demo of ScriptChain Health's patient dashboards.</p>
+                            </div>
+                            <div class="modal-built">
+                                <div>
+                                    <p class="modal-built-label">Built with</p>
+                                    <p class="modal-built-tools">Adobe After Effects, Figma</p>
+                                </div>
+                                <div class="modal-tool-logos" aria-hidden="true">
+                                    <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/adobe-after-effects.svg" alt=""></span>
+                                    <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/figma.svg" alt=""></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Clarity -->
-                <div class="modal-panel" data-project="clarity-modal" data-unmute hidden>
-                    <div class="modal-info modal-fade-in">
-                        <div class="modal-info-head">
-                            <h3 class="modal-title">Clarity</h3>
-                            <span class="modal-tag">Generative motion</span>
-                            <span class="modal-year">Spring 2025</span>
-                        </div>
-                        <div class="modal-desc">
-                            <p>A generative music video made with Space Type Generator.</p>
-                        </div>
-                        <div class="modal-built">
-                            <div>
-                                <p class="modal-built-label">Built with</p>
-                                <p class="modal-built-tools">After Effects, Space Type Generater</p>
+                    <!-- Clarity -->
+                    <div class="modal-panel" data-project="clarity-modal" data-unmute hidden>
+                        <div class="modal-info modal-fade-in">
+                            <div class="modal-info-head">
+                                <h3 class="modal-title">Clarity</h3>
+                                <span class="modal-tag">Generative motion</span>
+                                <span class="modal-year">Spring 2025</span>
                             </div>
-                            <div class="modal-tool-logos" aria-hidden="true">
-                                <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/adobe-after-effects.svg" alt=""></span>
+                            <div class="modal-desc">
+                                <p>A generative music video made with Space Type Generator.</p>
+                            </div>
+                            <div class="modal-built">
+                                <div>
+                                    <p class="modal-built-label">Built with</p>
+                                    <p class="modal-built-tools">After Effects, Space Type Generater</p>
+                                </div>
+                                <div class="modal-tool-logos" aria-hidden="true">
+                                    <span class="modal-tool-logo"><img src="https://api.iconify.design/logos/adobe-after-effects.svg" alt=""></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
             </div>
         </div>
 
         <div class="modal-pager">
-            <button class="modal-pager-btn modal-prev" aria-label="Previous project">
-                <i class="hn hn-angle-left" aria-hidden="true"></i>
+            <button type="button" class="modal-pager-btn modal-prev" aria-label="Previous project">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <span class="modal-pager-count" aria-live="polite"></span>
-            <button class="modal-pager-btn modal-next" aria-label="Next project">
-                <i class="hn hn-angle-right" aria-hidden="true"></i>
+            <button type="button" class="modal-pager-btn modal-next" aria-label="Next project">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
         </div>
     </div>
 
-    <!-- Social links — hidden by default -->
-    <div class="social-links">
-        <a href="https://www.linkedin.com/in/jmchiang5/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" data-tooltip="LinkedIn">
-            <i class="hn hn-linkedin"></i>
-        </a>
-        <a href="https://github.com/jmchiang1" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub" data-tooltip="Github">
-            <i class="hn hn-github"></i>
-        </a>
-        <a href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Resume" data-tooltip="Resume">
-            <i class="hn hn-notebook"></i>
-        </a>
-    </div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="transitions.js"></script>
+    <!-- Smooth scroll (Lenis, MIT) -->
+    <script src="assets/vendor/lenis.min.js"></script>
+    <script src="site.js"></script>
     <script src="motion.js"></script>
-    <script src="mascot-chat.js" defer></script>
-    <script src="pixel-bg.js"></script>
     <script src="video-budget.js"></script>
 </body>
 </html>
