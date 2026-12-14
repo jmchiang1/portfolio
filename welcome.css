@@ -669,6 +669,36 @@ body.edit-modal-open { overflow: hidden; }
     align-items: start;
 }
 
+/* In the edit modal the card runs the full height of the controls beside it;
+   the extra room splits above and below the keyboard, so it sits centred and
+   the specs and the issued / signature row stay together at the bottom */
+@media (min-width: 901px) {
+    .welcome-stage.edit-stage > .build-card {
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .welcome-stage.edit-stage > .build-card > .build-card-keyboard,
+    .welcome-stage.edit-stage > .build-card > .build-card-spec {
+        margin-top: auto;
+    }
+}
+
+/* Keyboards fill their card's width: the board spans the card, and the
+   script at the end of visitors.html sizes the keys (--u) to fill it */
+.edit-stage .build-card-keyboard {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.visitor-modal-card .vmc-kb-frame {
+    width: 100%;
+    box-sizing: border-box;
+    align-self: stretch;
+    padding: 12px;
+}
+
 .edit-status {
     font-size: var(--text-14);
     color: var(--muted);

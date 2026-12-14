@@ -1337,5 +1337,80 @@
             });
         })();
     </script>
+    <!-- Full-width keyboards: size the keys (--u) so the board fills its card.
+         A board's width is linear in --u (keys scale, gaps and padding don't),
+         so measure it at two sizes and solve for the one that fits. Runs when a
+         card opens or changes layout, and on resize. -->
+    <script>
+        (function () {
+            var TARGETS = '.edit-stage .build-card-keyboard, .visitor-modal-card .peg-kb';
+            // each row's width, in order (rows grow at different rates: their
+            // keys scale with --u, their gaps don't)
+            function rowWidths(kb) {
+                return Array.prototype.map.call(kb.querySelectorAll('.kb-row'), function (row) {
+                    var kids = row.children;
+                    if (!kids.length) return 0;
+                    // layout positions, not on-screen boxes: the pop-up scales in
+                    // as it opens, and that scale must not count
+                    var first = kids[0], last = kids[kids.length - 1];
+                    return last.offsetLeft + last.offsetWidth - first.offsetLeft;
+                });
+            }
+            function innerWidth(el) {
+                var cs = getComputedStyle(el);
+                return el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+            }
+            function fit(kb) {
+                // the edit board has its own padding; the detail board fills its frame
+                var box = kb.classList.contains('peg-kb') ? kb.parentElement : kb;
+                // refit whenever the box settles to a new width (a pop-up opening)
+                if (sizes && !box.__fitWatched) { box.__fitWatched = true; sizes.observe(box); }
+                var target = innerWidth(box);
+                if (!target || !kb.querySelector('.kb-row')) return;
+                kb.style.setProperty('--u', '10px');
+                var w1 = rowWidths(kb);
+                kb.style.setProperty('--u', '20px');
+                var w2 = rowWidths(kb);
+                // the largest --u at which every row still fits
+                var u = Infinity;
+                w1.forEach(function (a, i) {
+                    var per = (w2[i] - a) / 10;
+                    if (per > 0) u = Math.min(u, (target - (a - per * 10)) / per);
+                });
+                if (!isFinite(u)) { kb.style.removeProperty('--u'); return; }
+                kb.style.setProperty('--u', Math.max(6, Math.floor(u * 10) / 10) + 'px');
+            }
+            var lastWidth = new WeakMap();
+            var sizes = 'ResizeObserver' in window ? new ResizeObserver(function (entries) {
+                // only width changes matter; the board growing taller as it fits doesn't
+                var changed = entries.some(function (e) {
+                    var w = Math.round(e.contentRect.width);
+                    if (lastWidth.get(e.target) === w) return false;
+                    lastWidth.set(e.target, w);
+                    return true;
+                });
+                if (changed) fitAll();
+            }) : null;
+            var queued = false;
+            function fitAll() {
+                if (queued) return;
+                queued = true;
+                requestAnimationFrame(function () {
+                    queued = false;
+                    document.querySelectorAll(TARGETS).forEach(fit);
+                });
+            }
+            // Only the two pop-ups: a board being rebuilt (layout switch, a card
+            // opened) or a pop-up opening, which lays the board out for the first
+            // time. Our own --u writes are style changes, so they don't re-trigger.
+            var watch = new MutationObserver(fitAll);
+            ['editModal', 'visitorModal'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) watch.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'aria-hidden'] });
+            });
+            window.addEventListener('resize', fitAll, { passive: true });
+            fitAll();
+        })();
+    </script>
 </body>
 </html>
