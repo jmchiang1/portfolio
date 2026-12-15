@@ -413,35 +413,70 @@
     color: var(--body);
 }
 
-.detail-state {
-    margin: 4px 0 0;
-    font-size: var(--text-13);
-    color: var(--muted);
+/* Rarity, as a tag in the card's top-right corner */
+.equip-detail {
+    position: relative;
 }
 
-.detail-state.is-on {
-    color: var(--stat-good);
-}
-
-.detail-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+.detail-tag {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: var(--rarity-tint);
+    color: var(--rarity-ink);
     font-family: var(--font-pixel);
+    font-size: var(--text-13);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.detail-tag[hidden] {
+    display: none;
+}
+
+/* keep a long name clear of the tag */
+.detail-top {
+    padding-right: 96px;
+}
+
+/* Stats read like a game tooltip's lines: the stat's name on the left, its
+   bonus on the right, on one quiet tone block */
+.detail-lines {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 28px;
+    margin: 0;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--well);
+    list-style: none;
+}
+
+.detail-lines:empty {
+    display: none;
+}
+
+.detail-lines li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: var(--text-14);
+    color: var(--body);
+}
+
+.detail-lines b {
+    font-family: var(--font-pixel);
+    font-weight: 400;
     font-size: var(--text-18);
-    line-height: 1.2;
     color: var(--stat-good);
 }
 
-.detail-lines .is-special {
-    margin-top: 2px;
-    font-family: var(--font-sans);
-    font-size: var(--text-14);
-    font-weight: 500;
-    color: var(--stat-special);
+.detail-text:empty {
+    display: none;
 }
 
 .detail-text {

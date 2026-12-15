@@ -312,7 +312,7 @@
           href: '/apollo', link: 'See Apollo Racket Club' },
         { id: 'tennis', name: 'Tennis racket', hobby: 'Tennis', slots: HANDS, rarity: 'Rare',
           stats: { Power: 7, Agility: 4 },
-          text: 'Another racket in the rotation. Same footwork, much bigger court.' },
+          text: 'Another racket in the rotation, for when I want a much bigger court. The footwork carries over from badminton; the swing very much doesn’t.' },
         { id: 'keyboard', name: 'Mechanical keyboard', hobby: 'Keyboards', slots: HANDS, rarity: 'Unique',
           stats: { Focus: 7, Style: 2 }, special: 'Typing record: 120 WPM',
           text: 'My record on this site’s typing test is 120 WPM. The leaderboard is open if you want to try to beat it.',
@@ -320,68 +320,68 @@
         { id: 'buttonup', name: 'Navy button-up', hobby: 'Everyday', slots: ['top'], rarity: 'Rare', shape: 'top',
           colors: { E: '#2a3d72', e: '#1c2a52', A: '#2a3d72', a: '#1c2a52', W: '#e9e9f2' },
           stats: { Style: 5, Social: 3 },
-          text: 'Short sleeves, navy, buttoned up. The everyday default.' },
+          text: 'A short-sleeved navy button-up, and my everyday default. It goes from a design review to dinner without a second thought.' },
         { id: 'jersey', name: 'Court jersey', hobby: 'Badminton', slots: ['top'], rarity: 'Rare', shape: 'top',
           colors: { E: '#f3f3f1', e: '#c9c8c2', A: '#d8352a', a: '#a3241c', W: '#ffffff' },
           stats: { Agility: 4, Power: 2 },
-          text: 'Light, loose and built for long rallies.' },
+          text: 'A light, loose jersey built for long rallies. It breathes through three-game matches and late drilling sessions.' },
         { id: 'polo', name: 'Tennis polo', hobby: 'Tennis', slots: ['top'], rarity: 'Rare', shape: 'top',
           colors: { E: '#fafaf7', e: '#d6d5cf', A: '#fafaf7', a: '#d6d5cf', W: '#2f9e5b' },
           stats: { Agility: 3, Style: 3 },
-          text: 'Classic whites for the court.' },
+          text: 'Classic whites for the tennis court. Pair it with the tennis shorts for the full country-club look.' },
         { id: 'vest', name: 'Fleece vest', hobby: 'Startups', slots: ['top'], rarity: 'Epic', shape: 'top',
           colors: { E: '#b8d4f2', e: '#8fb1d9', A: '#3d4148', a: '#2a2d33', W: '#9aa0a8' },
           stats: { Focus: 4, Style: 3 },
-          text: 'Over an oxford shirt. The unofficial uniform of the product review.' },
+          text: 'A fleece vest over an oxford shirt: the unofficial uniform of the product review. Add the keyboard and glasses for the full tech bro.' },
         { id: 'jeans', name: 'Light-wash jeans', hobby: 'Everyday', slots: ['bottom'], rarity: 'Rare', shape: 'pants',
           colors: { J: '#9cc3e8', j: '#76a1cf', Z: '#9cc3e8', z: '#76a1cf' },
           stats: { Style: 4, Social: 2 },
-          text: 'Light blue denim that goes with everything.' },
+          text: 'Light-wash denim that goes with everything. Pair it with the navy button-up for my everyday default.' },
         { id: 'courtshorts', name: 'Court shorts', hobby: 'Badminton', slots: ['bottom'], rarity: 'Rare', shape: 'shorts',
           colors: { J: '#3e3e4e', j: '#2c2c38' },
           stats: { Agility: 4 },
-          text: 'Room to lunge for the corners.' },
+          text: 'Short and light, with room to lunge for the back corners. Badminton is mostly legs, and these stay out of the way.' },
         { id: 'tennisshorts', name: 'Tennis shorts', hobby: 'Tennis', slots: ['bottom'], rarity: 'Rare', shape: 'shorts',
           colors: { J: '#ecebe5', j: '#c9c8c2' },
           stats: { Agility: 3, Style: 2 },
-          text: 'Whites to match the polo.' },
+          text: 'Whites to match the tennis polo. Deep pockets keep a spare ball handy between points.' },
         { id: 'chinos', name: 'Chinos', hobby: 'Startups', slots: ['bottom'], rarity: 'Rare', shape: 'pants',
           colors: { J: '#c9b48c', j: '#a8946c', Z: '#c9b48c', z: '#a8946c' },
           stats: { Focus: 2, Style: 3 },
-          text: 'Khaki, of course.' },
+          text: 'Khaki chinos, of course. They’re half of the tech bro preset, along with the fleece vest.' },
         { id: 'cap', name: 'Baseball cap', hobby: 'Headwear', slots: ['head'], rarity: 'Rare',
           stats: { Style: 4, Agility: 2 },
-          text: 'Keeps the sun out of my eyes on court.' },
+          text: 'Keeps the sun out of my eyes on outdoor courts. Brim forward, always.' },
         { id: 'beanie', name: 'Beanie', hobby: 'Travel', slots: ['head'], rarity: 'Rare',
           stats: { Wanderlust: 4, Style: 3 },
-          text: 'Rolls into a pocket and keeps the cold off on early starts.' },
+          text: 'Rolls into a pocket and keeps the cold off on early starts. It’s part of the traveler preset, with the pack and the Jordans.' },
         { id: 'sunglasses', name: 'Sunglasses', hobby: 'Style', slots: ['face'], rarity: 'Epic',
           stats: { Style: 6, Wanderlust: 2 },
-          text: 'For bright courts and brighter cities.' },
+          text: 'For bright courts and brighter cities. Equip them and watch for the glint.' },
         { id: 'glasses', name: 'Glasses', hobby: 'Screen time', slots: ['face'], rarity: 'Rare',
           stats: { Focus: 5, Style: 2 },
-          text: 'For long sessions in Figma and Claude Code.' },
+          text: 'For long sessions in Figma and Claude Code. They’re part of the tech bro preset, with the vest and the keyboard.' },
         { id: 'pack', name: 'Travel pack', hobby: 'Travel', slots: ['back'], rarity: 'Unique',
           stats: { Wanderlust: 9, Social: 3 }, special: 'Stamps: Mount Fuji, a bamboo forest',
-          text: 'Recent stops include Mount Fuji and a bamboo forest.' },
+          text: 'Recent stops include Mount Fuji and a bamboo forest. It carries everything for a week on the road.' },
         { id: 'courtshoes', name: 'Court shoes', hobby: 'Badminton', slots: ['feet'], rarity: 'Rare', shape: 'shoe', worn: 'low',
           colors: { U: '#f3f3f1', W: '#3f79c9', G: '#c98a4b' },
           stats: { Agility: 5 },
-          text: 'Gum soles that grip a wooden court.' },
+          text: 'Gum soles that grip a wooden court. Badminton is all quick stops and lunges, and these are built for exactly that.' },
         { id: 'tennisshoes', name: 'Tennis shoes', hobby: 'Tennis', slots: ['feet'], rarity: 'Rare', shape: 'shoe', worn: 'low',
           colors: { U: '#fafaf7', W: '#2f9e5b', G: '#d6d5cf' },
           stats: { Agility: 4, Power: 1 },
-          text: 'Made for quick stops and slides on grass.' },
+          text: 'Made for quick stops and slides on grass. A different grip from the court shoes, for a very different surface.' },
         { id: 'runners', name: 'Wool runners', hobby: 'Startups', slots: ['feet'], rarity: 'Rare', shape: 'shoe', worn: 'low',
           colors: { U: '#8e8e98', W: '#c4c4cc', G: '#f3f3f1' },
           stats: { Focus: 2, Style: 2 },
-          text: 'The comfiest shoes in any office.' },
+          text: 'Wool runners, the comfiest shoes in any office. They finish off the tech bro preset.' },
         { id: 'jordans', name: 'Jordan 1s', hobby: 'Sneakers', slots: ['feet'], rarity: 'Epic', worn: 'high',
           stats: { Style: 9, Social: 2 },
-          text: 'Air Jordan 1s. A classic for a reason.' },
+          text: 'Air Jordan 1s, a classic for a reason. They do a lot of walking in the traveler preset.' },
         { id: 'apollo', name: 'Apollo', hobby: 'Dog', slots: ['companion'], rarity: 'Legendary',
           stats: { Loyalty: 10, Social: 4 }, special: 'English Cream Golden Retriever',
-          text: 'Apollo is my English Cream Golden Retriever, and the best teammate I have.' }
+          text: 'Apollo is my English Cream Golden Retriever, and the best teammate I have. Equip him and he wags along beside me.' }
     ];
     var SLOTS = [
         { id: 'head', label: 'Head', col: 'left' }, { id: 'face', label: 'Face', col: 'left' },
@@ -702,8 +702,8 @@
         icon: detail.querySelector('.detail-icon'),
         iconCv: iconCanvas(),
         name: detail.querySelector('.detail-name'),
+        tag: detail.querySelector('.detail-tag'),
         meta: detail.querySelector('.detail-meta'),
-        state: detail.querySelector('.detail-state'),
         lines: detail.querySelector('.detail-lines'),
         text: detail.querySelector('.detail-text'),
         actions: [].slice.call(detail.querySelectorAll('.detail-action')),
@@ -777,29 +777,32 @@
 
         if (!it) {
             d.name.textContent = slotById[sel.slot].label;
+            d.tag.hidden = true;
             d.meta.textContent = 'Empty slot';
-            d.state.textContent = '';
-            d.text.textContent = 'Nothing in this slot yet.';
+            d.text.textContent = '';
             d.link.hidden = true;
             return;
         }
 
         var where = slotOf(it.id);
         d.name.textContent = it.name;
-        d.meta.textContent = it.rarity + ' · ' + slotText(it) + ' · ' + it.hobby;
-        d.state.textContent = where ? 'Equipped' + (it.slots.length > 1 ? ', ' + slotById[where].label.toLowerCase() : '') : 'In bag';
-        d.state.classList.toggle('is-on', !!where);
+        // The rarity sits in the corner tag; the line under the name is the
+        // slot. Whether it's equipped is the button's job (Equip / Unequip),
+        // and the item's story is the description's, so neither repeats here.
+        d.tag.textContent = it.rarity;
+        d.tag.hidden = false;
+        d.meta.textContent = slotText(it);
+        // Stats as a tooltip's lines: the stat on the left, the bonus on the right
         Object.keys(it.stats).forEach(function (k) {
             var li = document.createElement('li');
-            li.textContent = '+' + it.stats[k] + ' ' + k;
+            var label = document.createElement('span');
+            label.textContent = k;
+            var val = document.createElement('b');
+            val.textContent = '+' + it.stats[k];
+            li.appendChild(label);
+            li.appendChild(val);
             d.lines.appendChild(li);
         });
-        if (it.special) {
-            var sp = document.createElement('li');
-            sp.className = 'is-special';
-            sp.textContent = it.special;
-            d.lines.appendChild(sp);
-        }
         d.text.textContent = it.text;
 
         if (where) {

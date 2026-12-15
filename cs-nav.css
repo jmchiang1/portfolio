@@ -46,15 +46,15 @@
     cursor: pointer;
 }
 
-/* Anchored sections land below the sticky bar (one row on desktop, two on
-   phones where the section nav drops under the logo) */
+/* Anchored sections land below the sticky bar (one row everywhere; on
+   phones the section links live in the menu) */
 html [id] {
     scroll-margin-top: 96px;
 }
 
 @media (max-width: 960px) {
     html [id] {
-        scroll-margin-top: 150px;
+        scroll-margin-top: 96px;
     }
 }
 

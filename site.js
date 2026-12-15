@@ -10,11 +10,137 @@
     var KEY = 'jc-theme';
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // ---- Mobile menu -------------------------------------------------------------
+    // Below 960px the header is one slim row: the logo, a case study's Summary
+    // switch, and a menu button. The menu opens a full-screen sheet under the
+    // header with the pages as big links, a case study's sections ("On this
+    // page"), and at the bottom LinkedIn / GitHub / Resume in a row of three
+    // plus an Appearance switch. It's built here, before the theme code below, so its theme
+    // button is wired up with the others.
+    (function () {
+        var headerEl = document.querySelector('.site-header');
+        if (!headerEl) return;
+        var PAGES = [['Work', '/'], ['Motion', '/motion'], ['Vibes', '/vibes'], ['About', '/about'], ['Visitors', '/visitors']];
+        var LINKS = [
+            ['LinkedIn', 'https://www.linkedin.com/in/jmchiang5/', '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>'],
+            ['GitHub', 'https://github.com/jmchiang1', '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3"/></svg>'],
+            ['Resume', 'assets/Jonathan-Chiang-Design-Resume-2026.pdf', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>']
+        ];
+        var sectionNav = headerEl.querySelector('.cs-nav-links');
+        var mainNav = headerEl.querySelector('.site-nav:not(.cs-nav-links)');
+        var themed = !document.documentElement.hasAttribute('data-theme-lock');
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'menu-btn';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', 'siteMenu');
+        btn.setAttribute('aria-label', 'Open menu');
+        btn.innerHTML = '<span></span><span></span>';
+        headerEl.appendChild(btn);
+
+        var sheet = document.createElement('div');
+        sheet.className = 'menu-sheet';
+        sheet.id = 'siteMenu';
+        sheet.setAttribute('role', 'dialog');
+        sheet.setAttribute('aria-modal', 'true');
+        sheet.setAttribute('aria-label', 'Menu');
+        sheet.hidden = true;
+        var here = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+        var pages = PAGES.map(function (pg, i) {
+            var on = pg[1] === here || (pg[1] !== '/' && here.indexOf(pg[1]) === 0);
+            return '<a class="menu-page" style="--i:' + i + '" href="' + pg[1] + '"' + (on ? ' aria-current="page"' : '') + '>' + pg[0] + '</a>';
+        }).join('');
+        var links = LINKS.map(function (l, i) {
+            return '<a class="menu-link" style="--i:' + (i + 6) + '" href="' + l[1] + '" target="_blank" rel="noopener noreferrer">' + l[2] + '<span>' + l[0] + '<i aria-hidden="true">↗</i></span><span class="sr-only"> (opens in a new tab)</span></a>';
+        }).join('');
+        var theme = themed ? '<div class="menu-theme-row" style="--i:9"><span>Appearance</span>' +
+            '<button type="button" class="menu-switch" role="switch" aria-label="Dark mode" data-theme-toggle>' +
+            '<svg class="sw-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+            '<svg class="sw-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
+            '</button></div>' : '';
+        sheet.innerHTML = '<div class="menu-sheet-inner">' +
+            (sectionNav ? '<p class="menu-label">On this page</p><nav class="menu-sections" aria-label="Sections"></nav><p class="menu-label">Pages</p>' : '') +
+            '<nav class="menu-pages" aria-label="Pages">' + pages + '</nav>' +
+            '<div class="menu-foot"><div class="menu-links">' + links + '</div>' + theme + '</div></div>';
+        document.body.appendChild(sheet);
+        var sections = sheet.querySelector('.menu-sections');
+
+        // A case study's sections, as they stand now (Summary hides some)
+        function fillSections() {
+            if (!sections) return;
+            sections.innerHTML = '';
+            Array.prototype.forEach.call(sectionNav.querySelectorAll('.nav-link'), function (a, i) {
+                if (a.hidden) return;
+                var c = document.createElement('a');
+                c.className = 'menu-section';
+                c.href = a.getAttribute('href');
+                c.textContent = a.textContent;
+                c.style.setProperty('--i', i);
+                c.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    close(false);
+                    // after the sheet is gone and the page scrolls again
+                    setTimeout(function () { a.click(); }, 260);
+                });
+                sections.appendChild(c);
+            });
+        }
+
+        var openNow = false, timer = 0;
+        function open() {
+            if (openNow) return;
+            openNow = true;
+            clearTimeout(timer);
+            fillSections();
+            sheet.style.setProperty('--menu-top', Math.round(headerEl.getBoundingClientRect().bottom) + 'px');
+            // line the menu up with the logo
+            var logo = headerEl.querySelector('.site-logo');
+            if (logo) sheet.style.setProperty('--menu-x', Math.round(logo.getBoundingClientRect().left) + 'px');
+            sheet.hidden = false;
+            sheet.classList.remove('is-closing');
+            sheet.offsetWidth;
+            sheet.classList.add('is-open');
+            root.style.overflow = 'hidden';
+            btn.setAttribute('aria-expanded', 'true');
+            btn.setAttribute('aria-label', 'Close menu');
+            var first = sheet.querySelector('a, button');
+            if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 60);
+        }
+        function close(refocus) {
+            if (!openNow) return;
+            openNow = false;
+            sheet.classList.remove('is-open');
+            sheet.classList.add('is-closing');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-label', 'Open menu');
+            timer = setTimeout(function () {
+                sheet.hidden = true;
+                sheet.classList.remove('is-closing');
+                root.style.overflow = '';
+            }, 220);
+            if (refocus) btn.focus({ preventScroll: true });
+        }
+        btn.addEventListener('click', function () { if (openNow) close(true); else open(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openNow) close(true); });
+        window.addEventListener('resize', function () { if (openNow && window.innerWidth > 960) close(false); });
+        // keep Tab inside the open sheet (and the button that closes it)
+        sheet.addEventListener('keydown', function (e) {
+            if (e.key !== 'Tab') return;
+            var items = [btn].concat(Array.prototype.slice.call(sheet.querySelectorAll('a, button')));
+            var i = items.indexOf(document.activeElement);
+            if (e.shiftKey && i <= 1) { e.preventDefault(); btn.focus(); }
+            else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); btn.focus(); }
+        });
+    })();
+
     function current() {
         return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     }
 
     function label(btn) {
+        // the menu's switch keeps its name ("Dark mode") and reports on/off
+        if (btn.getAttribute('role') === 'switch') { btn.setAttribute('aria-checked', String(current() === 'dark')); return; }
         btn.setAttribute('aria-label', current() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     }
 
