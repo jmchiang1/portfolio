@@ -149,6 +149,8 @@ video {
 
 .site-logo {
     display: flex;
+    justify-self: start;
+    width: max-content;
     align-items: center;
     gap: 12px;
     height: 44px;
@@ -205,6 +207,14 @@ video {
     display: flex;
     align-items: center;
     gap: 8px;
+    transition: transform 0.46s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* The open nav preview stays centred; when it would reach the icons they
+   slide right just enough to clear it, and slide back as it folds into the
+   pill. */
+.site-header.np-shift > .site-actions {
+    transform: translateX(var(--acts-x, 0px));
 }
 
 .pill-btn,
@@ -519,6 +529,182 @@ a:hover > .ext-icon {
     }
 }
 
+/* ---- Project shots -----------------------------------------------------------
+   Every project's picture: its screens on its own gradient (Nocta's dusk
+   layout: a warm glow bottom left, a cool one top right, a soft one in the
+   middle, over a deep base), its logo top left. Home cards and the nav menu
+   show 1-2 screens (site.js builds them); case-study heroes 2-3. Sizes are in
+   container units, so a shot draws the same at any size. Phones keep a real
+   iPhone's proportions: the corner is about 13% of the width. */
+.shot {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    container-type: size;
+}
+
+/* A case-study hero card made from a shot: no padding (screens are sized
+   against the whole card) and its own background gives way (two classes) */
+.cs-hero-card.shot {
+    padding: 0;
+}
+
+/* (two classes, so a case-study hero card's own background gives way) */
+.shot,
+.cs-hero-card.shot,
+.cs-next-media.shot {
+    background:
+        radial-gradient(70% 95% at 8% 100%, rgba(var(--g-warm), 0.95) 0%, transparent 62%),
+        radial-gradient(65% 85% at 96% 4%, rgba(var(--g-cool), 0.95) 0%, transparent 62%),
+        radial-gradient(55% 60% at 62% 62%, rgba(var(--g-mid), 0.75) 0%, transparent 70%),
+        var(--g-base);
+}
+
+.shot--nocta { --g-warm: 240, 164, 122; --g-cool: 123, 149, 216; --g-mid: 186, 140, 180; --g-base: #2b3160; }
+.shot--skillcat { --g-warm: 255, 186, 120; --g-cool: 232, 92, 50; --g-mid: 246, 138, 92; --g-base: #4a1d10; }
+.shot--scriptchain { --g-warm: 150, 228, 200; --g-cool: 42, 150, 152; --g-mid: 96, 190, 172; --g-base: #0e3536; }
+.shot--robinhood { --g-warm: 206, 240, 120; --g-cool: 44, 176, 92; --g-mid: 128, 208, 110; --g-base: #0f3a26; }
+.shot--reveal { --g-warm: 124, 210, 240; --g-cool: 62, 110, 220; --g-mid: 112, 150, 230; --g-base: #132857; }
+
+.shot-logo {
+    position: absolute;
+    top: clamp(12px, 5cqh, 24px);
+    left: clamp(12px, 5cqh, 24px);
+    z-index: 3;
+    width: clamp(28px, 10cqh, 48px);
+    height: clamp(28px, 10cqh, 48px);
+    border-radius: 22%;
+    object-fit: cover;
+}
+
+/* Home cards: what became of the project (Shipped, Handed off,
+   Personal), tucked into the top-right corner */
+.shot-tag {
+    position: absolute;
+    --tag-h: clamp(24px, 7.2cqh, 34px);
+    top: clamp(8px, 3cqh, 14px);
+    right: clamp(8px, 3cqh, 14px);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    height: var(--tag-h);
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(8, 8, 10, 0.5);
+    color: #fff;
+    font-size: var(--text-14);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@container (max-width: 440px) {
+    .shot-tag { padding: 0 9px; font-size: var(--text-12); }
+}
+
+.shot-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4cqw;
+    transition: transform 0.5s var(--ease-out);
+}
+
+.shot-phone {
+    --h: 84;
+    flex: none;
+    box-sizing: border-box;
+    --hh: calc(var(--h) * var(--k, 1));
+    height: calc(var(--hh) * 1cqh);
+    aspect-ratio: 9 / 19.5;
+    padding: calc(var(--hh) * 0.011cqh);
+    border-radius: calc(var(--hh) * 0.06cqh);
+    background: #0b0b0e;
+    box-shadow: 0 2.4cqh 5cqh -1.6cqh rgba(10, 12, 30, 0.55);
+}
+
+.shot-screen {
+    flex: none;
+    width: calc(var(--w) * 1cqw);
+    aspect-ratio: var(--ar);
+    overflow: hidden;
+    border-radius: 1.4cqh;
+    background: #05101f;
+    box-shadow: 0 2.4cqh 5cqh -1.6cqh rgba(10, 12, 30, 0.55);
+}
+
+.shot-phone > img,
+.shot-phone > video,
+.shot-screen > img,
+.shot-screen > video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.shot-phone > img,
+.shot-phone > video {
+    border-radius: calc(var(--hh) * 0.049cqh);
+}
+
+/* A desktop with a phone in front of its lower-left corner, the pair nudged
+   right so it sits centred */
+.shot-combo {
+    position: relative;
+    margin-left: 7cqw;
+}
+
+.shot-combo > .shot-phone {
+    position: absolute;
+    left: -9cqw;
+    bottom: -5cqh;
+    z-index: 2;
+}
+
+/* Heroes: a desktop between two phones, or a wide view between two smaller
+   ones (absolutely placed, so the middle one stays centred) */
+.shot-trio {
+    position: relative;
+}
+
+.shot-trio > .shot-phone,
+.shot-trio > .shot-screen:not(:nth-child(2)) {
+    position: absolute;
+    z-index: 2;
+}
+
+.shot-trio > :first-child { left: -15cqw; bottom: -5cqh; }
+.shot-trio > :last-child { right: -15cqw; bottom: -5cqh; }
+
+.shot-trio--wide > .shot-screen:nth-child(2) { position: relative; z-index: 2; }
+.shot-trio--wide > :first-child { left: -19cqw; top: -11cqh; bottom: auto; z-index: 1; }
+.shot-trio--wide > :last-child { right: -19cqw; bottom: -11cqh; z-index: 1; }
+
+/* In a squarer picture (a phone-width hero) the phones either side of a
+   desktop come down in size so the desktop still shows */
+@container (aspect-ratio < 1.5) {
+    .shot-trio > .shot-phone { --k: 0.74; }
+    .shot-trio > :first-child { left: -12cqw; }
+    .shot-trio > :last-child { right: -12cqw; }
+}
+
+/* Home and "More case studies": the screens lift as the card is hovered */
+.work-card:hover .shot-stage,
+.cs-next-card:hover .shot-stage {
+    transform: translateY(-2cqh);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shot-stage { transition: none; }
+    .work-card:hover .shot-stage,
+    .cs-next-card:hover .shot-stage { transform: none; }
+}
+
 /* ---- Nav previews (site.js, desktop) -------------------------------------------
    Hovering Work, Motion or Vibes grows the nav pill itself into a panel of
    project cards. One surface (.nav-preview) starts at the pill's exact size and
@@ -569,7 +755,7 @@ a:hover > .ext-icon {
 }
 
 .nav-preview.is-anim .np-stage {
-    transition: top 0.34s var(--np-ease);
+    transition: top 0.34s var(--np-ease), left 0.34s var(--np-ease);
 }
 
 .nav-preview.is-anim.is-open .np-stage {
@@ -587,14 +773,14 @@ a:hover > .ext-icon {
 /* Laid out at the open width from the start and centred, so growing the
    surface uncovers it rather than moving it. The surface also grows upward
    (the open panel has the same padding above the links as on its other
-   sides, the shut pill stays slim), so the stage's top moves the other way,
-   in step, and the content stays still. */
+   sides, the shut pill stays slim) and further right than left, so the
+   stage's top and left move the other way, in step, and the content stays
+   still. */
 .np-stage {
     position: absolute;
     top: var(--np-st, 44px);
-    left: 50%;
+    left: var(--np-sl, 20px);
     width: var(--np-sw, 600px);
-    translate: -50% 0;
 }
 
 .np-view {
@@ -620,11 +806,14 @@ a:hover > .ext-icon {
 
 /* Inside: the page's projects listed on the left, a picture or clip of the
    one under the pointer on the right */
+/* The list at a set width; the picture as tall as the longest list, at
+   16:11 (site.js sizes both). The picture fills its row, so a list that
+   wraps taller still has a picture its full height. */
 .np-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-columns: var(--np-lw, 300px) var(--np-mw, 477px);
     gap: 20px;
-    align-items: start;
+    align-items: stretch;
 }
 
 .np-list {
@@ -658,6 +847,10 @@ a:hover > .ext-icon {
     color: var(--muted);
 }
 
+.nav-preview.is-compact .np-item span {
+    display: none;
+}
+
 .np-item.is-on {
     background: var(--np-on, rgba(255, 255, 255, 0.05));
 }
@@ -668,7 +861,7 @@ a:hover > .ext-icon {
 
 .np-media {
     position: relative;
-    aspect-ratio: 16 / 11;
+    min-height: var(--np-mh, 328px);
     overflow: hidden;
     border-radius: 16px;
     background: var(--btn);
@@ -685,6 +878,11 @@ a:hover > .ext-icon {
 .np-m.is-on {
     opacity: 1;
     scale: 1;
+}
+
+.np-m > .shot {
+    width: 100%;
+    height: 100%;
 }
 
 .np-m > img,
@@ -732,6 +930,34 @@ a:hover > .ext-icon {
     }
 }
 
+/* Work, Motion and Vibes open a preview: a small chevron says so, and
+   turns over while that link's preview is open. Only where the preview
+   exists (pointer that hovers, wider than 960px); the link still navigates. */
+@media (hover: hover) and (pointer: fine) and (min-width: 961px) {
+    .site-nav:not(.cs-nav-links) a:is([href='/'], [href='/motion'], [href='/vibes']) {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding-right: 12px;
+    }
+
+    .site-nav:not(.cs-nav-links) a:is([href='/'], [href='/motion'], [href='/vibes'])::after {
+        content: '';
+        width: 10px;
+        height: 10px;
+        background: currentColor;
+        opacity: 0.55;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.75 5 6.75 8 3.75' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.75 5 6.75 8 3.75' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+        transition: rotate 0.3s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.15s ease;
+    }
+
+    .site-nav:not(.cs-nav-links) a.is-previewing::after {
+        rotate: 180deg;
+        opacity: 0.9;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .nav-preview.is-anim,
     .nav-preview.is-anim.is-open {
@@ -759,15 +985,28 @@ a:hover > .ext-icon {
 }
 
 .site-header {
-    view-transition-name: site-header;
+    view-transition-name: none;
 }
 
-/* Case studies: the whole sticky bar holds still, background included */
-.site-header-bar {
-    view-transition-name: site-header;
+/* The logo, the nav pill and the buttons on the right each travel on their
+   own. They sit at the same places on every page (the case-study bar is
+   full width but its header inside isn't), so the logo holds perfectly
+   still and the pill and buttons change width in place instead of the
+   whole header being stretched from one page's size to the other's. */
+.site-header > .site-logo {
+    view-transition-name: hdr-logo;
 }
 
-.site-header-bar .site-header {
+.site-header > .site-nav {
+    view-transition-name: hdr-nav;
+}
+
+.site-header > .site-actions {
+    view-transition-name: hdr-actions;
+}
+
+/* Scrolled out of view as the page leaves: don't swoop in from above */
+html.vt-unnamed .site-header > * {
     view-transition-name: none;
 }
 
@@ -788,10 +1027,35 @@ html.vt-leaving video {
     animation: vt-in 0.42s var(--ease-out) 0.06s both;
 }
 
-::view-transition-group(site-header),
+::view-transition-group(hdr-logo),
+::view-transition-group(hdr-nav),
+::view-transition-group(hdr-actions),
 ::view-transition-group(apollo-dog) {
     animation-duration: 0.45s;
     animation-timing-function: var(--ease-out);
+}
+
+/* Drawn at their own size, never stretched: as the box grows or shrinks
+   the incoming pill is uncovered from its centre (the buttons from the
+   right edge they share) while the outgoing one fades. */
+::view-transition-old(hdr-nav),
+::view-transition-new(hdr-nav),
+::view-transition-old(hdr-actions),
+::view-transition-new(hdr-actions) {
+    width: 100%;
+    height: 100%;
+    object-fit: none;
+}
+
+::view-transition-old(hdr-actions),
+::view-transition-new(hdr-actions) {
+    object-position: right center;
+}
+
+::view-transition-group(hdr-nav),
+::view-transition-group(hdr-actions) {
+    overflow: clip;
+    border-radius: 999px;
 }
 
 @keyframes vt-out {
@@ -980,8 +1244,7 @@ html.lenis {
    To light: the new theme washes out in a circle from the button.
    To dark: the same circle plays in reverse, the light theme shrinking back
    into the button. */
-html.theme-vt .site-header,
-html.theme-vt .site-header-bar,
+html.theme-vt .site-header > *,
 html.theme-vt .mc-launcher {
     view-transition-name: none;
 }

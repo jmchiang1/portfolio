@@ -387,17 +387,13 @@
     window.addEventListener('pageswap', function (e) {
         if (!e.viewTransition) return;
         var header = document.querySelector('.site-header-bar') || document.querySelector('.site-header');
-        if (header && header.getBoundingClientRect().bottom < 0) {
-            header.style.viewTransitionName = 'none';
-        }
+        if (header && header.getBoundingClientRect().bottom < 0) root.classList.add('vt-unnamed');
         root.classList.add('vt-leaving');
     });
 
     // Coming back (Back button, page restored from cache): undo the above
     window.addEventListener('pageshow', function () {
-        root.classList.remove('vt-leaving');
-        var header = document.querySelector('.site-header-bar') || document.querySelector('.site-header');
-        if (header) header.style.removeProperty('view-transition-name');
+        root.classList.remove('vt-leaving', 'vt-unnamed');
     });
 
     // Incoming page: hold looping videos still until the fade finishes (macOS
@@ -764,6 +760,76 @@
     }
 })();
 
+// ---- Project shots ------------------------------------------------------------
+// One picture per project, used on its Home card and in the nav menu: the
+// project's screens (1-2) on its gradient, with its logo top left. The case
+// study heroes use the same parts (see .shot in site.css) with 2-3 screens.
+// A Home card asks for one with <div data-shot="nocta">.
+(function () {
+    'use strict';
+
+    // t: phone or screen; v: video, p: poster/still; h: phone height in % of
+    // the picture's height; w: screen width in % of its width; ar: screen shape
+    function phone(v, p, h, a) { return { t: 'phone', v: v, p: p, h: h, a: a }; }
+    function screen(v, p, w, ar, a) { return { t: 'screen', v: v, p: p, w: w, ar: ar, a: a }; }
+
+    var SHOTS = {
+        nocta: { logo: 'assets/nocta/brand/pillow-mark.svg', d: [
+            phone('assets/nocta/v6/flow-sky.mp4', 'assets/nocta/v6/poster-sky.jpg', 84, 'Nocta app cycling through nights, its sky changing with each one')
+        ] },
+        skillcat: { logo: 'assets/skillcat/skillcat-logo.png', combo: true, d: [
+            screen('assets/skillcat/B2B/hero.mp4', 'assets/skillcat/B2B/poster-hero.jpg', 66, '1920 / 1308', 'SkillCat admin dashboard, touring home, people, notifications and library'),
+            phone('assets/skillcat/Complete-Task.mp4', 'assets/skillcat/poster-complete-task.jpg', 68, 'SkillCat learner app, completing a lesson')
+        ] },
+        scriptchain: { logo: 'assets/scriptchain/scriptchain-logo.png', combo: true, d: [
+            screen('assets/scriptchain/scriptchain-website.mp4', 'assets/scriptchain/poster-scriptchain-website.jpg', 66, '1600 / 1094', 'ScriptChain Health marketing site'),
+            phone('assets/scriptchain/mobile-walkthrough.mp4', 'assets/scriptchain/poster-mobile.jpg', 68, 'ScriptChain patient app, today’s plan')
+        ] },
+        robinhood: { logo: 'assets/robinhood/mirror-icon.png', d: [
+            phone(null, 'assets/robinhood/screen-discover3.jpg', 84, 'An investor’s public profile with their asset allocation'),
+            phone(null, 'assets/robinhood/screen-mirror3.jpg', 84, 'Home, with the traders you mirror and how they’re doing')
+        ] },
+        reveal: { logo: 'assets/reveal/reveal-icon.png', d: [
+            screen('assets/reveal/map-card.mp4', 'assets/reveal/poster-map.jpg', 80, '16 / 9', 'Reveal in a train station, with its redesign panels open')
+        ] }
+    };
+
+    var budget = !!document.querySelector('script[src*="video-budget"]');
+
+    // mode: 'live' plays as soon as it's on screen (Home), 'lazy' waits for
+    // the nav menu to load it, 'still' is posters only
+    function media(d, mode) {
+        // Pages with video-budget.js let it play clips only while they're
+        // on screen; elsewhere they simply autoplay
+        if (d.v && mode === 'live') return '<video ' + (budget ? 'data-autoplay' : 'autoplay') + ' loop muted playsinline preload="metadata" poster="' + d.p + '" aria-label="' + d.a + '"><source src="' + d.v + '" type="video/mp4"></video>';
+        if (d.v && mode === 'lazy') return '<video muted loop playsinline preload="none" poster="' + d.p + '" data-src="' + d.v + '"></video>';
+        return '<img src="' + d.p + '" alt="' + (mode === 'live' ? d.a : '') + '" decoding="async">';
+    }
+
+    function device(d, mode) {
+        return d.t === 'phone'
+            ? '<div class="shot-phone" style="--h:' + d.h + '">' + media(d, mode) + '</div>'
+            : '<div class="shot-screen" style="--w:' + d.w + ';--ar:' + d.ar + '">' + media(d, mode) + '</div>';
+    }
+
+    function html(key, mode) {
+        var s = SHOTS[key];
+        if (!s) return '';
+        var inner = s.d.map(function (d) { return device(d, mode); }).join('');
+        return '<img class="shot-logo" src="' + s.logo + '" alt="">' +
+            '<div class="shot-stage">' + (s.combo ? '<div class="shot-combo">' + inner + '</div>' : inner) + '</div>';
+    }
+
+    window.Shots = { html: html };
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-shot]'), function (el) {
+        var key = el.getAttribute('data-shot');
+        var tag = el.getAttribute('data-tag');
+        el.classList.add('shot', 'shot--' + key);
+        el.innerHTML = html(key, 'live') + (tag ? '<span class="shot-tag">' + tag + '</span>' : '');
+    });
+})();
+
 // ---- Nav previews (desktop) ---------------------------------------------------
 // Hovering Work, Motion or Vibes grows the nav pill itself into a panel of that
 // page's projects: names on the left, a picture or clip of the one under the
@@ -783,11 +849,11 @@
     // [name, line under it, href, kind, src, poster]
     var DATA = {
         '/': { items: [
-            ['Nocta', 'CPAP companion app · on the App Store', '/nocta', 'phone', 'assets/nocta/v6/flow-sky.mp4', 'assets/nocta/v6/poster-sky.jpg'],
-            ['SkillCat', 'Training app for the trades', '/skillcat', 'img', 'assets/skillcat/B2B/poster-hero.jpg'],
-            ['ScriptChain Health', 'Agentic care platform', '/scriptchain', 'img', 'assets/scriptchain/poster-scriptchain-website.jpg'],
-            ['Robinhood Mirror', 'Feature concept · investing', '/robinhood', 'img', 'assets/robinhood-mockup.png'],
-            ['Reveal', 'Augmented reality concept', '/reveal', 'img', 'assets/reveal-mockup.png']
+            ['Nocta', 'CPAP companion app · on the App Store', '/nocta', 'shot', 'nocta'],
+            ['SkillCat', 'Training app for the trades', '/skillcat', 'shot', 'skillcat'],
+            ['ScriptChain Health', 'Agentic care platform', '/scriptchain', 'shot', 'scriptchain'],
+            ['Robinhood Mirror', 'Feature concept · investing', '/robinhood', 'shot', 'robinhood'],
+            ['Reveal', 'Augmented reality concept', '/reveal', 'shot', 'reveal']
         ] },
         '/motion': { items: [
             ['Nocta', 'App walkthrough', '/motion', 'video', V + 'nocta.mp4'],
@@ -798,10 +864,11 @@
         ] },
         '/vibes': { items: [
             ['Apollo Racket Club', 'Club website · 2026', '/apollo', 'img', 'assets/apollo/site-hero.jpg'],
-            ['CourtFit', 'Facility underwriting tool · 2026', '/courtfit', 'img', 'assets/courtfit/poster-courtfit-landing.jpg']
+            ['CourtFit', 'Facility underwriting tool · 2026', '/courtfit', 'img', 'assets/courtfit/poster-courtfit-landing.jpg'],
+            ['Kotofit Sport Complex', 'Sports club website · 2026', 'https://jmchiang1.github.io/kotofit/', 'img', 'assets/kotofit/site-hero.jpg']
         ] }
     };
-    var MAXW = 760, PAD = 20;   // the open panel's padding, on every side
+    var PAD = 20;   // the open panel's padding, on every side
 
     var all = Array.prototype.slice.call(nav.querySelectorAll('a'));
     var links = all.filter(function (a) { return DATA[a.getAttribute('href')]; });
@@ -817,6 +884,7 @@
     var views = {}, order = links.map(function (a) { return a.getAttribute('href'); });
 
     function media(it) {
+        if (it[3] === 'shot') return '<div class="shot shot--' + it[4] + '">' + window.Shots.html(it[4], 'lazy') + '</div>';
         if (it[3] === 'img') return '<img src="' + it[4] + '" alt="" loading="lazy" decoding="async">';
         if (it[3] === 'phone') return '<span class="np-phone"><video muted loop playsinline preload="none" poster="' + it[5] + '" data-src="' + it[4] + '"></video></span>';
         return '<video muted loop playsinline preload="none" data-src="' + it[4] + '"></video>';
@@ -828,7 +896,7 @@
         v.innerHTML =
             '<div class="np-body">' +
                 '<ul class="np-list">' + d.items.map(function (it, i) {
-                    return '<li><a class="np-item' + (i ? '' : ' is-on') + '" href="' + it[2] + '" tabindex="-1" data-i="' + i + '"><b>' + it[0] + '</b><span>' + it[1] + '</span></a></li>';
+                    return '<li><a class="np-item' + (i ? '' : ' is-on') + '" href="' + it[2] + '"' + (/^https?:/.test(it[2]) ? ' target="_blank" rel="noopener noreferrer"' : '') + ' tabindex="-1" data-i="' + i + '"><b>' + it[0] + '</b><span>' + it[1] + '</span></a></li>';
                 }).join('') + '</ul>' +
                 '<div class="np-media">' + d.items.map(function (it, i) {
                     return '<div class="np-m' + (i ? '' : ' is-on') + (it[3] === 'phone' ? ' is-night' : '') + '">' + media(it) + '</div>';
@@ -850,9 +918,9 @@
 
     // Only the clip being shown plays, muted; the rest stop
     function playIn(v) {
-        var on = v && v.querySelector('.np-m.is-on video');
+        var on = v ? Array.prototype.slice.call(v.querySelectorAll('.np-m.is-on video')) : [];
         Array.prototype.forEach.call(panel.querySelectorAll('video'), function (vid) {
-            if (vid !== on) { vid.pause(); return; }
+            if (on.indexOf(vid) < 0) { vid.pause(); return; }
             if (!vid.getAttribute('src')) vid.src = vid.getAttribute('data-src');
             var pr = vid.play();
             if (pr && pr.catch) pr.catch(function () {});
@@ -865,23 +933,74 @@
 
     // Where the pill is, and how wide the panel can grow without reaching the
     // logo or the buttons either side
-    var g = null;
+    // Where the pill is, and the open panel's size and place. The picture is
+    // as tall as the longest list, at 16:11, so every page's panel is the same
+    // size. The panel stays clear of the logo and the screen's edge; it may
+    // run over the buttons on the right. Short of room, the list narrows
+    // first, then the picture.
+    var LISTW = 300, LISTMIN = 210, GAPX = 20, RATIO = 16 / 11;
+    var g = null, shift = 0, ICONGAP = 16;
     function measure() {
         var h = header.getBoundingClientRect(), n = nav.getBoundingClientRect();
         var c = n.left + n.width / 2;
-        var logo = header.querySelector('.site-logo'), act = header.querySelector('.site-actions');
+        var logo = header.querySelector('.site-logo');
         var logoR = 0;
         if (logo) Array.prototype.forEach.call(logo.children, function (k) { logoR = Math.max(logoR, k.getBoundingClientRect().right); });
-        var room = Math.min(logo ? c - logoR : 1e4,
-                            act ? act.getBoundingClientRect().left - c : 1e4) - 20;
+        var minL = logoR + 20, maxR = document.documentElement.clientWidth - 16;
+        // The header icons make room by sliding right into the page margin
+        // (never closer than 16px to the window edge). Their resting position
+        // is read with any current slide taken off.
+        var acts = header.querySelector('.site-actions');
+        var slid = parseFloat(header.style.getPropertyValue('--acts-x')) || 0;
+        var actsL = maxR, actsR = maxR;
+        if (acts) {
+            var al = Infinity, ar = 0;
+            Array.prototype.forEach.call(acts.children, function (k) { var b = k.getBoundingClientRect(); if (b.width) { al = Math.min(al, b.left - slid); ar = Math.max(ar, b.right - slid); } });
+            if (ar) { actsL = al; actsR = ar; }
+        }
+        var room = Math.max(0, maxR - actsR);
+        var R = acts ? actsL + room - ICONGAP : maxR;
+        var avail = R - minL;
         var np = parseFloat(getComputedStyle(nav).paddingTop) || 0;
-        g = { up: Math.max(0, PAD - np), l: n.left - h.left, t: n.top - h.top, w: n.width, h: n.height, c: c - h.left,
-              W: Math.round(Math.max(n.width, Math.min(MAXW, room * 2))) };
-        panel.style.setProperty('--np-sw', (g.W - PAD * 2) + 'px');
+
+        Object.keys(DATA).forEach(function (k) { if (!views[k]) build(k); });
+        var listW = LISTW, H = 0, mediaW = 0, W = 0;
+        function size() {
+            panel.style.setProperty('--np-lw', listW + 'px');
+            // the media sets the row's minimum height; drop it so the lists
+            // are measured at their own height, not stretched to the last one
+            panel.style.setProperty('--np-mh', '0px');
+            H = 0;
+            Object.keys(views).forEach(function (k) { H = Math.max(H, views[k].querySelector('.np-list').offsetHeight); });
+            mediaW = Math.round(H * RATIO);
+            W = PAD * 2 + listW + GAPX + mediaW;
+        }
+        function fit() {
+            listW = LISTW; size();
+            if (W > avail) { listW = Math.max(LISTMIN, listW - (W - avail)); size(); }
+            if (W > avail) { mediaW = Math.max(160, avail - PAD * 2 - listW - GAPX); W = PAD * 2 + listW + GAPX + mediaW; }
+        }
+        // On narrower windows a full list is too tall for a 16:11 picture in
+        // the room left, so the list drops its one-line descriptions first.
+        panel.classList.remove('is-compact');
+        fit();
+        if (mediaW / H < 1.3) { panel.classList.add('is-compact'); fit(); }
+        // Centred on the nav, nudged only if it would run into the logo or the
+        // icons' furthest slide; the icons then slide just far enough to keep
+        // ICONGAP between them and the open panel.
+        var L = Math.max(minL, Math.min(c - W / 2, R - W));
+        shift = acts ? Math.max(0, Math.min(room, Math.ceil(L + W + ICONGAP - actsL))) : 0;
+
+        g = { up: Math.max(0, PAD - np), l: n.left - h.left, t: n.top - h.top, w: n.width, h: n.height,
+              L: Math.round(L - h.left), W: W };
+        panel.style.setProperty('--np-mw', mediaW + 'px');
+        panel.style.setProperty('--np-mh', H + 'px');
+        panel.style.setProperty('--np-sw', (W - PAD * 2) + 'px');
     }
 
-    function box(l, t, w, h, r, st) {
+    function box(l, t, w, h, r, st, sl) {
         panel.style.setProperty('--np-st', st + 'px');
+        panel.style.setProperty('--np-sl', sl + 'px');
         panel.style.setProperty('--np-l', l + 'px');
         panel.style.setProperty('--np-t', t + 'px');
         panel.style.setProperty('--np-w', w + 'px');
@@ -889,10 +1008,10 @@
         panel.style.setProperty('--np-r', r + 'px');
     }
     // Shut: exactly the pill. Open: PAD round the links and the content alike,
-    // so it also reaches g.up above the pill. The stage's top moves down by as
-    // much as the surface's moves up, so the content holds still.
-    function pill() { box(g.l, g.t, g.w, g.h, g.h / 2, g.h + g.up); }
-    function grow(v) { box(g.c - g.W / 2, g.t - g.up, g.W, g.up + g.h + g.up + v.offsetHeight + PAD, 14 + PAD, g.h + 2 * g.up); }
+    // so it also reaches g.up above the pill. The stage moves against the
+    // surface's top and left edges, so the content holds still.
+    function pill() { box(g.l, g.t, g.w, g.h, g.h / 2, g.h + g.up, g.L + PAD - g.l); }
+    function grow(v) { box(g.L, g.t - g.up, g.W, g.up + g.h + g.up + v.offsetHeight + PAD, 14 + PAD, g.h + 2 * g.up, PAD); }
 
     var current = null, state = 'closed', tOpen = 0, tClose = 0, tShrink = 0, tHide = 0;
 
@@ -938,6 +1057,8 @@
                 panel.offsetWidth;
             }
             state = 'open';
+            header.style.setProperty('--acts-x', shift + 'px');
+            header.classList.toggle('np-shift', shift > 0);
             panel.classList.add('is-anim', 'is-open');
             panel.inert = false;
             show(key);
@@ -956,6 +1077,7 @@
             // the cards fade first, then the surface folds back into the pill
             tShrink = setTimeout(function () {
                 pill();
+                header.classList.remove('np-shift');
                 tHide = setTimeout(function () {
                     state = 'closed';
                     panel.classList.remove('is-shown', 'is-anim');

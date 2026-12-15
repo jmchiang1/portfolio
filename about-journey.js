@@ -20,7 +20,7 @@
                    'Led end-to-end interaction design and development for the redesigned learning journey, collaborating with backend and technical support teams to align user goals and technical constraints',
                    'Built fully functional prototypes in Claude Code for rapid user testing and developed complex product launch and explainer videos using Claude Motion for marketing purposes'] },
         { id: 'scriptchain', title: 'Technical Product Designer', guild: 'ScriptChain Health', years: '2025', soft: '#a9e6e2', logo: 'assets/Companies/scriptchain.png',
-          href: '/scriptchain', hrefLabel: 'Read the ScriptChain case study',
+          href: '/scriptchain', hrefLabel: 'Read the ScriptChain Health case study',
           points: ['Led product design for both patient and provider portals aimed at reducing metabolic syndrome with personalized wellness plans, including prototyping out user flows and motion graphic videos',
                    'Collaborate with machine learning engineers, stakeholders, and patients to balance user flows, ensuring data driven design decisions aligned with medical goals and regulatory requirements'] },
         { id: 'parsons', title: 'M.S. Communication Design', guild: 'Parsons School of Design', years: 'Class of 2025', soft: '#ffb3b0', logo: 'assets/Companies/parsons.png',

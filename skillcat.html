@@ -76,7 +76,6 @@
 
                 <div class="site-actions">
                     <a class="pill-btn" href="/">All work</a>
-                    <a class="icon-btn" href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume, PDF (opens in a new tab)" data-tip="Resume"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></a>
                 </div>
             </header>
         </div>
@@ -95,32 +94,15 @@
       <section class="cs-header">
           <!-- Picture first, in a card on the project's gradient; then the name
                (left) and what it is (right); then the facts row. 2026-12-14 -->
-          <div class="cs-hero-card skillcat-hero-card">
-              <div class="cs-hero-media">
-                          <div class="cs-hero-desktop">
-                            <video
-                              src="assets/skillcat/B2B/hero.mp4"
-                              poster="assets/skillcat/B2B/poster-hero.jpg"
-                              autoplay
-                              muted
-                              loop
-                              playsinline
-                              preload="metadata"
-                            ></video>
-                          </div>
-                          <div class="cs-hero-phone">
-                            <video
-                              src="assets/skillcat/Complete-Task.mp4"
-                              poster="assets/skillcat/poster-complete-task.jpg"
-                              autoplay
-                              muted
-                              loop
-                              playsinline
-                              preload="metadata"
-                            ></video>
-                          </div>
+          <div class="cs-hero-card shot shot--skillcat">
+                    <div class="shot-stage">
+                        <div class="shot-trio">
+                            <div class="shot-phone" style="--h:70"><video src="assets/skillcat/Complete-Task.mp4" poster="assets/skillcat/poster-complete-task.jpg" aria-label="SkillCat learner app, completing a lesson" autoplay muted loop playsinline preload="metadata"></video></div>
+                            <div class="shot-screen" style="--w:58;--ar:1920 / 1308"><video src="assets/skillcat/B2B/hero.mp4" poster="assets/skillcat/B2B/poster-hero.jpg" aria-label="SkillCat admin dashboard, touring home, people, notifications and library" autoplay muted loop playsinline preload="metadata"></video></div>
+                            <div class="shot-phone" style="--h:70"><video src="assets/skillcat/Complete-Exam.mp4" poster="assets/skillcat/poster-complete-exam.jpg" aria-label="SkillCat learner app, finishing a certification exam" autoplay muted loop playsinline preload="metadata"></video></div>
                         </div>
-          </div>
+                    </div>
+                </div>
           <div class="cs-hero-intro">
               <h1 class="cs-title">SkillCat</h1>
               <div class="cs-hero-about">
@@ -2941,27 +2923,7 @@
           class="cs-next-card cs-next-card--scriptchain"
           href="/scriptchain"
         >
-          <div class="cs-next-media">
-              <div class="sk-thumb">
-                <div class="sk-thumb-desktop">
-                  <video
-                    class="sk-thumb-video"
-                    autoplay
-                    loop
-                    muted
-                    playsinline
-                    preload="metadata"
-                    poster="assets/scriptchain/poster-scriptchain-website.jpg"
-                    aria-label="ScriptChain Health dashboard"
-                  >
-                    <source
-                      src="assets/scriptchain/scriptchain-website.mp4"
-                      type="video/mp4"
-                    />
-                  </video>
-                </div>
-              </div>
-          </div>
+          <div class="cs-next-media" data-shot="scriptchain"></div>
           <div class="cs-next-info">
             <span class="cs-next-tags">0-1 Design · Health · 2025</span>
             <h3 class="cs-next-name">
@@ -2971,14 +2933,7 @@
           </div>
         </a>
         <a class="cs-next-card" href="/robinhood">
-          <div class="cs-next-media">
-              <img
-                class="cs-next-thumb"
-                src="assets/robinhood-mockup.png"
-                alt="Robinhood Mirror case study"
-                loading="lazy"
-              />
-          </div>
+          <div class="cs-next-media" data-shot="robinhood"></div>
           <div class="cs-next-info">
             <span class="cs-next-tags">Feature Add-On · Finance · 2024</span>
             <h3 class="cs-next-name">

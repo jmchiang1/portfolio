@@ -70,7 +70,6 @@
 
                 <div class="site-actions">
                     <a class="pill-btn" href="/">All work</a>
-                    <a class="icon-btn" href="assets/Jonathan-Chiang-Design-Resume-2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume, PDF (opens in a new tab)" data-tip="Resume"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></a>
                 </div>
             </header>
         </div>
@@ -88,9 +87,15 @@
         <section class="cs-header rv-hero">
             <!-- Picture first, in a card on the project's gradient; then the name
                  (left) and what it is (right); then the facts row. 2026-12-14 -->
-            <div class="cs-hero-card reveal-hero-card">
-                <video src="assets/Reveal-animation.mp4" class="cs-hero-video" autoplay muted playsinline aria-label="The Reveal logo animation"></video>
-            </div>
+            <div class="cs-hero-card shot shot--reveal">
+                    <div class="shot-stage">
+                        <div class="shot-trio shot-trio--wide">
+                            <div class="shot-screen" style="--w:36;--ar:16 / 9"><img src="assets/reveal/poster-history.jpg" alt="Reveal at Grand Central, opening the history of a design" decoding="async"></div>
+                            <div class="shot-screen" style="--w:60;--ar:16 / 9"><img src="assets/reveal/after-wide.jpg" alt="Reveal in Moynihan Train Hall, with a reimagined bench in place" decoding="async"></div>
+                            <div class="shot-screen" style="--w:36;--ar:16 / 9"><video src="assets/reveal/map-card.mp4" poster="assets/reveal/poster-map.jpg" aria-label="Reveal in a train station, with its redesign panels open" autoplay muted loop playsinline preload="metadata"></video></div>
+                        </div>
+                    </div>
+                </div>
             <div class="cs-hero-intro">
                 <h1 class="cs-title">Reveal</h1>
                 <div class="cs-hero-about">
@@ -395,43 +400,14 @@
         <h2 class="cs-next-heading">More case studies</h2>
         <div class="cs-next-grid">
             <a class="cs-next-card cs-next-card--nocta" href="/nocta">
-                <div class="cs-next-media">
-                    <div class="nocta-bokeh nocta-bokeh--back" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                    <div class="nocta-device">
-                        <div class="nocta-screen">
-                            <video class="nocta-video" data-autoplay loop muted playsinline preload="metadata" poster="assets/nocta/v2/flow-week-poster.jpg" aria-label="Nocta app">
-                                <source src="assets/nocta/v2/flow-week.mp4" type="video/mp4">
-                            </video>
-                        </div>
-                        <span class="nocta-island" aria-hidden="true"></span>
-                    </div>
-                    <div class="nocta-bokeh nocta-bokeh--front" aria-hidden="true">
-                        <span></span><span></span><span></span>
-                    </div>
-                </div>
+                <div class="cs-next-media" data-shot="nocta"></div>
                 <div class="cs-next-info">
                     <span class="cs-next-tags">0-1 Design · Health · 2025</span>
                     <h3 class="cs-next-name">Nocta <span class="cs-next-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h3>
                 </div>
             </a>
             <a class="cs-next-card cs-next-card--skillcat" href="/skillcat">
-                <div class="cs-next-media">
-                    <img class="sk-logo" src="assets/skillcat/skillcat-logo.png" alt="" aria-hidden="true">
-                    <div class="sk-thumb">
-                        <div class="sk-thumb-desktop">
-                            <video class="sk-thumb-video" data-autoplay loop muted playsinline preload="metadata" poster="assets/skillcat/B2B/poster-assign.jpg" aria-label="SkillCat admin dashboard">
-                                <source src="assets/skillcat/B2B/assign.mp4" type="video/mp4">
-                            </video>
-                        </div>
-                        <div class="sk-thumb-phone">
-                            <video class="sk-thumb-video" data-autoplay loop muted playsinline preload="metadata" poster="assets/skillcat/poster-add-course.jpg" aria-label="SkillCat learner app">
-                                <source src="assets/skillcat/Add-Course.mp4" type="video/mp4">
-                            </video>
-                        </div>
-                    </div>
-                </div>
+                <div class="cs-next-media" data-shot="skillcat"></div>
                 <div class="cs-next-info">
                     <span class="cs-next-tags">Brand Redesign · Trade Skills · 2026</span>
                     <h3 class="cs-next-name">SkillCat <span class="cs-next-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h3>
