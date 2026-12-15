@@ -175,9 +175,10 @@ video {
 .logo-led { fill: var(--led); }
 
 .site-nav {
+    --nav-pad: 4px;
     display: flex;
     gap: 2px;
-    padding: 4px;
+    padding: var(--nav-pad);
     border-radius: 999px;
     background: var(--pill);
 }
@@ -328,31 +329,423 @@ a:hover > .ext-icon {
     background: var(--btn-hover);
 }
 
-/* ---- Footer -------------------------------------------------------------- */
+/* ---- Footer (site.js builds it) ----------------------------------------------
+   A call to work together and the site's links on top, then the name set huge
+   in the pixel face across the full page width, then the copyright and the
+   time in New York. */
 .site-footer {
+    margin-top: 160px;
+    padding: 0 0 32px;
+    color: var(--muted);
+}
+
+.foot-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 0.6fr));
+    gap: 48px;
+    align-items: start;
+}
+
+.foot-title {
+    max-width: 14ch;
+    margin: 0;
+    font-size: var(--text-48);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    color: var(--ink);
+}
+
+.foot-ctas {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.foot-cta {
+    display: inline-flex;
     align-items: center;
-    gap: 16px;
-    margin-top: 80px;
-    padding: 28px 0 40px;
+    gap: 8px;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: var(--text-15);
+    font-weight: 500;
+    transition: opacity 0.15s ease, scale 0.12s ease;
+}
+
+.foot-cta.is-quiet {
+    background: var(--btn);
+    color: var(--ink);
+}
+
+.foot-cta:hover {
+    opacity: 0.86;
+}
+
+.foot-cta:active {
+    scale: 0.97;
+}
+
+.foot-label {
+    margin: 6px 0 14px;
     font-size: var(--text-13);
     color: var(--muted);
 }
 
-.site-footer nav {
+.foot-col ul {
     display: flex;
-    gap: 20px;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.site-footer a:hover {
+.foot-col a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 0;
+    font-size: var(--text-16);
+    color: var(--body);
+    transition: color 0.15s ease;
+}
+
+.foot-col a:hover,
+.foot-col a[aria-current='page'] {
     color: var(--ink);
 }
 
-/* ==========================================================================
-   Motion. One system for the whole site, so every page moves the same way.
-   ========================================================================== */
+.foot-col a svg {
+    opacity: 0.5;
+    transition: opacity 0.15s ease, translate 0.15s ease;
+}
+
+.foot-col a:hover svg {
+    opacity: 1;
+    translate: 1px -1px;
+}
+
+/* The name, fitted to the width by site.js; each letter rises out of a clip.
+   The clip has room above (for the hover lift) and below (the g's tail). */
+.foot-mark {
+    margin: 104px 0 0;
+    overflow: hidden;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.fm-inner {
+    display: inline-block;
+    padding: 0.14em 0 0.12em;
+    font-family: var(--font-pixel);
+    font-size: var(--text-96);   /* site.js refits this to the page width */
+    color: var(--ink);
+}
+
+.fm-inner span {
+    --k: 0;   /* 0–1, how close the pointer is (site.js) */
+    display: inline-block;
+    translate: 0 130%;
+    transform: translateY(calc(var(--k) * -0.12em));
+    color: color-mix(in srgb, var(--led) calc(var(--k) * 100%), var(--ink));
+    transition: translate 0.5s var(--ease-out), transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s ease;
+}
+
+.fm-inner .fm-space {
+    width: 0.4em;
+}
+
+.foot-mark.is-in .fm-inner span {
+    translate: 0 0;
+    transition: translate 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 35ms),
+                transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s ease;
+}
+
+@media (max-width: 960px) {
+    .site-footer {
+        margin-top: 112px;
+    }
+
+    .foot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 24px;
+    }
+
+    .foot-lead {
+        grid-column: 1 / -1;
+    }
+
+    .foot-mark {
+        margin-top: 80px;
+    }
+}
+
+@media (max-width: 640px) {
+    .foot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .foot-title {
+        font-size: var(--text-36);
+    }
+
+    .foot-cta {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 0 16px;
+        white-space: nowrap;
+    }
+
+    .foot-col a {
+        padding: 10px 0;
+    }
+
+    .foot-mark {
+        margin-top: 64px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fm-inner span {
+        translate: none;
+        transform: none;
+    }
+}
+
+/* ---- Nav previews (site.js, desktop) -------------------------------------------
+   Hovering Work, Motion or Vibes grows the nav pill itself into a panel of
+   project cards. One surface (.nav-preview) starts at the pill's exact size and
+   colour, takes over from it, and eases out to the panel's size while the
+   links stay put on top. Moving across the nav slides the cards toward the
+   link you moved to and eases the height to fit. Leaving fades the cards
+   first, then shrinks the surface back into the pill. */
+.site-header > .site-nav {
+    z-index: 2;
+}
+
+.site-header.np-open > .site-nav:not(.cs-nav-links) {
+    background: transparent;
+}
+
+.nav-preview {
+    --np-ease: cubic-bezier(0.32, 0.72, 0, 1);
+    position: absolute;
+    z-index: 1;
+    left: var(--np-l, 50%);
+    top: var(--np-t, 0);
+    width: var(--np-w, 0);
+    height: var(--np-h, 0);
+    overflow: hidden;
+    border-radius: var(--np-r, 22px);
+    background: var(--np-bg, var(--pill));
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.nav-preview.is-shown {
+    opacity: 1;
+}
+
+.nav-preview.is-anim {
+    transition: left 0.34s var(--np-ease), top 0.34s var(--np-ease), width 0.34s var(--np-ease),
+                height 0.34s var(--np-ease), border-radius 0.34s var(--np-ease), box-shadow 0.3s ease;
+}
+
+.nav-preview.is-open {
+    pointer-events: auto;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6), 0 2px 8px -4px rgba(0, 0, 0, 0.3);
+}
+
+.nav-preview.is-anim.is-open {
+    transition-duration: 0.46s, 0.46s, 0.46s, 0.46s, 0.46s, 0.3s;
+}
+
+.nav-preview.is-anim .np-stage {
+    transition: top 0.34s var(--np-ease);
+}
+
+.nav-preview.is-anim.is-open .np-stage {
+    transition-duration: 0.46s;
+}
+
+:root[data-theme='light'] .nav-preview {
+    --np-on: rgba(255, 255, 255, 0.7);
+}
+
+:root[data-theme='light'] .nav-preview.is-open {
+    box-shadow: 0 24px 60px -26px rgba(21, 21, 19, 0.28), 0 2px 8px -4px rgba(21, 21, 19, 0.08);
+}
+
+/* Laid out at the open width from the start and centred, so growing the
+   surface uncovers it rather than moving it. The surface also grows upward
+   (the open panel has the same padding above the links as on its other
+   sides, the shut pill stays slim), so the stage's top moves the other way,
+   in step, and the content stays still. */
+.np-stage {
+    position: absolute;
+    top: var(--np-st, 44px);
+    left: 50%;
+    width: var(--np-sw, 600px);
+    translate: -50% 0;
+}
+
+.np-view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease, translate 0.3s var(--ease-out), visibility 0s linear 0.3s;
+}
+
+.nav-preview.is-open .np-view.is-on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.26s ease 0.08s, translate 0.36s var(--ease-out), visibility 0s;
+}
+
+.np-view.from-right { translate: 28px 0; transition: none; }
+.np-view.from-left { translate: -28px 0; transition: none; }
+.np-view.to-left { translate: -28px 0; }
+.np-view.to-right { translate: 28px 0; }
+
+/* Inside: the page's projects listed on the left, a picture or clip of the
+   one under the pointer on the right */
+.np-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.np-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.np-item {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.np-item b {
+    display: block;
+    font-size: var(--text-16);
+    font-weight: 500;
+    color: var(--body);
+    transition: color 0.2s ease;
+}
+
+.np-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--text-13);
+    color: var(--muted);
+}
+
+.np-item.is-on {
+    background: var(--np-on, rgba(255, 255, 255, 0.05));
+}
+
+.np-item.is-on b {
+    color: var(--ink);
+}
+
+.np-media {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--btn);
+}
+
+.np-m {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    scale: 1.03;
+    transition: opacity 0.25s ease, scale 0.4s var(--ease-out);
+}
+
+.np-m.is-on {
+    opacity: 1;
+    scale: 1;
+}
+
+.np-m > img,
+.np-m > video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Nocta: the phone on its night sky, as on Home */
+.np-m.is-night {
+    background: radial-gradient(120% 90% at 50% 0%, #2a3566 0%, #0d1230 70%);
+}
+
+.np-phone {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    height: 150%;
+    aspect-ratio: 640 / 1386;
+    box-sizing: border-box;
+    padding: 4px;
+    border-radius: 22px;
+    background: #050608;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    translate: -50% 0;
+}
+
+.np-phone video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.site-nav a.is-previewing {
+    color: var(--ink);
+}
+
+@media (max-width: 960px) {
+    .nav-preview {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-preview.is-anim,
+    .nav-preview.is-anim.is-open {
+        transition: none;
+    }
+
+    .np-view,
+    .np-view.from-left,
+    .np-view.from-right,
+    .np-view.to-left,
+    .np-view.to-right {
+        translate: none;
+    }
+}
 
 /* ---- Page transitions ----------------------------------------------------
    Cross-document view transitions (Chrome, Edge, Safari 18.2+; other browsers
@@ -420,7 +813,7 @@ html.vt-leaving video {
 html.js [data-reveal]:not(.is-in),
 html.js :is(
     .hero > :not([data-words]), .page-head > *, .vis-hero > *, .typing-hero > *,
-    .about-hero > *, .cs-next-heading, .site-footer
+    .about-hero > *, .cs-next-heading
 ):not(.is-in) {
     opacity: 0;
     translate: 0 20px;
@@ -550,10 +943,10 @@ html.js :is(
 
 .nav-glide {
     position: absolute;
-    top: 4px;
+    top: var(--nav-pad, 4px);
     left: 0;
     z-index: 0;
-    height: calc(100% - 8px);
+    height: calc(100% - 2 * var(--nav-pad, 4px));
     border-radius: 999px;
     background: color-mix(in srgb, var(--pill-on) 60%, transparent);
     opacity: 0;
@@ -621,12 +1014,6 @@ html.theme-vt.theme-vt-dark::view-transition-old(root) {
     to { clip-path: circle(var(--tr, 150vmax) at var(--tx, 50%) var(--ty, 0)); }
 }
 
-/* ---- Footer clock ---------------------------------------------------------- */
-.footer-clock {
-    font-family: var(--font-pixel);
-    font-variant-numeric: tabular-nums;
-}
-
 .sr-only {
     position: absolute;
     width: 1px;
@@ -649,7 +1036,7 @@ html.theme-vt.theme-vt-dark::view-transition-old(root) {
     html.js [data-reveal]:not(.is-in),
     html.js :is(
         .hero > :not([data-words]), .page-head > *, .vis-hero > *, .typing-hero > *,
-        .about-hero > *, .cs-next-heading, .site-footer,
+        .about-hero > *, .cs-next-heading,
         .work-card, .motion-card, .vibes-card,
         .equip-sheet, .equip-side > *, .select-panel, .cs-next-card
     ):not(.is-in) {

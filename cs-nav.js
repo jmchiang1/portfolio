@@ -303,13 +303,15 @@
 //   ring      data-value of data-of, as a share (data-note labels it)
 //   timeline  data-steps "A|B|C" as milestones along a line
 // Marks fill in, in order, when the card scrolls into view; they reset when it
-// leaves so the chart plays again on the way back.
+// leaves so the chart plays again on the way back. Each chart is drawn at its
+// card's own width (so it spans the card on a phone as on a desktop) and is
+// redrawn if that width changes.
 // ============================================
 (function () {
     var cards = document.querySelectorAll('.cs-impact-grid .cs-impact-card[data-chart]');
     if (!cards.length) return;
     var NS = 'http://www.w3.org/2000/svg';
-    var W = 240, H = 64;
+    var W = 240, H = 64;   // W is set to each card's width before it's drawn
     var FILL = 1.1;   // seconds for a whole grid to fill in
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -408,13 +410,34 @@
         }
     };
 
-    Array.prototype.forEach.call(cards, function (card) {
+    function innerWidth(card) {
+        var cs = getComputedStyle(card);
+        return card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    }
+
+    function build(card) {
         var type = card.getAttribute('data-chart');
         if (!draw[type]) return;
+        W = Math.max(160, Math.round(innerWidth(card)));
+        card._vizW = W;
         var svg = el('svg', { class: 'cs-impact-viz', viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', preserveAspectRatio: 'xMinYMid meet' });
         draw[type](svg, card);
-        card.insertBefore(svg, card.firstChild);
-    });
+        var old = card.querySelector(':scope > .cs-impact-viz');
+        if (old) card.replaceChild(svg, old); else card.insertBefore(svg, card.firstChild);
+    }
+
+    Array.prototype.forEach.call(cards, build);
+
+    // rotate a phone or resize the window: redraw at the new width
+    if ('ResizeObserver' in window) {
+        var ro = new ResizeObserver(function (entries) {
+            entries.forEach(function (e) {
+                var c = e.target;
+                if (Math.abs(Math.round(innerWidth(c)) - (c._vizW || 0)) > 6) build(c);
+            });
+        });
+        Array.prototype.forEach.call(cards, function (c) { ro.observe(c); });
+    }
 
     if (reduce || !('IntersectionObserver' in window)) {
         Array.prototype.forEach.call(cards, function (c) { c.classList.add('is-drawn'); });

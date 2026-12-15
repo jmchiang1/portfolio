@@ -1,6 +1,6 @@
 // site.js: the light/dark switch, the sticky header and back-to-top, and the
 // site's motion: smooth scroll, reveal on load/scroll, stat count-up, page
-// transitions, the nav hover glide, the footer clock.
+// transitions, the nav hover glide.
 // The starting theme and the html.js flag are set before first paint by the
 // inline script in each page's <head>.
 (function () {
@@ -8,6 +8,31 @@
 
     var root = document.documentElement;
     var KEY = 'jc-theme';
+
+    // Pages open at the top, a reload included. The browser's own restore is
+    // switched off for that (Chrome reads the setting from the visit before,
+    // so it has to be off on every visit), and Back / Forward put you back
+    // where you were from a position saved as you left. #section links still
+    // land on their section.
+    var navEntry = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var scrollKey = 'jc-scroll:' + location.pathname;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (navEntry && navEntry.type === 'back_forward') {
+        var savedY = 0;
+        try { savedY = +sessionStorage.getItem(scrollKey) || 0; } catch (err) {}
+        var restoreY = function () {
+            if (window.siteLenis) window.siteLenis.scrollTo(savedY, { immediate: true, force: true });
+            else window.scrollTo(0, savedY);
+        };
+        if (document.readyState === 'complete') setTimeout(restoreY, 0);
+        else window.addEventListener('load', restoreY);
+    } else if (!location.hash) {
+        window.scrollTo(0, 0);
+    }
+    window.addEventListener('pagehide', function () {
+        try { sessionStorage.setItem(scrollKey, String(Math.round(window.scrollY))); } catch (err) {}
+    });
+
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ---- Mobile menu -------------------------------------------------------------
@@ -122,6 +147,11 @@
             if (refocus) btn.focus({ preventScroll: true });
         }
         btn.addEventListener('click', function () { if (openNow) close(true); else open(); });
+        // Picking Summary or Full story in the header with the menu open closes
+        // the menu, so you see the case study change (cs-nav.js switches it)
+        headerEl.addEventListener('click', function (e) {
+            if (openNow && e.target.closest && e.target.closest('.cs-depth button')) close(false);
+        });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openNow) close(true); });
         window.addEventListener('resize', function () { if (openNow && window.innerWidth > 960) close(false); });
         // keep Tab inside the open sheet (and the button that closes it)
@@ -217,7 +247,7 @@
         '.hero > :not([data-words])', '.page-head > *', '.vis-hero > *', '.typing-hero > *', '.about-hero > *',
         '.work-card', '.motion-card', '.vibes-card',
         '.equip-sheet', '.equip-side > *', '.select-panel',
-        '.cs-next-heading', '.cs-next-card', '.site-footer'
+        '.cs-next-heading', '.cs-next-card'
     ].join(',');
 
     root.classList.add('js');
@@ -474,18 +504,6 @@
         });
     }
 
-    // ---- Footer clock: what time it is in New York ----------------------------
-    var foot = document.querySelector('.site-footer');
-    if (foot && window.Intl) {
-        var clock = document.createElement('span');
-        clock.className = 'footer-clock';
-        var fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
-        var tick = function () { clock.textContent = 'NYC ' + fmt.format(new Date()); };
-        tick();
-        setInterval(tick, 15000);
-        var nav = foot.querySelector('nav');
-        foot.insertBefore(clock, nav || null);
-    }
 })();
 
 // ---- Pill beside the cursor ------------------------------------------------
@@ -643,4 +661,326 @@
         });
         group.addEventListener('mouseleave', function () { glide.classList.remove('is-on'); });
     });
+})();
+
+
+// ---- Footer ------------------------------------------------------------------
+// One footer for every page, built here so it's the same everywhere (the main
+// pages' static one-line footer is the no-JS fallback; the case studies get
+// it after "More case studies"). A call to work together, the site's pages,
+// the case studies and links out, then the name set huge in the pixel face,
+// fitted to the page width, its letters rising in as it scrolls into view and
+// dropping back out when it leaves.
+(function () {
+    var here = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+    var PAGES = [['Work', '/'], ['Motion', '/motion'], ['Vibes', '/vibes'], ['About', '/about'], ['Visitors', '/visitors']];
+    var CASES = [['Nocta', '/nocta'], ['SkillCat', '/skillcat'], ['ScriptChain Health', '/scriptchain'], ['Robinhood Mirror', '/robinhood'], ['Reveal', '/reveal']];
+    var OUT = [['LinkedIn', 'https://www.linkedin.com/in/jmchiang5/'], ['GitHub', 'https://github.com/jmchiang1'], ['Resume', 'assets/Jonathan-Chiang-Design-Resume-2026.pdf']];
+    var ARROW = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4.5 9.5l5-5M5 4.5h4.5V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    function list(items, out) {
+        return items.map(function (it) {
+            var cur = !out && it[1] === here ? ' aria-current="page"' : '';
+            var ext = out ? ' target="_blank" rel="noopener noreferrer"' : '';
+            return '<li><a href="' + it[1] + '"' + cur + ext + '>' + it[0] + (out ? ARROW + '<span class="sr-only"> (opens in a new tab)</span>' : '') + '</a></li>';
+        }).join('');
+    }
+
+    var NAME = 'Jonathan Chiang';
+    var letters = NAME.split('').map(function (ch, i) {
+        return ch === ' ' ? '<span class="fm-space"> </span>' : '<span style="--i:' + i + '">' + ch + '</span>';
+    }).join('');
+
+    var f = document.createElement('footer');
+    f.className = 'site-footer';
+    f.innerHTML =
+        '<div class="wrap">' +
+            '<div class="foot-grid">' +
+                '<div class="foot-lead">' +
+                    '<p class="foot-title">Let’s ship something people keep using.</p>' +
+                    '<div class="foot-ctas">' +
+                        '<a class="foot-cta" href="' + OUT[0][1] + '" target="_blank" rel="noopener noreferrer">Say hello on LinkedIn ' + ARROW + '<span class="sr-only"> (opens in a new tab)</span></a>' +
+                    '</div>' +
+                '</div>' +
+                '<nav class="foot-col" aria-label="Pages"><p class="foot-label">Pages</p><ul>' + list(PAGES) + '</ul></nav>' +
+                '<nav class="foot-col" aria-label="Case studies"><p class="foot-label">Case studies</p><ul>' + list(CASES) + '</ul></nav>' +
+            '</div>' +
+            '<p class="foot-mark" aria-hidden="true"><span class="fm-inner">' + letters + '</span></p>' +
+        '</div>';
+
+    var old = document.querySelector('.site-footer');
+    if (old) old.parentNode.removeChild(old);
+    document.body.appendChild(f);
+
+    // The name runs the full width of the page
+    var mark = f.querySelector('.foot-mark'), inner = f.querySelector('.fm-inner');
+    function fit() {
+        inner.style.fontSize = '100px';
+        var w = inner.getBoundingClientRect().width;
+        if (!w) return;
+        inner.style.fontSize = (100 * mark.clientWidth / w * 0.995).toFixed(2) + 'px';
+    }
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(mark);
+    else window.addEventListener('resize', fit);
+
+    // Hover: the letters nearest the pointer lift a little and light up in the
+    // logo's LED blue, easing back as it moves on or leaves
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        var glyphs = Array.prototype.slice.call(inner.querySelectorAll('span:not(.fm-space)'));
+        var mx = null, raf = 0;
+        var wave = function () {
+            raf = 0;
+            var R = parseFloat(inner.style.fontSize || '96') * 1.1;
+            glyphs.forEach(function (s) {
+                var k = 0;
+                if (mx !== null) {
+                    var r = s.getBoundingClientRect();
+                    k = Math.max(0, 1 - Math.abs(mx - (r.left + r.width / 2)) / R);
+                    k = k * k * (3 - 2 * k);
+                }
+                s.style.setProperty('--k', k.toFixed(3));
+            });
+        };
+        mark.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            mx = e.clientX;
+            if (!raf) raf = requestAnimationFrame(wave);
+        });
+        mark.addEventListener('pointerleave', function () {
+            mx = null;
+            if (!raf) raf = requestAnimationFrame(wave);
+        });
+    }
+
+    // Letters rise in on the way down, drop back out on the way up
+    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { mark.classList.toggle('is-in', e.isIntersecting); });
+        }, { threshold: 0.35 }).observe(mark);
+    } else {
+        mark.classList.add('is-in');
+    }
+})();
+
+// ---- Nav previews (desktop) ---------------------------------------------------
+// Hovering Work, Motion or Vibes grows the nav pill itself into a panel of that
+// page's projects: names on the left, a picture or clip of the one under the
+// pointer on the right. A surface starts at the pill's exact size and
+// colour, takes over from it, and eases out to the panel while the links stay
+// put on top. Moving across the nav slides the cards toward the link you moved
+// to; leaving fades the cards, then shrinks the surface back into the pill.
+// About and Visitors have no preview. Mouse and trackpad only: on touch and
+// below 960px the menu sheet does this job.
+(function () {
+    var header = document.querySelector('.site-header');
+    var nav = header && header.querySelector(':scope > .site-nav:not(.cs-nav-links)');
+    if (!nav || !window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var wide = matchMedia('(min-width: 961px)');
+
+    var V = 'assets/Motion/previews/';
+    // [name, line under it, href, kind, src, poster]
+    var DATA = {
+        '/': { items: [
+            ['Nocta', 'CPAP companion app · on the App Store', '/nocta', 'phone', 'assets/nocta/v6/flow-sky.mp4', 'assets/nocta/v6/poster-sky.jpg'],
+            ['SkillCat', 'Training app for the trades', '/skillcat', 'img', 'assets/skillcat/B2B/poster-hero.jpg'],
+            ['ScriptChain Health', 'Agentic care platform', '/scriptchain', 'img', 'assets/scriptchain/poster-scriptchain-website.jpg'],
+            ['Robinhood Mirror', 'Feature concept · investing', '/robinhood', 'img', 'assets/robinhood-mockup.png'],
+            ['Reveal', 'Augmented reality concept', '/reveal', 'img', 'assets/reveal-mockup.png']
+        ] },
+        '/motion': { items: [
+            ['Nocta', 'App walkthrough', '/motion', 'video', V + 'nocta.mp4'],
+            ['SkillCat', 'Product launch', '/motion', 'video', V + 'skillcat.mp4'],
+            ['Robinhood', 'Feature concept', '/motion', 'video', V + 'robinhood.mp4'],
+            ['Museum of the Moving Image', 'Title sequence', '/motion', 'video', V + 'momi.mp4'],
+            ['Like I Do', 'Music video', '/motion', 'video', V + 'like-i-do.mp4']
+        ] },
+        '/vibes': { items: [
+            ['Apollo Racket Club', 'Club website · 2026', '/apollo', 'img', 'assets/apollo/site-hero.jpg'],
+            ['CourtFit', 'Facility underwriting tool · 2026', '/courtfit', 'img', 'assets/courtfit/poster-courtfit-landing.jpg']
+        ] }
+    };
+    var MAXW = 760, PAD = 20;   // the open panel's padding, on every side
+
+    var all = Array.prototype.slice.call(nav.querySelectorAll('a'));
+    var links = all.filter(function (a) { return DATA[a.getAttribute('href')]; });
+    if (!links.length) return;
+
+    var panel = document.createElement('div');
+    panel.className = 'nav-preview';
+    panel.setAttribute('aria-hidden', 'true');
+    panel.inert = true;
+    panel.innerHTML = '<div class="np-stage"></div>';
+    header.appendChild(panel);
+    var stage = panel.firstChild;
+    var views = {}, order = links.map(function (a) { return a.getAttribute('href'); });
+
+    function media(it) {
+        if (it[3] === 'img') return '<img src="' + it[4] + '" alt="" loading="lazy" decoding="async">';
+        if (it[3] === 'phone') return '<span class="np-phone"><video muted loop playsinline preload="none" poster="' + it[5] + '" data-src="' + it[4] + '"></video></span>';
+        return '<video muted loop playsinline preload="none" data-src="' + it[4] + '"></video>';
+    }
+
+    function build(key) {
+        var d = DATA[key], v = document.createElement('div');
+        v.className = 'np-view';
+        v.innerHTML =
+            '<div class="np-body">' +
+                '<ul class="np-list">' + d.items.map(function (it, i) {
+                    return '<li><a class="np-item' + (i ? '' : ' is-on') + '" href="' + it[2] + '" tabindex="-1" data-i="' + i + '"><b>' + it[0] + '</b><span>' + it[1] + '</span></a></li>';
+                }).join('') + '</ul>' +
+                '<div class="np-media">' + d.items.map(function (it, i) {
+                    return '<div class="np-m' + (i ? '' : ' is-on') + (it[3] === 'phone' ? ' is-night' : '') + '">' + media(it) + '</div>';
+                }).join('') + '</div>' +
+            '</div>';
+        stage.appendChild(v);
+        Array.prototype.forEach.call(v.querySelectorAll('.np-item'), function (a) {
+            a.addEventListener('mouseenter', function () { pick(v, +a.getAttribute('data-i')); });
+        });
+        views[key] = v;
+        return v;
+    }
+
+    function pick(v, i) {
+        v.querySelectorAll('.np-item').forEach(function (a, j) { a.classList.toggle('is-on', j === i); });
+        v.querySelectorAll('.np-m').forEach(function (m, j) { m.classList.toggle('is-on', j === i); });
+        playIn(v);
+    }
+
+    // Only the clip being shown plays, muted; the rest stop
+    function playIn(v) {
+        var on = v && v.querySelector('.np-m.is-on video');
+        Array.prototype.forEach.call(panel.querySelectorAll('video'), function (vid) {
+            if (vid !== on) { vid.pause(); return; }
+            if (!vid.getAttribute('src')) vid.src = vid.getAttribute('data-src');
+            var pr = vid.play();
+            if (pr && pr.catch) pr.catch(function () {});
+        });
+    }
+
+    function pauseAll() {
+        Array.prototype.forEach.call(panel.querySelectorAll('video'), function (vid) { vid.pause(); });
+    }
+
+    // Where the pill is, and how wide the panel can grow without reaching the
+    // logo or the buttons either side
+    var g = null;
+    function measure() {
+        var h = header.getBoundingClientRect(), n = nav.getBoundingClientRect();
+        var c = n.left + n.width / 2;
+        var logo = header.querySelector('.site-logo'), act = header.querySelector('.site-actions');
+        var logoR = 0;
+        if (logo) Array.prototype.forEach.call(logo.children, function (k) { logoR = Math.max(logoR, k.getBoundingClientRect().right); });
+        var room = Math.min(logo ? c - logoR : 1e4,
+                            act ? act.getBoundingClientRect().left - c : 1e4) - 20;
+        var np = parseFloat(getComputedStyle(nav).paddingTop) || 0;
+        g = { up: Math.max(0, PAD - np), l: n.left - h.left, t: n.top - h.top, w: n.width, h: n.height, c: c - h.left,
+              W: Math.round(Math.max(n.width, Math.min(MAXW, room * 2))) };
+        panel.style.setProperty('--np-sw', (g.W - PAD * 2) + 'px');
+    }
+
+    function box(l, t, w, h, r, st) {
+        panel.style.setProperty('--np-st', st + 'px');
+        panel.style.setProperty('--np-l', l + 'px');
+        panel.style.setProperty('--np-t', t + 'px');
+        panel.style.setProperty('--np-w', w + 'px');
+        panel.style.setProperty('--np-h', h + 'px');
+        panel.style.setProperty('--np-r', r + 'px');
+    }
+    // Shut: exactly the pill. Open: PAD round the links and the content alike,
+    // so it also reaches g.up above the pill. The stage's top moves down by as
+    // much as the surface's moves up, so the content holds still.
+    function pill() { box(g.l, g.t, g.w, g.h, g.h / 2, g.h + g.up); }
+    function grow(v) { box(g.c - g.W / 2, g.t - g.up, g.W, g.up + g.h + g.up + v.offsetHeight + PAD, 14 + PAD, g.h + 2 * g.up); }
+
+    var current = null, state = 'closed', tOpen = 0, tClose = 0, tShrink = 0, tHide = 0;
+
+    function show(key) {
+        var v = views[key] || build(key);
+        if (current !== key) {
+            var from = order.indexOf(current), to = order.indexOf(key);
+            Array.prototype.forEach.call(stage.children, function (c) {
+                c.classList.remove('is-on', 'from-left', 'from-right');
+                if (c !== v) {
+                    c.classList.toggle('to-left', from !== -1 && to > from);
+                    c.classList.toggle('to-right', from !== -1 && to < from);
+                }
+            });
+            v.classList.remove('to-left', 'to-right');
+            if (from !== -1) {
+                v.classList.add(to > from ? 'from-right' : 'from-left');
+                v.offsetWidth;
+                v.classList.remove('from-left', 'from-right');
+            }
+            v.classList.add('is-on');
+            current = key;
+        }
+        links.forEach(function (a) { a.classList.toggle('is-previewing', a.getAttribute('href') === key); });
+        playIn(v);
+        grow(v);
+    }
+
+    function open(key) {
+        clearTimeout(tClose); clearTimeout(tShrink); clearTimeout(tHide);
+        if (!wide.matches) return;
+        if (state === 'open') { show(key); return; }
+        clearTimeout(tOpen);
+        tOpen = setTimeout(function () {
+            if (state === 'closed') {
+                // Take over from the pill at its exact size and colour, then grow
+                panel.classList.remove('is-anim');
+                panel.style.setProperty('--np-bg', getComputedStyle(nav).backgroundColor);
+                measure();
+                pill();
+                panel.classList.add('is-shown');
+                header.classList.add('np-open');
+                panel.offsetWidth;
+            }
+            state = 'open';
+            panel.classList.add('is-anim', 'is-open');
+            panel.inert = false;
+            show(key);
+        }, state === 'closed' ? 90 : 0);
+    }
+
+    function close(delay) {
+        clearTimeout(tOpen); clearTimeout(tClose);
+        tClose = setTimeout(function () {
+            if (state !== 'open') return;
+            state = 'closing';
+            panel.inert = true;
+            panel.classList.remove('is-open');
+            links.forEach(function (a) { a.classList.remove('is-previewing'); });
+            pauseAll();
+            // the cards fade first, then the surface folds back into the pill
+            tShrink = setTimeout(function () {
+                pill();
+                tHide = setTimeout(function () {
+                    state = 'closed';
+                    panel.classList.remove('is-shown', 'is-anim');
+                    header.classList.remove('np-open');
+                    Array.prototype.forEach.call(stage.children, function (c) { c.classList.remove('is-on', 'to-left', 'to-right'); });
+                    current = null;
+                }, 360);
+            }, 90);
+        }, delay == null ? 160 : delay);
+    }
+
+    all.forEach(function (a) {
+        if (DATA[a.getAttribute('href')]) {
+            a.addEventListener('mouseenter', function () { open(a.getAttribute('href')); });
+            a.addEventListener('click', function () { clearTimeout(tOpen); });
+        } else {
+            a.addEventListener('mouseenter', function () { close(60); });
+        }
+    });
+    nav.addEventListener('mouseenter', function () { if (state === 'open') clearTimeout(tClose); });
+    nav.addEventListener('mouseleave', function () { close(); });
+    panel.addEventListener('mouseenter', function () { clearTimeout(tClose); });
+    panel.addEventListener('mouseleave', function () { close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(0); });
+    window.addEventListener('scroll', function () { if (state === 'open' && !panel.matches(':hover') && !nav.matches(':hover')) close(0); }, { passive: true });
+    window.addEventListener('resize', function () { if (state !== 'closed') close(0); });
+    if (wide.addEventListener) wide.addEventListener('change', function () { if (!wide.matches) close(0); });
 })();
