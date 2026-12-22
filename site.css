@@ -340,13 +340,14 @@ a:hover > .ext-icon {
 }
 
 /* ---- Footer (site.js builds it) ----------------------------------------------
-   A call to work together and the site's links on top, then the name set huge
-   in the pixel face across the full page width, then the copyright and the
-   time in New York. */
+   A call to work together and the site's links on top, then a 3D keyboard
+   across the bottom of the page whose function keys are the links out and a
+   copy-the-email key (footer-keyboard.js). Without it, those keys show as a
+   plain row. */
 .site-footer {
     margin-top: 160px;
-    padding: 0 0 32px;
     color: var(--muted);
+    overflow-x: clip;
 }
 
 .foot-grid {
@@ -365,40 +366,6 @@ a:hover > .ext-icon {
     letter-spacing: -0.025em;
     text-wrap: balance;
     color: var(--ink);
-}
-
-.foot-ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 28px;
-}
-
-.foot-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 48px;
-    padding: 0 22px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: var(--bg);
-    font-size: var(--text-15);
-    font-weight: 500;
-    transition: opacity 0.15s ease, scale 0.12s ease;
-}
-
-.foot-cta.is-quiet {
-    background: var(--btn);
-    color: var(--ink);
-}
-
-.foot-cta:hover {
-    opacity: 0.86;
-}
-
-.foot-cta:active {
-    scale: 0.97;
 }
 
 .foot-label {
@@ -441,41 +408,119 @@ a:hover > .ext-icon {
     translate: 1px -1px;
 }
 
-/* The name, fitted to the width by site.js; each letter rises out of a clip.
-   The clip has room above (for the hover lift) and below (the g's tail). */
-.foot-mark {
-    margin: 104px 0 0;
-    overflow: hidden;
-    line-height: 1;
-    white-space: nowrap;
-    user-select: none;
+/* The keyboard runs the full width and is cut off by the bottom of the page.
+   footer-keyboard.js sizes it and slides .dev-stage up as the page reaches the
+   bottom. The link keys are real links laid over the keycaps: invisible, but
+   they take keyboard focus (and show its ring). While it loads, its space is
+   held; without it, the links are a row of text. */
+.foot-keys {
+    position: relative;
+    margin-top: 96px;
 }
 
-.fm-inner {
-    display: inline-block;
-    padding: 0.14em 0 0.12em;
-    font-family: var(--font-pixel);
-    font-size: var(--text-96);   /* site.js refits this to the page width */
+.foot-keys.is-loading {
+    height: clamp(180px, 16vw, 300px);
+}
+
+.foot-keys.is-3d {
+    overflow: hidden;
+}
+
+.dev-stage canvas {
+    display: none;
+}
+
+.foot-keys.is-3d .dev-stage {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+}
+
+.foot-keys.is-3d canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+}
+
+.foot-out {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 var(--gutter) 32px;
+}
+
+.foot-keys.is-loading .foot-out {
+    visibility: hidden;
+}
+
+.foot-out .kl {
+    padding: 5px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--text-16);
+    color: var(--body);
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.foot-out .kl:hover {
     color: var(--ink);
 }
 
-.fm-inner span {
-    --k: 0;   /* 0–1, how close the pointer is (site.js) */
-    display: inline-block;
-    translate: 0 130%;
-    transform: translateY(calc(var(--k) * -0.12em));
-    color: color-mix(in srgb, var(--led) calc(var(--k) * 100%), var(--ink));
-    transition: translate 0.5s var(--ease-out), transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s ease;
+.foot-keys.is-3d .foot-out {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
 }
 
-.fm-inner .fm-space {
-    width: 0.4em;
+.foot-keys.is-3d .kl {
+    position: absolute;
+    padding: 0;
+    border-radius: 10px;
+    pointer-events: none;
 }
 
-.foot-mark.is-in .fm-inner span {
-    translate: 0 0;
-    transition: translate 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 35ms),
-                transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s ease;
+.foot-keys.is-3d .kl:focus-visible {
+    outline: 2px solid var(--led);
+    outline-offset: 3px;
+}
+
+/* "Email copied", above the email key; it rises in and sinks back out */
+.foot-toast {
+    position: absolute;
+    z-index: 2;
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: var(--text-13);
+    color: var(--ink);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, calc(-100% + 4px));
+    transition: opacity 0.2s ease, transform 0.3s var(--ease-out);
+}
+
+.foot-toast.is-on {
+    opacity: 1;
+    transform: translate(-50%, calc(-100% - 6px));
+}
+
+.foot-keys.is-3d .foot-toast {
+    color: #ededE8;   /* on the keyboard's dark case in both themes */
+}
+
+.foot-keys.is-3d .kl-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
 }
 
 @media (max-width: 960px) {
@@ -492,7 +537,7 @@ a:hover > .ext-icon {
         grid-column: 1 / -1;
     }
 
-    .foot-mark {
+    .foot-keys {
         margin-top: 80px;
     }
 }
@@ -506,26 +551,16 @@ a:hover > .ext-icon {
         font-size: var(--text-36);
     }
 
-    .foot-cta {
-        flex: 1 1 auto;
-        justify-content: center;
-        padding: 0 16px;
-        white-space: nowrap;
-    }
-
     .foot-col a {
         padding: 10px 0;
     }
 
-    .foot-mark {
+    .foot-keys {
         margin-top: 64px;
     }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    .fm-inner span {
-        translate: none;
-        transform: none;
+    .foot-keys.is-loading {
+        height: 38vw;   /* the phone keyboard's height while it loads */
     }
 }
 

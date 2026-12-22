@@ -840,6 +840,11 @@
     function render() {
         var s = sim;
         var floor = vh - FLOOR_PAD;
+        // When the footer keyboard is on screen he walks along its top edge
+        // (footer-keyboard.js says where that is), and his bubble rises with him
+        var kb = window.footerKeyboardFloor ? window.footerKeyboardFloor() : null;
+        if (kb != null && kb < floor) floor = Math.round(kb);
+        if (last.floor !== floor) { last.floor = floor; root.style.setProperty('--mc-floor', (vh - floor) + 'px'); }
         var list = SPRITE.frames[s.anim] || SPRITE.frames.stand;
         var cell = list[Math.floor(s.ft) % list.length];
         // In the air he holds the stretched-out gallop frame

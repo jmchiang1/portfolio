@@ -663,28 +663,40 @@
 // ---- Footer ------------------------------------------------------------------
 // One footer for every page, built here so it's the same everywhere (the main
 // pages' static one-line footer is the no-JS fallback; the case studies get
-// it after "More case studies"). A call to work together, the site's pages,
-// the case studies and links out, then the name set huge in the pixel face,
-// fitted to the page width, its letters rising in as it scrolls into view and
-// dropping back out when it leaves.
+// it after "More case studies"). A call to work together, the site's pages and
+// the case studies, then a 3D keyboard across the bottom of the page whose
+// function keys are the links out, and one that copies the email address
+// (footer-keyboard.js, loaded as the footer comes near). Without WebGL, or if
+// it can't load, those keys show as a plain row instead.
 (function () {
     var here = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
     var PAGES = [['Work', '/'], ['Motion', '/motion'], ['Vibes', '/vibes'], ['About', '/about'], ['Visitors', '/visitors']];
     var CASES = [['Nocta', '/nocta'], ['SkillCat', '/skillcat'], ['ScriptChain Health', '/scriptchain'], ['Robinhood Mirror', '/robinhood'], ['Reveal', '/reveal']];
-    var OUT = [['LinkedIn', 'https://www.linkedin.com/in/jmchiang5/'], ['GitHub', 'https://github.com/jmchiang1'], ['Resume', 'assets/Jonathan-Chiang-Design-Resume-2026.pdf']];
-    var ARROW = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4.5 9.5l5-5M5 4.5h4.5V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    // The keyboard's link keys: [key id, name, address, opens in a new tab].
+    // The email key copies the address instead of opening a mail app.
+    var EMAIL = 'jonathanchiang01@gmail.com';
+    var KEYS = [
+        ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/jmchiang5/', true],
+        ['github', 'GitHub', 'https://github.com/jmchiang1', true],
+        ['instagram', 'Instagram', 'https://www.instagram.com/designwithjonamon/', true],
+        ['tiktok', 'TikTok', 'https://www.tiktok.com/@designwithjon', true],
+        ['email', 'Copy email address', null, false],
+        ['resume', 'Resume', 'assets/Jonathan-Chiang-Design-Resume-2026.pdf', true]
+    ];
+    var script = document.currentScript;
 
-    function list(items, out) {
+    function list(items) {
         return items.map(function (it) {
-            var cur = !out && it[1] === here ? ' aria-current="page"' : '';
-            var ext = out ? ' target="_blank" rel="noopener noreferrer"' : '';
-            return '<li><a href="' + it[1] + '"' + cur + ext + '>' + it[0] + (out ? ARROW + '<span class="sr-only"> (opens in a new tab)</span>' : '') + '</a></li>';
+            var cur = it[1] === here ? ' aria-current="page"' : '';
+            return '<li><a href="' + it[1] + '"' + cur + '>' + it[0] + '</a></li>';
         }).join('');
     }
 
-    var NAME = 'Jonathan Chiang';
-    var letters = NAME.split('').map(function (ch, i) {
-        return ch === ' ' ? '<span class="fm-space"> </span>' : '<span style="--i:' + i + '">' + ch + '</span>';
+    var keys = KEYS.map(function (k) {
+        if (!k[2]) return '<button type="button" class="kl" data-l="' + k[0] + '"><span class="kl-name">' + k[1] + '</span></button>';
+        var ext = k[3] ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return '<a class="kl" data-l="' + k[0] + '" href="' + k[2] + '"' + ext + '><span class="kl-name">' + k[1] + '</span>' +
+            (k[3] ? '<span class="sr-only"> (opens in a new tab)</span>' : '') + '</a>';
     }).join('');
 
     var f = document.createElement('footer');
@@ -694,70 +706,84 @@
             '<div class="foot-grid">' +
                 '<div class="foot-lead">' +
                     '<p class="foot-title">Let’s ship something people keep using.</p>' +
-                    '<div class="foot-ctas">' +
-                        '<a class="foot-cta" href="' + OUT[0][1] + '" target="_blank" rel="noopener noreferrer">Say hello on LinkedIn ' + ARROW + '<span class="sr-only"> (opens in a new tab)</span></a>' +
-                    '</div>' +
                 '</div>' +
                 '<nav class="foot-col" aria-label="Pages"><p class="foot-label">Pages</p><ul>' + list(PAGES) + '</ul></nav>' +
                 '<nav class="foot-col" aria-label="Case studies"><p class="foot-label">Case studies</p><ul>' + list(CASES) + '</ul></nav>' +
             '</div>' +
-            '<p class="foot-mark" aria-hidden="true"><span class="fm-inner">' + letters + '</span></p>' +
+        '</div>' +
+        '<div class="foot-keys">' +
+            '<div class="dev-stage">' +
+                '<canvas aria-hidden="true"></canvas>' +
+                '<nav class="foot-out" aria-label="Elsewhere">' + keys + '</nav>' +
+            '</div>' +
+            '<p class="foot-toast" role="status" aria-live="polite"></p>' +
         '</div>';
 
     var old = document.querySelector('.site-footer');
     if (old) old.parentNode.removeChild(old);
     document.body.appendChild(f);
 
-    // The name runs the full width of the page
-    var mark = f.querySelector('.foot-mark'), inner = f.querySelector('.fm-inner');
-    function fit() {
-        inner.style.fontSize = '100px';
-        var w = inner.getBoundingClientRect().width;
-        if (!w) return;
-        inner.style.fontSize = (100 * mark.clientWidth / w * 0.995).toFixed(2) + 'px';
+    // The email key copies the address, with a short note above the key to say so
+    // (or the address itself, if the clipboard isn't available)
+    var host = f.querySelector('.foot-keys');
+    var toast = f.querySelector('.foot-toast'), toastTimer = 0;
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+        return new Promise(function (resolve, reject) {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            if (ok) resolve(); else reject();
+        });
     }
-    fit();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(mark);
-    else window.addEventListener('resize', fit);
+    function say(btn, text) {
+        var hr = host.getBoundingClientRect(), r = btn.getBoundingClientRect();
+        toast.textContent = text;
+        toast.style.left = (r.left - hr.left + r.width / 2) + 'px';
+        toast.style.top = (r.top - hr.top) + 'px';
+        toast.classList.add('is-on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 1800);
+    }
+    var emailKey = f.querySelector('.kl[data-l="email"]');
+    emailKey.addEventListener('click', function () {
+        copyText(EMAIL).then(function () { say(emailKey, 'Email copied'); }, function () { say(emailKey, EMAIL); });
+    });
 
-    // Hover: the letters nearest the pointer lift a little and light up in the
-    // logo's LED blue, easing back as it moves on or leaves
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        var glyphs = Array.prototype.slice.call(inner.querySelectorAll('span:not(.fm-space)'));
-        var mx = null, raf = 0;
-        var wave = function () {
-            raf = 0;
-            var R = parseFloat(inner.style.fontSize || '96') * 1.1;
-            glyphs.forEach(function (s) {
-                var k = 0;
-                if (mx !== null) {
-                    var r = s.getBoundingClientRect();
-                    k = Math.max(0, 1 - Math.abs(mx - (r.left + r.width / 2)) / R);
-                    k = k * k * (3 - 2 * k);
-                }
-                s.style.setProperty('--k', k.toFixed(3));
+    // The keyboard: only with WebGL and when data isn't being saved, loaded once
+    // the footer is near. Until then its space is held; if anything fails, the
+    // links show as a row.
+    function webgl() {
+        try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
+    }
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (!('IntersectionObserver' in window) || saveData || !webgl() || !script) return;
+    host.classList.add('is-loading');
+    var started = false;
+    function start() {
+        if (started) return;
+        started = true;
+        var url = new URL('footer-keyboard.js', script.src).href;
+        import(url).then(function (m) {
+            return m.fontsReady().then(function () {
+                var links = {};
+                Array.prototype.forEach.call(host.querySelectorAll('.kl'), function (a) { links[a.getAttribute('data-l')] = a; });
+                host.classList.add('is-3d');
+                new m.Device(host, { links: links });
+                host.classList.remove('is-loading');
             });
-        };
-        mark.addEventListener('pointermove', function (e) {
-            if (e.pointerType !== 'mouse') return;
-            mx = e.clientX;
-            if (!raf) raf = requestAnimationFrame(wave);
-        });
-        mark.addEventListener('pointerleave', function () {
-            mx = null;
-            if (!raf) raf = requestAnimationFrame(wave);
+        }).catch(function (e) {
+            if (window.console) console.warn('Footer keyboard unavailable', e);
+            host.classList.remove('is-loading', 'is-3d');
+            host.style.height = '';
         });
     }
-
-    // Letters rise in on the way down, drop back out on the way up
-    if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-        new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) { mark.classList.toggle('is-in', e.isIntersecting); });
-        }, { threshold: 0.35 }).observe(mark);
-    } else {
-        mark.classList.add('is-in');
-    }
+    new IntersectionObserver(function (entries, io) {
+        if (entries[0].isIntersecting) { io.disconnect(); start(); }
+    }, { rootMargin: '0px 0px 900px 0px' }).observe(host);
 })();
 
 // ---- Project shots ------------------------------------------------------------
