@@ -673,10 +673,12 @@
 // One footer for every page, built here so it's the same everywhere (the main
 // pages' static one-line footer is the no-JS fallback; the case studies get
 // it after "More case studies"). A call to work together, the site's pages and
-// the case studies, then a 3D keyboard across the bottom of the page whose
-// function keys are the links out, and one that copies the email address
-// (footer-keyboard.js, loaded as the footer comes near). Without WebGL, or if
-// it can't load, those keys show as a plain row instead.
+// the case studies, then the links out and a copy-the-email button. On the
+// main pages (<body data-foot-keyboard>: Home, About, Motion, Vibes) those are
+// the function keys of a 3D keyboard across the bottom of the page
+// (footer-keyboard.js, loaded as the footer comes near). Everywhere else (the
+// case studies keep the keyboard theme off the work; Visitors and Typing are
+// keyboards already), and without WebGL, they're a plain row.
 (function () {
     var here = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
     var PAGES = [['Work', '/'], ['Motion', '/motion'], ['Vibes', '/vibes'], ['About', '/about'], ['Visitors', '/visitors']];
@@ -762,13 +764,14 @@
         copyText(EMAIL).then(function () { say(emailKey, 'Email copied'); }, function () { say(emailKey, EMAIL); });
     });
 
-    // The keyboard: only with WebGL and when data isn't being saved, loaded once
-    // the footer is near. Until then its space is held; if anything fails, the
-    // links show as a row.
+    // The keyboard: only on the pages that ask for it, with WebGL and when data
+    // isn't being saved, loaded once the footer is near. Until then its space is
+    // held; if anything fails, the links show as a row.
     function webgl() {
         try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
     }
     var saveData = navigator.connection && navigator.connection.saveData;
+    if (!document.body.hasAttribute('data-foot-keyboard')) return;
     if (!('IntersectionObserver' in window) || saveData || !webgl() || !script) return;
     host.classList.add('is-loading');
     var started = false;
