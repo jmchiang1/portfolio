@@ -5931,11 +5931,12 @@ body {
    Buttons and mobile layouts (2026-12-15)
    =========================================================================== */
 
-/* The App Store badge and the button beside it are one size: the badge's own
-   proportions (Apple: unaltered) at 52px tall, and the button cut to match */
+/* The store badges and the button beside them are one height: each badge
+   keeps its own proportions (Apple and Google: unaltered) at 52px tall, and
+   the button is cut to the App Store badge's width */
 .nx-store img {
     height: 3.25rem;
-    width: 9.75rem;
+    width: auto;
 }
 
 .nx-hero-cta .nx-btn,
@@ -5952,6 +5953,23 @@ body {
 .nx-hero-cta,
 .nx-cta-actions {
     align-items: center;
+}
+
+/* Phones: both store badges share a row (48px tall, still over the stores'
+   40px minimum); the hero's Try Nocta button takes the row above */
+@media (max-width: 640px) {
+    .nx-store img {
+        height: 3rem;
+    }
+
+    .nx-hero-cta .nx-btn,
+    .nx-cta-actions .nx-btn {
+        height: 3rem;
+    }
+
+    .nx-hero-cta .nx-btn {
+        width: 100%;
+    }
 }
 
 /* Feature phones sit in the middle of the column once it stacks */

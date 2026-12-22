@@ -161,10 +161,34 @@ html [id] {
         border-radius: 20px;
     }
 
-    /* a shot sizes its screens to the card, so the card needs a set shape */
+    /* Full bleed: the hero runs under the see-through header to the top of
+       the page and out to both edges (site.js measures --hero-pull, how far
+       it sits below the top: the 72px bar plus the page's own padding).
+       Its pictures sit in the part below the header. */
+    .cs-hero-card {
+        --hero-under: 72px;
+        margin-top: calc(-1 * var(--hero-pull, 96px));
+        margin-inline: calc(50% - 50vw);
+        border-radius: 0;
+        padding-top: calc(var(--hero-under) + 20px);
+    }
+
+    /* a shot sizes its screens to its stage, so the stage gets a 4:3 area
+       below the header */
     .cs-hero-card.shot {
         min-height: 0;
-        aspect-ratio: 4 / 3;
+        height: calc(75vw + var(--hero-under));
+        padding: 0;
+    }
+
+    .cs-hero-card.shot .shot-stage {
+        top: var(--hero-under);
+        container-type: size;
+    }
+
+    /* a hero section that clips (Nocta's) still lets the card spill out */
+    main .cs-header {
+        overflow: visible;
     }
 
     .cs-hero-intro {

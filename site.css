@@ -1679,6 +1679,22 @@ html.theme-vt.theme-vt-dark::view-transition-old(root) {
     transition: opacity 0.22s ease;
 }
 
+/* Closing plays the opening backwards: the items lift away bottom-first,
+   then the sheet fades. */
+.menu-sheet.is-closing {
+    pointer-events: none;
+    transition: opacity 0.24s ease 0.16s;
+}
+
+/* The menu is the front page while it's open: Apollo's greeting and chat
+   step out of the way until it has closed again. */
+html.menu-open .mc-bubble,
+html.menu-open .mc-panel {
+    visibility: hidden;
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
 .menu-sheet-inner {
     display: flex;
     flex: 1 0 auto;
@@ -1891,7 +1907,23 @@ html.theme-vt.theme-vt-dark::view-transition-old(root) {
     transition: opacity 0.3s ease calc(var(--i, 0) * 30ms), translate 0.4s var(--ease-out) calc(var(--i, 0) * 30ms), scale 0.12s ease, background-color 0.15s ease;
 }
 
+.menu-sheet.is-closing .menu-page,
+.menu-sheet.is-closing .menu-section,
+.menu-sheet.is-closing .menu-link,
+.menu-sheet.is-closing .menu-theme-row {
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+        opacity 0.18s ease calc((var(--n, 9) - var(--i, 0)) * 16ms),
+        translate 0.24s cubic-bezier(0.4, 0, 1, 1) calc((var(--n, 9) - var(--i, 0)) * 16ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .menu-sheet.is-closing {
+        transition: opacity 0.15s ease;
+    }
+
+    .menu-sheet.is-closing .menu-page, .menu-sheet.is-closing .menu-section, .menu-sheet.is-closing .menu-link, .menu-sheet.is-closing .menu-theme-row,
     .menu-page, .menu-section, .menu-link, .menu-theme-row,
     .menu-sheet.is-open .menu-page, .menu-sheet.is-open .menu-section, .menu-sheet.is-open .menu-link, .menu-sheet.is-open .menu-theme-row {
         translate: none;

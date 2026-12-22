@@ -124,6 +124,11 @@
             if (logo) sheet.style.setProperty('--menu-x', Math.round(logo.getBoundingClientRect().left) + 'px');
             sheet.hidden = false;
             sheet.classList.remove('is-closing');
+            // items leave bottom-first on closing, so they need the count
+            var last = 0;
+            Array.prototype.forEach.call(sheet.querySelectorAll('[style*="--i"]'), function (el) { last = Math.max(last, +el.style.getPropertyValue('--i') || 0); });
+            sheet.style.setProperty('--n', last);
+            root.classList.add('menu-open');
             sheet.offsetWidth;
             sheet.classList.add('is-open');
             root.style.overflow = 'hidden';
@@ -143,7 +148,8 @@
                 sheet.hidden = true;
                 sheet.classList.remove('is-closing');
                 root.style.overflow = '';
-            }, 220);
+                root.classList.remove('menu-open');
+            }, reduce ? 160 : 420);
             if (refocus) btn.focus({ preventScroll: true });
         }
         btn.addEventListener('click', function () { if (openNow) close(true); else open(); });
@@ -276,13 +282,16 @@
     if (reduce || !('IntersectionObserver' in window)) {
         items.forEach(function (el) { el.classList.add('is-in'); });
     } else {
+        // Any part of an item past the 94% line counts (threshold 0): a tall
+        // block that starts near the bottom edge (About's bag) mustn't wait
+        // for a scroll.
         var io = new IntersectionObserver(function (entries) {
             var batch = entries.filter(function (e) { return e.isIntersecting; });
             batch.forEach(function (e, i) {
                 show(e.target, Math.min(i * STEP, MAX));
                 io.unobserve(e.target);
             });
-        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
         items.forEach(function (el) { io.observe(el); });
     }
 
@@ -857,6 +866,27 @@
     });
 })();
 
+// ---- Case-study hero, full bleed on phones -----------------------------------
+// Below 820px the hero card rises under the see-through header to the very top
+// of the page. How far it has to rise depends on the page's own padding, so
+// measure it (cs-nav.css uses --hero-pull).
+(function () {
+    var hero = document.querySelector('.case-study .cs-hero-card');
+    if (!hero) return;
+    var narrow = matchMedia('(max-width: 820px)');
+    function fit() {
+        if (!narrow.matches) { hero.style.removeProperty('--hero-pull'); return; }
+        // layout offsets, so an entrance animation's shift doesn't count
+        var y = 0, el = hero;
+        while (el) { y += el.offsetTop; el = el.offsetParent; }
+        var natural = y - parseFloat(getComputedStyle(hero).marginTop);
+        hero.style.setProperty('--hero-pull', Math.max(0, Math.round(natural)) + 'px');
+    }
+    fit();
+    addEventListener('resize', fit);
+    if (narrow.addEventListener) narrow.addEventListener('change', fit);
+})();
+
 // ---- Nav previews (desktop) ---------------------------------------------------
 // Hovering Work, Motion or Vibes grows the nav pill itself into a panel of that
 // page's projects: names on the left, a picture or clip of the one under the
@@ -876,7 +906,7 @@
     // [name, line under it, href, kind, src, poster]
     var DATA = {
         '/': { items: [
-            ['Nocta', 'CPAP companion app · on the App Store', '/nocta', 'shot', 'nocta'],
+            ['Nocta', 'CPAP companion app · iOS and Android', '/nocta', 'shot', 'nocta'],
             ['SkillCat', 'Training app for the trades', '/skillcat', 'shot', 'skillcat'],
             ['ScriptChain Health', 'Agentic care platform', '/scriptchain', 'shot', 'scriptchain'],
             ['Robinhood Mirror', 'Feature concept · investing', '/robinhood', 'shot', 'robinhood'],

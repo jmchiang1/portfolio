@@ -349,6 +349,10 @@ div.work-card {
     margin-top: -2px;
 }
 
+.play-icon {
+    flex: none;
+}
+
 /* The picture keeps the art's own 956:599 shape, and stretches taller only if
    the details ever need more room than it does */
 .work-media {

@@ -10,7 +10,7 @@
     var JOURNEY = [
         { id: 'nocta', title: 'Founder & Design Engineer', guild: 'Nocta', years: '2026 to present', soft: '#9fb4ec', logo: 'assets/nocta/brand/pillow-mark.svg',
           href: '/nocta', hrefLabel: 'Read the Nocta case study',
-          points: ['Researched, designed and built Nocta solo: an AI CPAP companion that turns a night of machine data into one plain-language story and a single next step, live on the App Store for iPhone and iPad',
+          points: ['Researched, designed and built Nocta solo: an AI CPAP companion that turns a night of machine data into one plain-language story and a single next step, live on the App Store and Google Play',
                    'Built the full stack in React, Vite and Supabase, shipped to iOS with Capacitor, with Chart.js visualizations and PostHog analytics',
                    'Designed a predictable insight engine: 21 readable rules compare each night to the user’s own 30-night baseline and morning check-in, and quiet themselves when users mark them wrong',
                    'Grew the beta to 193 active users and 5,000+ uploaded nights, and encrypted every place health data is stored within five days of tester feedback'] },
