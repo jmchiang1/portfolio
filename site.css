@@ -168,10 +168,15 @@ video {
 /* The mark: pixel "jC", the j's dot the blue LED and the C as tall as the
    j. 14 × 12 pixels drawn at 3px each, so it stays crisp */
 
-/* The mark's letters fill its lower three quarters (the LED dot sits above),
-   so the name is centred on the letters, not on the whole mark */
+/* The header shows only the mark; the name stays as the home link's
+   accessible name (it's on the page in the home hero and the title) */
 .logo-name {
-    translate: 0 5px;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 .logo-glyph { fill: var(--ink); }
 .logo-led { fill: var(--led); }
@@ -613,7 +618,7 @@ a:hover > .ext-icon {
 }
 
 /* Home cards: what became of the project (Shipped, Handed off,
-   Personal), tucked into the top-right corner */
+   Personal) and when, tucked into the top-right corner */
 .shot-tag {
     position: absolute;
     --tag-h: clamp(24px, 7.2cqh, 34px);
@@ -632,6 +637,12 @@ a:hover > .ext-icon {
     line-height: 1;
     white-space: nowrap;
     pointer-events: none;
+}
+
+.shot-year {
+    margin-left: 0.3em;
+    color: rgba(255, 255, 255, 0.62);
+    font-variant-numeric: tabular-nums;
 }
 
 @container (max-width: 440px) {
@@ -1385,12 +1396,6 @@ html.theme-vt.theme-vt-dark::view-transition-old(root) {
 @media (max-width: 640px) {
     :root {
         --gutter: 20px;
-    }
-
-    /* the name stays beside the mark on the main pages; a case study's bar
-       needs the room for its Summary switch */
-    .site-header-bar .site-logo .logo-name {
-        display: none;
     }
 
     .pill-btn {

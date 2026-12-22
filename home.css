@@ -20,6 +20,11 @@
     color: var(--muted);
 }
 
+.hero-name {
+    font-weight: 600;
+    color: var(--ink);
+}
+
 .hero-tagline {
     margin: 0;
     max-width: 14em;

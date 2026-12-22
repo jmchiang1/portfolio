@@ -850,9 +850,10 @@
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-shot]'), function (el) {
         var key = el.getAttribute('data-shot');
-        var tag = el.getAttribute('data-tag');
+        var tag = el.getAttribute('data-tag'), year = el.getAttribute('data-year');
         el.classList.add('shot', 'shot--' + key);
-        el.innerHTML = html(key, 'live') + (tag ? '<span class="shot-tag">' + tag + '</span>' : '');
+        el.innerHTML = html(key, 'live') + (tag ? '<span class="shot-tag">' + tag +
+            (year ? ' <span class="shot-year"><span aria-hidden="true">· </span>' + year + '</span>' : '') + '</span>' : '');
     });
 })();
 
