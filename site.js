@@ -784,12 +784,14 @@
                 var links = {};
                 Array.prototype.forEach.call(host.querySelectorAll('.kl'), function (a) { links[a.getAttribute('data-l')] = a; });
                 host.classList.add('is-3d');
-                new m.Device(host, { links: links });
+                return new m.Device(host, { links: links }).ready;
+            }).then(function () {
                 host.classList.remove('is-loading');
+                host.classList.add('is-ready');
             });
         }).catch(function (e) {
             if (window.console) console.warn('Footer keyboard unavailable', e);
-            host.classList.remove('is-loading', 'is-3d');
+            host.classList.remove('is-loading', 'is-3d', 'is-ready');
             host.style.height = '';
         });
     }

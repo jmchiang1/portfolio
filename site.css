@@ -446,6 +446,35 @@ a:hover > .ext-icon {
     width: 100%;
     height: 100%;
     touch-action: pan-y;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out);
+}
+
+/* It fades in once it's built (footer-keyboard.js builds it over a few frames) */
+.foot-keys.is-ready canvas {
+    opacity: 1;
+}
+
+/* Where scroll-driven animations exist, the keyboard rises into place as the
+   page reaches the bottom, on the compositor and in step with the scroll (the
+   same curve footer-keyboard.js uses as its fallback) */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .foot-keys.is-3d {
+            view-timeline: --foot-keys block;
+        }
+
+        .foot-keys.is-3d .dev-stage {
+            animation: foot-keys-rise cubic-bezier(0.33, 1, 0.68, 1) both;
+            animation-timeline: --foot-keys;
+            animation-range: entry 0% entry 100%;
+        }
+    }
+}
+
+@keyframes foot-keys-rise {
+    from { transform: translate3d(0, 100%, 0); }
+    to { transform: translate3d(0, 0, 0); }
 }
 
 .foot-out {

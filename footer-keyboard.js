@@ -13,6 +13,7 @@ import { ICONS } from './footer-keyboard-icons.js';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
 const LED = '#1180f9';
+const scrollDriven = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'));
 
 // Where each link key goes, for the hover tooltip
 const INFO = {
@@ -333,34 +334,49 @@ export class Device {
     constructor(host, opts) {
         this.host = host; this.opts = opts; this.links = opts.links || {};
         this.stage = host.querySelector('.dev-stage'); this.canvas = host.querySelector('canvas');
+        this.knobA = 0; this.knobV = 0; this.knobT = 0; this.detent = 0;
+        this.inView = false; this.running = false; this.idle = 0; this.hover = null; this.live = false;
+        this.edgeY = 0;
+        this.ready = this.init();
+    }
+
+    // Built in steps, a frame apart, with the shaders compiled in the background
+    // where the browser can, so the page keeps scrolling smoothly while the
+    // keyboard gets ready; site.js shows it once `ready` resolves.
+    async init() {
+        const frame = () => new Promise(res => requestAnimationFrame(() => setTimeout(res, 0)));
         const r = this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, alpha: true });
         r.setPixelRatio(Math.min(devicePixelRatio, 2));
         r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NeutralToneMapping;
         r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+        await frame();
         const s = this.scene = new THREE.Scene();
-        s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+        const pmrem = new THREE.PMREMGenerator(r);
+        s.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        pmrem.dispose();
         s.environmentIntensity = 0.7;
+        await frame();
         this.sun = new THREE.DirectionalLight(0xffffff, 1.9);
         this.sun.castShadow = true;
         this.sun.shadow.mapSize.set(2048, 1024); this.sun.shadow.bias = -0.0005; this.sun.shadow.normalBias = 0.02;
         s.add(this.sun, this.sun.target, new THREE.HemisphereLight(0xffffff, 0x6f6b63, 0.5));
         this.camera = new THREE.PerspectiveCamera(14, 1, 0.5, 600);
         this.ray = new THREE.Raycaster(); this.ndc = new THREE.Vector2();
-        this.knobA = 0; this.knobV = 0; this.knobT = 0; this.detent = 0;
-        this.inView = false; this.running = false; this.idle = 0; this.hover = null;
-        this.build(innerWidth < 700 ? 'compact' : 'wide');
+        this.build(this.host.clientWidth < 700 ? 'compact' : 'wide');
+        this.fit();
+        await r.compileAsync(s, this.camera);
+        await frame();
+        this.live = true;
+        this.render();
         this.events();
         // Where the top edge of the case is on screen while the keyboard is in view
-        // (null when it isn't), for Apollo (mascot-chat.js) to walk along
-        this.shift = 0; this.edgeY = 0;
-        window.footerKeyboardFloor = () => {
-            if (!this.inView) return null;
-            return this.host.getBoundingClientRect().top + (reduce.matches ? 0 : this.shift) + this.edgeY;
-        };
-        let lastW = 0;
-        new ResizeObserver(() => { const w = host.clientWidth; if (w === lastW) return; lastW = w; const want = w < 700 ? 'compact' : 'wide'; if (want !== this.kind) this.build(want); this.fit(); }).observe(host);
-        new IntersectionObserver(es => es.forEach(e => { this.inView = e.isIntersecting; if (this.inView) this.wake(); })).observe(host);
-        this.fit();
+        // (null when it isn't), for Apollo (mascot-chat.js) to walk along. The stage's
+        // box includes its slide, whether CSS or parallax() is moving it.
+        window.footerKeyboardFloor = () => this.inView ? this.stage.getBoundingClientRect().top + this.edgeY : null;
+        let lastW = this.host.clientWidth;
+        new ResizeObserver(() => { const w = this.host.clientWidth; if (w === lastW) return; lastW = w; const want = w < 700 ? 'compact' : 'wide'; if (want !== this.kind) { this.build(want); r.compile(s, this.camera); } this.fit(); }).observe(this.host);
+        // The canvas keeps its last frame off screen, so coming back into view needs no redraw
+        new IntersectionObserver(es => es.forEach(e => { this.inView = e.isIntersecting; })).observe(this.host);
     }
 
     build(kind) {
@@ -453,15 +469,16 @@ export class Device {
         return { l, t, w: r - l, h: b - t };
     }
 
-    // The keyboard slides up into its place as the page scrolls to the bottom
+    // The keyboard slides up into its place as the page scrolls to the bottom. Where
+    // the browser has scroll-driven animations, site.css does this on the compositor,
+    // in step with the scroll; this is the fallback.
     parallax() {
-        if (!this.stage) return;
+        if (!this.stage || scrollDriven) return;
         if (reduce.matches) { this.stage.style.transform = ''; return; }
         const r = this.host.getBoundingClientRect();
         const p = Math.min(1, Math.max(0, (innerHeight - r.top) / r.height));
         const e = 1 - (1 - p) ** 3;
-        this.shift = (1 - e) * r.height;
-        this.stage.style.transform = `translate3d(0, ${this.shift.toFixed(1)}px, 0)`;
+        this.stage.style.transform = `translate3d(0, ${((1 - e) * r.height).toFixed(1)}px, 0)`;
     }
 
     showSwitch(k, on) {
@@ -583,7 +600,7 @@ export class Device {
         requestAnimationFrame(tt => this.loop(tt));
     }
 
-    render() { this.renderer.render(this.scene, this.camera); }
+    render() { if (this.live) this.renderer.render(this.scene, this.camera); }
 }
 
 export async function fontsReady() {
