@@ -86,7 +86,10 @@ function layout(rows) {
 }
 
 // ---- Sound -------------------------------------------------------------------------------------
-// The keys are silent; only the knob ticks as it turns through its detents.
+// A soft, muffled click when hovering presses a key (and a fainter one as it
+// comes back up), and the knob ticks as it turns through its detents. Browsers
+// only allow sound after a click or key press on the page, so the first hovers
+// are silent.
 let ac = null;
 function unlock() {
     if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
@@ -94,6 +97,30 @@ function unlock() {
 }
 addEventListener('pointerdown', unlock, { capture: true });
 addEventListener('keydown', unlock, { capture: true });
+let noise = null;
+const lastClick = { up: 0, down: 0 };
+function click(up) {
+    if (!ac || ac.state !== 'running') return;
+    const t = ac.currentTime, k = up ? 'up' : 'down';
+    if (t - lastClick[k] < 0.04) return;   // sweeping across the row doesn't rattle
+    lastClick[k] = t;
+    const len = 0.035;
+    if (!noise) {
+        noise = ac.createBuffer(1, Math.ceil(ac.sampleRate * len), ac.sampleRate);
+        const d = noise.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+    }
+    const src = ac.createBufferSource(); src.buffer = noise;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = up ? 2300 : 1600; bp.Q.value = 0.9;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2800;
+    const g = ac.createGain(); g.gain.setValueAtTime(up ? 0.05 : 0.1, t); g.gain.exponentialRampToValueAtTime(0.0005, t + len);
+    src.connect(bp).connect(lp).connect(g).connect(ac.destination); src.start(t);
+    if (up) return;
+    const o = ac.createOscillator(), og = ac.createGain();   // the soft thock under it
+    o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(80, t + 0.05);
+    og.gain.setValueAtTime(0.07, t); og.gain.exponentialRampToValueAtTime(0.0005, t + 0.06);
+    o.connect(og).connect(ac.destination); o.start(t); o.stop(t + 0.07);
+}
 function tick() {
     if (!ac || ac.state !== 'running') return;
     const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
@@ -507,9 +534,11 @@ export class Device {
         const setHover = h => {
             if (h === this.hover) return;
             const was = this.hover;
-            if (was && was.body) was.pressT = 0;
+            const press = h && h.body && fine.matches && h.mode === 'rest';
+            // straight from one key to the next, only the new key's press is heard
+            if (was && was.body) { if (was.pressT && !was.held && was.mode === 'rest' && !press) click(true); was.pressT = 0; }
             this.hover = h;
-            if (h && h.body && fine.matches && h.mode === 'rest') h.pressT = 1;   // hovering presses the key
+            if (press) { h.pressT = 1; if (!h.held) click(false); }   // hovering presses the key
             this.label(h);
             c.style.cursor = h ? (h === 'knob' ? 'grab' : 'pointer') : '';
             this.wake();

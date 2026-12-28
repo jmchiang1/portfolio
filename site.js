@@ -673,7 +673,8 @@
 // One footer for every page, built here so it's the same everywhere (the main
 // pages' static one-line footer is the no-JS fallback; the case studies get
 // it after "More case studies"). A call to work together, the site's pages and
-// the case studies, then the links out and a copy-the-email button. On the
+// the case studies, a year of GitHub activity, then the links out and a
+// copy-the-email button. On the
 // main pages (<body data-foot-keyboard>: Home, About, Motion, Vibes) those are
 // the function keys of a 3D keyboard across the bottom of the page
 // (footer-keyboard.js, loaded as the footer comes near). Everywhere else (the
@@ -695,6 +696,7 @@
         ['resume', 'Resume', 'assets/Jonathan-Chiang-Design-Resume-2026.pdf', true]
     ];
     var script = document.currentScript;
+    var GH_ICON = '<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 
     function list(items) {
         return items.map(function (it) {
@@ -721,6 +723,16 @@
                 '<nav class="foot-col" aria-label="Pages"><p class="foot-label">Pages</p><ul>' + list(PAGES) + '</ul></nav>' +
                 '<nav class="foot-col" aria-label="Case studies"><p class="foot-label">Case studies</p><ul>' + list(CASES) + '</ul></nav>' +
             '</div>' +
+            '<section class="foot-gh" aria-label="GitHub activity" hidden>' +
+                '<div class="foot-gh-head">' +
+                    '<a class="foot-gh-link" href="https://github.com/jmchiang1" target="_blank" rel="noopener noreferrer">' + GH_ICON +
+                        '<span><span class="foot-gh-total"></span> contributions on GitHub in the last year</span>' +
+                        '<span class="sr-only"> (opens in a new tab)</span></a>' +
+                    '<div class="foot-gh-legend" aria-hidden="true"><span>Less</span><i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span>More</span></div>' +
+                '</div>' +
+                '<div class="foot-gh-months" aria-hidden="true"></div>' +
+                '<div class="foot-gh-grid" aria-hidden="true"></div>' +
+            '</section>' +
         '</div>' +
         '<div class="foot-keys">' +
             '<div class="dev-stage">' +
@@ -763,6 +775,60 @@
     emailKey.addEventListener('click', function () {
         copyText(EMAIL).then(function () { say(emailKey, 'Email copied'); }, function () { say(emailKey, EMAIL); });
     });
+
+    // GitHub activity: the last year of contributions as a band of squares, one
+    // a day, Sunday-first weeks in columns. The counts come from
+    // assets/github-contributions.json, which a daily workflow keeps current
+    // (tools/github-contributions.mjs); loaded as the footer comes near. Phones
+    // show the last six months, tablets nine. If it can't load, it stays hidden.
+    (function () {
+        var gh = f.querySelector('.foot-gh');
+        if (!script || !('IntersectionObserver' in window) || !window.fetch) return;
+        var grid = gh.querySelector('.foot-gh-grid'), months = gh.querySelector('.foot-gh-months');
+        var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        var phone = matchMedia('(max-width: 640px)'), tablet = matchMedia('(max-width: 900px)');
+        var data = null;
+        function level(c) { return c === 0 ? 0 : c <= 2 ? 1 : c <= 5 ? 2 : c <= 10 ? 3 : 4; }
+        function day(i) { return new Date(Date.parse(data.start + 'T00:00:00Z') + i * 864e5); }
+        function draw() {
+            var n = data.counts.length, weeks = Math.ceil(n / 7);
+            var show = Math.min(weeks, phone.matches ? 26 : tablet.matches ? 39 : 53), first = weeks - show;
+            var cells = '', labels = [], prev = -1;
+            for (var w = first; w < weeks; w++) {
+                for (var d = 0; d < 7; d++) {
+                    var i = w * 7 + d;
+                    if (i >= n) { cells += '<span class="is-future"></span>'; continue; }
+                    var c = data.counts[i], when = day(i);
+                    cells += '<span data-l="' + level(c) + '" title="' + (c === 0 ? 'No' : c) + ' contribution' + (c === 1 ? '' : 's') + ' on ' +
+                        MONTHS[when.getUTCMonth()] + ' ' + when.getUTCDate() + '"></span>';
+                }
+                var m = day(w * 7).getUTCMonth(), col = w - first + 1;
+                if (m !== prev && w > first) {
+                    if (labels.length && col - labels[labels.length - 1].col < 3) labels.pop();
+                    if (col <= show - 2) labels.push({ col: col, name: MONTHS[m] });
+                }
+                prev = m;
+            }
+            gh.style.setProperty('--weeks', show);
+            grid.innerHTML = cells;
+            months.innerHTML = labels.map(function (l) { return '<span style="grid-column: ' + l.col + ' / span 3">' + l.name + '</span>'; }).join('');
+        }
+        new IntersectionObserver(function (entries, io) {
+            if (!entries[0].isIntersecting) return;
+            io.disconnect();
+            fetch(new URL('assets/github-contributions.json', script.src).href).then(function (r) {
+                if (!r.ok) throw new Error(r.status);
+                return r.json();
+            }).then(function (d) {
+                if (!d || !d.counts || !d.counts.length) return;
+                data = d;
+                gh.querySelector('.foot-gh-total').textContent = d.total.toLocaleString('en-US');
+                draw();
+                gh.hidden = false;
+                [phone, tablet].forEach(function (q) { q.addEventListener('change', draw); });
+            }).catch(function () { /* stays hidden */ });
+        }, { rootMargin: '0px 0px 900px 0px' }).observe(f);
+    })();
 
     // The keyboard: only on the pages that ask for it, with WebGL and when data
     // isn't being saved, loaded once the footer is near. Until then its space is

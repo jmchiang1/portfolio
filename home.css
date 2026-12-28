@@ -171,6 +171,13 @@ html.js .hero-tagline[data-words]:not(.is-split) {
     gap: 24px;
 }
 
+/* On wide screens the cards reach past the page's column (the header and hero
+   keep it), up to 1440px, centred; below that they match it */
+.work-list {
+    --work-w: min(1440px, 100vw - 2 * var(--gutter));
+    margin-inline: calc((100% - var(--work-w)) / 2);
+}
+
 /* The picture fills the card's full inner height, so it sits the same 24px
    from the top, right and bottom edges */
 .work-card {
