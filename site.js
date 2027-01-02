@@ -887,9 +887,9 @@
             screen('assets/skillcat/B2B/hero.mp4', 'assets/skillcat/B2B/poster-hero.jpg', 66, '1920 / 1308', 'SkillCat admin dashboard, touring home, people, notifications and library'),
             phone('assets/skillcat/Complete-Task.mp4', 'assets/skillcat/poster-complete-task.jpg', 68, 'SkillCat learner app, completing a lesson')
         ] },
-        scriptchain: { logo: 'assets/scriptchain/scriptchain-logo.png', combo: true, d: [
-            screen('assets/scriptchain/scriptchain-website.mp4', 'assets/scriptchain/poster-scriptchain-website.jpg', 66, '1600 / 1094', 'ScriptChain Health marketing site'),
-            phone('assets/scriptchain/mobile-walkthrough.mp4', 'assets/scriptchain/poster-mobile.jpg', 68, 'ScriptChain patient app, today’s plan')
+        scriptchain: { logo: 'assets/scriptchain/v2/logo.svg', combo: true, d: [
+            screen('assets/scriptchain/v2/marketing-dots.mp4', 'assets/scriptchain/v2/poster-marketing-dots.jpg', 66, '16 / 9', 'ScriptChain Health marketing site, 218 dots regrouping by who needs care'),
+            phone('assets/scriptchain/v2/patient-lunch.mp4', 'assets/scriptchain/v2/poster-patient-lunch.jpg', 68, 'ScriptChain patient app, logging lunch')
         ] },
         robinhood: { logo: 'assets/robinhood/mirror-icon.png', d: [
             phone(null, 'assets/robinhood/screen-discover3.jpg', 84, 'An investor’s public profile with their asset allocation'),

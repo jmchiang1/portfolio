@@ -27,7 +27,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Geist:wght@400;500;600&family=Barlow:wght@500;600&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
 
     <link rel="preload" href="assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -61,6 +61,7 @@
 
                 <nav class="site-nav cs-nav-links" aria-label="Sections">
                     <a href="#overview" class="nav-link">Overview</a>
+                    <a href="#iterations" class="nav-link">Process</a>
                     <a href="#patient" class="nav-link">Patient</a>
                     <a href="#clinician" class="nav-link">Clinician</a>
                     <a href="#marketing" class="nav-link">Marketing</a>
@@ -90,9 +91,9 @@
             <div class="cs-hero-card shot shot--scriptchain">
                     <div class="shot-stage">
                         <div class="shot-trio">
-                            <div class="shot-phone" style="--h:70"><video src="assets/scriptchain/mobile-walkthrough.mp4" poster="assets/scriptchain/poster-mobile.jpg" aria-label="ScriptChain patient app, today's plan" autoplay muted loop playsinline preload="metadata"></video></div>
-                            <div class="shot-screen" style="--w:58;--ar:1600 / 1086"><video src="assets/scriptchain/standalone-walkthrough.mp4" poster="assets/scriptchain/poster-standalone.jpg" aria-label="ScriptChain clinician console, cohort overview" autoplay muted loop playsinline preload="metadata"></video></div>
-                            <div class="shot-phone" style="--h:70"><video src="assets/scriptchain/ai-coach.mp4" poster="assets/scriptchain/poster-ai-coach.jpg" aria-label="ScriptChain AI coach answering a patient" autoplay muted loop playsinline preload="metadata"></video></div>
+                            <div class="shot-phone" style="--h:70"><video src="assets/scriptchain/v2/patient-lunch.mp4" poster="assets/scriptchain/v2/poster-patient-lunch.jpg" aria-label="ScriptChain patient app: opening lunch, logging how much was eaten, and the plate filling to halfway" autoplay muted loop playsinline preload="metadata"></video></div>
+                            <div class="shot-screen" style="--w:58;--ar:1440 / 986"><video src="assets/scriptchain/v2/clinician-panel.mp4" poster="assets/scriptchain/v2/poster-clinician-panel.jpg" aria-label="ScriptChain clinician dashboard: filtering a panel of 218 sample patients down to the critical ones" autoplay muted loop playsinline preload="metadata"></video></div>
+                            <div class="shot-phone" style="--h:70"><video src="assets/scriptchain/v2/patient-walk.mp4" poster="assets/scriptchain/v2/poster-patient-walk.jpg" aria-label="ScriptChain patient app: an easy walk, from the knee check to the finish" autoplay muted loop playsinline preload="metadata"></video></div>
                         </div>
                     </div>
                 </div>
@@ -113,13 +114,28 @@
                             </div>
                             <div class="sk-meta-item">
                                 <p class="sk-meta-label">Surfaces</p>
-                                <p class="sk-meta-value">iOS &amp; Android mobile<br>Desktop web · Inside Epic</p>
+                                <p class="sk-meta-value">Patient mobile app<br>Clinician dashboard<br>Marketing site</p>
                             </div>
                             <div class="sk-meta-item">
                                 <p class="sk-meta-label">Sector</p>
                                 <p class="sk-meta-value">Preventive care<br>Agentic AI</p>
                             </div>
                         </div>
+        </section>
+
+
+        <!-- ============================================================
+             By the numbers: how much was designed (same cards as Nocta and SkillCat)
+             ============================================================ -->
+        <section id="numbers" class="cs-section" aria-label="By the numbers">
+            <div class="cs-impact">
+                <p class="cs-label">By the numbers</p>
+                <div class="cs-impact-grid">
+                    <div class="cs-impact-card" data-chart="screens" data-count="23"><b>23</b><span>Patient app screens</span></div>
+                    <div class="cs-impact-card" data-chart="steps" data-count="7"><b>7</b><span>Dashboard rounds</span></div>
+                    <div class="cs-impact-card" data-chart="dots" data-count="13"><b>13</b><span>Marketing site directions</span></div>
+                </div>
+            </div>
         </section>
 
 
@@ -136,15 +152,15 @@
                 </div>
                 <div class="cs-tldr-row">
                     <p class="cs-tldr-k">My role</p>
-                    <p class="cs-tldr-v">Technical Product Designer. I owned all four surfaces, the design system and the agentic plan-review flow, from May to September 2025.</p>
+                    <p class="cs-tldr-v">Technical Product Designer. I owned all three surfaces, the design system and the agentic plan-review flow, from May to September 2025.</p>
                 </div>
                 <div class="cs-tldr-row">
                     <p class="cs-tldr-k">Key decisions</p>
-                    <p class="cs-tldr-v">One loop on every surface: the agent drafts, the physician signs, the patient lives it, and adherence flows back. Each plan opens as one focused review. The same review ships standalone and inside Epic.</p>
+                    <p class="cs-tldr-v">One loop on every surface: the agent drafts, the physician signs, the patient lives it, and adherence flows back. Each plan opens as one focused review. Each surface is built for the person using it, and one brand ties them together.</p>
                 </div>
                 <div class="cs-tldr-row">
                     <p class="cs-tldr-k">Outcome</p>
-                    <p class="cs-tldr-v">Four surfaces designed end to end: a patient app for iOS and Android, a web clinician console, the same plan review as a SMART-on-FHIR app inside Epic, and the marketing site.</p>
+                    <p class="cs-tldr-v">Three surfaces designed end to end: a patient app for iOS and Android, a clinician dashboard whose plan review also opens inside the EHR, and a marketing site for health systems.</p>
                 </div>
             </div>
             <!-- Where the overview ends and the work begins -->
@@ -153,130 +169,307 @@
 
 
         <!-- ============================================================
-             01 — The Patient App
+             The problem, and the loop that answers it
              ============================================================ -->
-        <section id="patient" class="cs-section">
+        <section id="problem" class="cs-section">
             <div class="sk-section-head">
-                <p class="cs-label"><span class="sk-idx" data-num></span> · The Patient App</p>
-                <h2 class="sk-section-title">The signed plan becomes a daily routine, and every action feeds the next recommendation.</h2>
-                <p class="sk-section-lead">A plan only works if the patient sticks to it, and prevention usually dies between visits: a generic PDF, no feedback, nothing that fits into a real day. On iOS and Android, I turned the plan into today’s meals and movement, adherence rings, an always-on AI coach and vitals synced from connected devices, plus one-tap Instacart ordering of the week’s ingredients. Every action logs back into the loop, so the next recommendation gets sharper the more the patient uses it.</p>
+                <p class="cs-label"><span class="sk-idx" data-num></span> · The Problem</p>
+                <h2 class="sk-section-title">A visit ends, and so does the care. I designed a loop that keeps going.</h2>
+                <p class="sk-section-lead">Lifestyle advice usually leaves the clinic as a generic PDF, with no feedback and nothing that fits a real day. ScriptChain turns it into a loop between the chart, the physician and the patient, so every day at home shapes the next plan.</p>
             </div>
 
-            <div class="sk-feature-switch">
-                <div class="sk-feature-list" role="tablist" aria-label="Patient app moments">
-                    <button class="sk-feature-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="pa-panel-1" id="pa-tab-1" data-flow="1">
-                        <span class="sk-feature-btn-title">Ask Sage, our smart coach</span>
-                        <span class="sk-feature-btn-desc">An always-on coach that answers in context — what to eat, when to move — and nudges the next best action.</span>
-                    </button>
-                    <button class="sk-feature-btn" type="button" role="tab" aria-selected="false" aria-controls="pa-panel-2" id="pa-tab-2" data-flow="2">
-                        <span class="sk-feature-btn-title">Complete a meal</span>
-                        <span class="sk-feature-btn-desc">Check off today's meals to close the adherence ring; one tap reorders the week's ingredients through Instacart.</span>
-                    </button>
-                    <button class="sk-feature-btn" type="button" role="tab" aria-selected="false" aria-controls="pa-panel-3" id="pa-tab-3" data-flow="3">
-                        <span class="sk-feature-btn-title">Log vitals</span>
-                        <span class="sk-feature-btn-desc">Vitals sync from connected devices — or log them by hand — so the next recommendation reflects real numbers.</span>
-                    </button>
-                </div>
-
-                <div class="sk-feature-stage">
-                    <div class="sk-feature-panel is-active" id="pa-panel-1" role="tabpanel" aria-labelledby="pa-tab-1" data-flow="1">
-                        <figure class="sk-video sk-video--mobile">
-                            <div class="sk-video-frame">
-                                <video class="sk-video-el" controls playsinline preload="none" poster="assets/scriptchain/poster-ai-coach.jpg">
-                                    <source src="assets/scriptchain/ai-coach.mp4" type="video/mp4">
-                                </video>
-                                <div class="sk-video-ph" aria-hidden="true">
-                                    <span class="sk-video-ph-tag">▶ Walkthrough</span>
-                                    <span class="sk-video-ph-name">AI coach</span>
-                                    <span class="sk-video-ph-path">assets/scriptchain/ai-coach.mp4</span>
-                                </div>
-                            </div>
-                        </figure>
-                    </div>
-
-                    <div class="sk-feature-panel" id="pa-panel-2" role="tabpanel" aria-labelledby="pa-tab-2" data-flow="2">
-                        <figure class="sk-video sk-video--mobile">
-                            <div class="sk-video-frame">
-                                <video class="sk-video-el" controls playsinline preload="none" poster="assets/scriptchain/poster-complete-meal.jpg">
-                                    <source src="assets/scriptchain/complete-meal.mp4" type="video/mp4">
-                                </video>
-                                <div class="sk-video-ph" aria-hidden="true">
-                                    <span class="sk-video-ph-tag">▶ Walkthrough</span>
-                                    <span class="sk-video-ph-name">Complete a meal</span>
-                                    <span class="sk-video-ph-path">assets/scriptchain/complete-meal.mp4</span>
-                                </div>
-                            </div>
-                        </figure>
-                    </div>
-
-                    <div class="sk-feature-panel" id="pa-panel-3" role="tabpanel" aria-labelledby="pa-tab-3" data-flow="3">
-                        <figure class="sk-video sk-video--mobile">
-                            <div class="sk-video-frame">
-                                <video class="sk-video-el" controls playsinline preload="none" poster="assets/scriptchain/poster-log-vitals.jpg">
-                                    <source src="assets/scriptchain/log-vitals.mp4" type="video/mp4">
-                                </video>
-                                <div class="sk-video-ph" aria-hidden="true">
-                                    <span class="sk-video-ph-tag">▶ Walkthrough</span>
-                                    <span class="sk-video-ph-name">Log vitals</span>
-                                    <span class="sk-video-ph-path">assets/scriptchain/log-vitals.mp4</span>
-                                </div>
-                            </div>
-                        </figure>
-                    </div>
-                </div>
-            </div>
+            <ol class="sc-loop">
+                <li class="sc-loop-step">
+                    <img src="assets/scriptchain/v2/loop-1.jpg" alt="A chart of sample patients by blood pressure and A1c" loading="lazy">
+                    <p class="sc-loop-num">01</p>
+                    <h3 class="sc-loop-title">Read</h3>
+                    <p class="sc-loop-desc">The agent reads labs, vitals, medicines and home readings from the clinic’s EHR.</p>
+                </li>
+                <li class="sc-loop-step">
+                    <img src="assets/scriptchain/v2/loop-2.jpg" alt="A first draft of a plan, each change with its reason" loading="lazy">
+                    <p class="sc-loop-num">02</p>
+                    <h3 class="sc-loop-title">Draft</h3>
+                    <p class="sc-loop-desc">It drafts food and movement changes. Each one shows its reason and what it was checked against.</p>
+                </li>
+                <li class="sc-loop-step">
+                    <img src="assets/scriptchain/v2/loop-3.jpg" alt="A signed plan, with what the patient will see" loading="lazy">
+                    <p class="sc-loop-num">03</p>
+                    <h3 class="sc-loop-title">Sign</h3>
+                    <p class="sc-loop-desc">The physician asks for changes in plain words, then signs. Nothing reaches the patient before that.</p>
+                </li>
+                <li class="sc-loop-step">
+                    <img src="assets/scriptchain/v2/loop-4.jpg" alt="The patient app, halfway through the day" loading="lazy">
+                    <p class="sc-loop-num">04</p>
+                    <h3 class="sc-loop-title">Live</h3>
+                    <p class="sc-loop-desc">The patient sees the next meal or walk. What they log goes back into the chart.</p>
+                </li>
+            </ol>
         </section>
 
 
         <!-- ============================================================
-             02 — The Clinician Console
+             Design iterations: the directions behind each surface
              ============================================================ -->
-        <section id="clinician" class="cs-section">
+        <section id="iterations" class="cs-section">
             <div class="sk-section-head">
-                <p class="cs-label"><span class="sk-idx" data-num></span> · The Clinician Console</p>
-                <h2 class="sk-section-title">Physicians triage the whole panel and sign each drafted plan in one focused review.</h2>
-                <p class="sk-section-lead">Physicians don’t have the capacity to design and monitor diet and exercise plans for a whole panel; they need to see who’s slipping and act in seconds, without leaving the chart they already work in. I designed a cohort view with risk stratification and agent-flagged patients, plus a sign-off queue where each drafted plan opens as one review: rationale, proposed changes and projected impact, ready to approve or send back with structured edits. Approvals auto-code the billable activity, and the same review ships as a standalone web console and inside Epic.</p>
+                <p class="cs-label"><span class="sk-idx" data-num></span> · Design Iterations</p>
+                <h2 class="sk-section-title">Each surface went through several directions before one held up.</h2>
+                <p class="sk-section-lead">I explored every surface separately, because a patient in a kitchen, a physician with 218 patients and a health system buying software need very different things. Here are the directions that shaped each one.</p>
             </div>
 
             <div class="sk-feature-switch sk-feature-switch--wide">
-                <div class="sk-feature-list" role="tablist" aria-label="Clinician console surfaces">
-                    <button class="sk-feature-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="cl-panel-1" id="cl-tab-1" data-flow="1">
-                        <span class="sk-feature-btn-title">Standalone Console</span>
+                <div class="sk-feature-list" role="tablist" aria-label="Design iterations by surface">
+                    <button class="sk-feature-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="it-panel-1" id="it-tab-1" data-flow="1">
+                        <span class="sk-feature-btn-title">Patient app</span>
                     </button>
-                    <button class="sk-feature-btn" type="button" role="tab" aria-selected="false" aria-controls="cl-panel-2" id="cl-tab-2" data-flow="2">
-                        <span class="sk-feature-btn-title">Embedded in Epic</span>
+                    <button class="sk-feature-btn" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="it-panel-2" id="it-tab-2" data-flow="2">
+                        <span class="sk-feature-btn-title">Clinician dashboard</span>
+                    </button>
+                    <button class="sk-feature-btn" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="it-panel-3" id="it-tab-3" data-flow="3">
+                        <span class="sk-feature-btn-title">Marketing site</span>
                     </button>
                 </div>
+                <div class="sk-feature-stage">
+                    <div class="sk-feature-panel is-active" id="it-panel-1" role="tabpanel" aria-labelledby="it-tab-1" data-flow="1">
+                        <p class="sk-feature-desc">Four ways to show one day of meals and movement.</p>
+                        <div class="sc-explore sc-explore--phone">
+                            <figure class="sc-explore-item">
+                                <img src="assets/scriptchain/v2/explore-patient-1.jpg" alt="Trail: a photo landscape with the day’s meals and walk along a path" loading="lazy">
+                                <figcaption><strong>Trail</strong>The day as a path through a landscape.</figcaption>
+                            </figure>
+                            <figure class="sc-explore-item">
+                                <img src="assets/scriptchain/v2/explore-patient-2.jpg" alt="Bloom: a flower whose petals fill in as the day goes on" loading="lazy">
+                                <figcaption><strong>Bloom</strong>A petal for everything you finish.</figcaption>
+                            </figure>
+                            <figure class="sc-explore-item">
+                                <img src="assets/scriptchain/v2/explore-patient-3.jpg" alt="Dial: a clock face counting down to lunch" loading="lazy">
+                                <figcaption><strong>Dial</strong>A countdown to whatever is next.</figcaption>
+                            </figure>
+                            <figure class="sc-explore-item is-chosen">
+                                <img src="assets/scriptchain/v2/explore-patient-4.jpg" alt="Plate: a large photo of lunch on a yellow screen, inside a ring" loading="lazy">
+                                <figcaption><strong>Plate <span class="sc-chosen">Chosen</span></strong>The meal is the interface. The ring around it fills through the day.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <div class="sk-feature-panel" id="it-panel-2" role="tabpanel" aria-labelledby="it-tab-2" data-flow="2">
+                        <p class="sk-feature-desc">From a simple worklist to a dense panel that still reads quickly.</p>
+                        <div class="sc-explore">
+                            <figure class="sc-explore-item">
+                                <img src="assets/scriptchain/v2/explore-clinician-1.jpg" alt="Worklist: a short list of plans to sign" loading="lazy">
+                                <figcaption><strong>Worklist</strong>Clear, but too light for a full clinical day.</figcaption>
+                            </figure>
+                            <figure class="sc-explore-item">
+                                <img src="assets/scriptchain/v2/explore-clinician-2.jpg" alt="Clinical workspace: many small tables and tabs" loading="lazy">
+                                <figcaption><strong>Clinical workspace</strong>All the data, but it looked like the EHR it sits beside.</figcaption>
+                            </figure>
+                            <figure class="sc-explore-item">
+                                <img src="assets/scriptchain/v2/explore-clinician-3.jpg" alt="Patient map: patients plotted by blood pressure and A1c" loading="lazy">
+                                <figcaption><strong>Patient map</strong>Every patient as a dot. Good for exploring, hard to work from.</figcaption>
+                            </figure>
+                            <figure class="sc-explore-item is-chosen">
+                                <img src="assets/scriptchain/v2/explore-clinician-4.jpg" alt="Panel: a patient list with measures above and a small chart beside it" loading="lazy">
+                                <figcaption><strong>Panel <span class="sc-chosen">Chosen</span></strong>The patient list comes first, and the map opens when you ask for it.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <div class="sk-feature-panel" id="it-panel-3" role="tabpanel" aria-labelledby="it-tab-3" data-flow="3">
+                        <p class="sk-feature-desc">Thirteen directions, narrowing toward one calm idea.</p>
+                        <div class="sc-explore">
+                            <figure class="sc-explore-item">
+                                <img src="assets/scriptchain/v2/explore-marketing-1.jpg" alt="Prescribe lunch: a large headline beside a plate of food" loading="lazy">
+                                <figcaption><strong>Prescribe lunch</strong>Bold, but it spoke to patients more than to clinics.</figcaption>
+                            </figure>
+                            <figure class="sc-explore-item">
+                                <img src="assets/scriptchain/v2/explore-marketing-2.jpg" alt="Product up front: a headline above a dense dashboard" loading="lazy">
+                                <figcaption><strong>Product up front</strong>A full dashboard in the first screen was too busy.</figcaption>
+                            </figure>
+                            <figure class="sc-explore-item">
+                                <img src="assets/scriptchain/v2/explore-marketing-3.jpg" alt="One line: a single line chart under a short headline" loading="lazy">
+                                <figcaption><strong>One line</strong>Calm, with a month of readings as the only picture.</figcaption>
+                            </figure>
+                            <figure class="sc-explore-item is-chosen">
+                                <img src="assets/scriptchain/v2/explore-marketing-4.jpg" alt="Every dot a patient: 218 dots grouped by risk" loading="lazy">
+                                <figcaption><strong>Every dot a patient <span class="sc-chosen">Chosen</span></strong>Just as calm, and it leads straight into the clinician’s panel.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+
+        <!-- ============================================================
+             Brand: what the three surfaces share, and how each one differs
+             ============================================================ -->
+        <section id="brand" class="cs-section">
+            <div class="sk-section-head">
+                <p class="cs-label"><span class="sk-idx" data-num></span> · Brand Identity</p>
+                <h2 class="sk-section-title">One brand, tuned to three very different audiences.</h2>
+                <p class="sk-section-lead">The cross, the typeface, the colors and the four-part ring stay the same everywhere. Scale, color and density change with who is looking.</p>
+            </div>
+
+            <div class="sc-brand">
+                <div class="sc-brand-tile sc-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD64A" stroke-width="6" stroke-linecap="round" role="img" aria-label="ScriptChain cross"><path d="M12 4v16M4 12h16"/></svg></div>
+                <div class="sc-brand-tile sc-brand-type"><p class="sc-brand-aa">Food and movement, prescribed</p><p class="sc-brand-font">Barlow<span>Barlow Condensed</span></p></div>
+                <div class="sc-brand-tile sc-brand-ring"><svg viewBox="0 0 120 120" fill="none" stroke-width="9" stroke-linecap="round" role="img" aria-label="Four-part ring, three parts filled"><path d="M65.700 15.300A45 45 0 0 1 104.700 54.300M104.700 65.700A45 45 0 0 1 65.700 104.700M54.300 104.700A45 45 0 0 1 15.300 65.700" stroke="#15201D"/><path d="M15.300 54.300A45 45 0 0 1 54.300 15.300" stroke="#fff"/></svg><p>Breakfast, lunch, a walk and dinner</p></div>
+                <div class="sc-brand-tile sc-brand-color" role="img" aria-label="Palette: Ink #15201D, Teal #0B5C58, Mint #CFE6E0, Yellow #FFD64A">
+                    <span style="background:#15201D"><em>Ink</em><b>#15201D</b></span><span style="background:#0B5C58"><em>Teal</em><b>#0B5C58</b></span><span class="is-light" style="background:#CFE6E0"><em>Mint</em><b>#CFE6E0</b></span><span class="is-light" style="background:#FFD64A"><em>Yellow</em><b>#FFD64A</b></span>
+                </div>
+            </div>
+            <div class="sk-threads">
+                <div class="sk-thread"><p class="sk-thread-num">Patient</p><p class="sk-thread-title">Loud and warm</p><p class="sk-thread-desc">Big words, full color and real food. One thing to do at a time, readable from across a kitchen.</p></div>
+                <div class="sk-thread"><p class="sk-thread-num">Clinician</p><p class="sk-thread-title">Dense and quiet</p><p class="sk-thread-desc">Neutral surfaces and small type. Color appears only where it says something about a patient.</p></div>
+                <div class="sk-thread"><p class="sk-thread-num">Marketing</p><p class="sk-thread-title">Calm and certain</p><p class="sk-thread-desc">One idea per screen, and the same dots a clinician will see later in the product.</p></div>
+            </div>
+        </section>
+
+
+        <!-- ============================================================
+             The patient app
+             ============================================================ -->
+        <section id="patient" class="cs-section sc-showcase">
+            <div class="sk-section-head sc-showcase-head">
+                <p class="cs-label"><span class="sk-idx" data-num></span> · The Patient App</p>
+                <h2 class="sk-section-title">The signed plan becomes a plate that fills through the day.</h2>
+                <p class="sk-section-lead">A plan only works if someone can follow it on an ordinary Tuesday. The app shows the next meal or walk, and nothing else competes with it. Finish one and a quarter of the ring fills in.</p>
+            </div>
+
+            <div class="sc-lineup" tabindex="0" role="group" aria-label="Six patient app screens">
+                <figure class="sc-lineup-phone">
+                    <div class="sc-lineup-frame"><img src="assets/scriptchain/v2/screen-1.jpg" alt="Blood pressure reading in progress" loading="lazy"></div>
+                    <figcaption><span>01</span> Measure</figcaption>
+                </figure>
+                <figure class="sc-lineup-phone">
+                    <div class="sc-lineup-frame"><img src="assets/scriptchain/v2/screen-2.jpg" alt="Two changes the doctor signed" loading="lazy"></div>
+                    <figcaption><span>02</span> New plan</figcaption>
+                </figure>
+                <figure class="sc-lineup-phone">
+                    <div class="sc-lineup-frame"><img src="assets/scriptchain/v2/screen-3.jpg" alt="Today’s lunch, ready to log" loading="lazy"></div>
+                    <figcaption><span>03</span> Lunch</figcaption>
+                </figure>
+                <figure class="sc-lineup-phone">
+                    <div class="sc-lineup-frame"><img src="assets/scriptchain/v2/screen-4.jpg" alt="Half the day’s ring filled" loading="lazy"></div>
+                    <figcaption><span>04</span> Halfway</figcaption>
+                </figure>
+                <figure class="sc-lineup-phone">
+                    <div class="sc-lineup-frame"><img src="assets/scriptchain/v2/screen-5.jpg" alt="A walk in progress, with time left" loading="lazy"></div>
+                    <figcaption><span>05</span> Walk</figcaption>
+                </figure>
+                <figure class="sc-lineup-phone">
+                    <div class="sc-lineup-frame"><img src="assets/scriptchain/v2/screen-6.jpg" alt="All four parts of the day finished" loading="lazy"></div>
+                    <figcaption><span>06</span> Full plate</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="cs-section sc-rows" aria-label="Patient app features">
+            <div class="sc-row">
+                <div class="sc-row-text">
+                    <p class="sc-row-num">01</p>
+                    <h3 class="sc-row-title">Log lunch by how much you ate</h3>
+                    <p class="sc-row-body">Nobody finishes every meal. Instead of a yes or no, the app asks how much of the plate went, and the sodium total follows.</p>
+                    <p class="sc-row-body">The recipe, the reason it is on the plan and a swap are all one tap away.</p>
+                </div>
+                <div class="sc-phone"><video src="assets/scriptchain/v2/patient-lunch.mp4" poster="assets/scriptchain/v2/poster-patient-lunch.jpg" aria-label="Opening lunch, reading the recipe, then logging three quarters of it" data-autoplay muted loop playsinline preload="metadata"></video></div>
+            </div>
+            <div class="sc-row is-reverse">
+                <div class="sc-row-text">
+                    <p class="sc-row-num">02</p>
+                    <h3 class="sc-row-title">See what the doctor changed, and why</h3>
+                    <p class="sc-row-body">When a physician signs a new plan, the patient gets the changes in plain words, next to everything that stays the same.</p>
+                    <p class="sc-row-body">A short note from the doctor closes it, with a way to ask a question.</p>
+                </div>
+                <div class="sc-phone"><video src="assets/scriptchain/v2/patient-plan.mp4" poster="assets/scriptchain/v2/poster-patient-plan.jpg" aria-label="A notification at 10:42 opens the two changes to the plan" data-autoplay muted loop playsinline preload="metadata"></video></div>
+            </div>
+            <div class="sc-row">
+                <div class="sc-row-text">
+                    <p class="sc-row-num">03</p>
+                    <h3 class="sc-row-title">A walk that checks on your knee first</h3>
+                    <p class="sc-row-body">The app asks how the knee feels before and after. A sore answer shortens tomorrow’s walk.</p>
+                    <p class="sc-row-body">While walking, the screen holds one number, a simple pace check and when to stop and get help.</p>
+                </div>
+                <div class="sc-phone"><video src="assets/scriptchain/v2/patient-walk.mp4" poster="assets/scriptchain/v2/poster-patient-walk.jpg" aria-label="A knee check, a timed walk and a follow-up question" data-autoplay muted loop playsinline preload="metadata"></video></div>
+            </div>
+            <div class="sc-row is-reverse">
+                <div class="sc-row-text">
+                    <p class="sc-row-num">04</p>
+                    <h3 class="sc-row-title">A calmer way to take a reading</h3>
+                    <p class="sc-row-body">It starts with five minutes of rest and how to sit, because a rushed reading misleads everyone.</p>
+                    <p class="sc-row-body">The result is explained against the goal, sent to the care team, and paired with when to call for help.</p>
+                </div>
+                <div class="sc-phone"><video src="assets/scriptchain/v2/patient-reading.mp4" poster="assets/scriptchain/v2/poster-patient-reading.jpg" aria-label="Resting, measuring blood pressure and reading the result" data-autoplay muted loop playsinline preload="metadata"></video></div>
+            </div>
+        </section>
+
+        <section class="cs-section" aria-label="A full day in the patient app" data-full>
+            <figure class="sc-film">
+                <video src="assets/scriptchain/v2/patient-day.mp4" poster="assets/scriptchain/v2/poster-patient-day.jpg" controls muted loop playsinline preload="none" aria-label="One full day in the patient app, from the morning reading to a full plate"></video>
+                <figcaption>One full day, from the morning reading to a full plate.</figcaption>
+            </figure>
+        </section>
+
+
+        <!-- ============================================================
+             The clinician dashboard
+             ============================================================ -->
+        <section id="clinician" class="cs-section">
+            <div class="sk-section-head">
+                <p class="cs-label"><span class="sk-idx" data-num></span> · The Clinician Dashboard</p>
+                <h2 class="sk-section-title">Physicians see who needs them first, and sign each plan in one review.</h2>
+                <p class="sk-section-lead">A physician can’t design and watch diet and exercise plans for a whole panel by hand. The dashboard ranks every patient by risk, and each drafted plan opens beside 30 days of readings, ready to sign or send back.</p>
+            </div>
+
+            <div class="sk-feature-switch sk-feature-switch--wide">
+                <div class="sk-feature-list" role="tablist" aria-label="Clinician dashboard flows">
+                    <button class="sk-feature-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="cl-panel-1" id="cl-tab-1" data-flow="1">
+                        <span class="sk-feature-btn-title">Find who needs you</span>
+                    </button>
+                    <button class="sk-feature-btn" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="cl-panel-2" id="cl-tab-2" data-flow="2">
+                        <span class="sk-feature-btn-title">Ask for a change</span>
+                    </button>
+                    <button class="sk-feature-btn" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="cl-panel-3" id="cl-tab-3" data-flow="3">
+                        <span class="sk-feature-btn-title">Sign and send</span>
+                    </button>
+                    <button class="sk-feature-btn" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="cl-panel-4" id="cl-tab-4" data-flow="4">
+                        <span class="sk-feature-btn-title">Inside the EHR</span>
+                    </button>
+                </div>
                 <div class="sk-feature-stage">
                     <div class="sk-feature-panel is-active" id="cl-panel-1" role="tabpanel" aria-labelledby="cl-tab-1" data-flow="1">
-                        <p class="sk-feature-desc">The full web app: a cohort overview with risk stratification, agent-flagged patients, and a sign-off queue — each drafted plan opens as a focused, approvable review.</p>
-                        <figure class="sk-video sk-video--desktop sk-video--wide">
+                        <p class="sk-feature-desc">The panel opens as a list. Pick a measure or a risk level and both the list and the chart narrow to match.</p>
+                        <figure class="sk-video sk-video--desktop sk-video--wide sk-video--16x9">
                             <div class="sk-video-frame">
-                                <video class="sk-video-el" controls playsinline preload="none" poster="assets/scriptchain/poster-standalone.jpg">
-                                    <source src="assets/scriptchain/standalone-walkthrough.mp4" type="video/mp4">
+                                <video class="sk-video-el" controls playsinline preload="none" poster="assets/scriptchain/v2/poster-clinician-find.jpg" aria-label="Filtering the panel to critical patients and opening one of them">
+                                    <source src="assets/scriptchain/v2/clinician-find.mp4" type="video/mp4">
                                 </video>
-                                <div class="sk-video-ph" aria-hidden="true">
-                                    <span class="sk-video-ph-tag">▶ Walkthrough</span>
-                                    <span class="sk-video-ph-name">Standalone clinician console</span>
-                                    <span class="sk-video-ph-path">assets/scriptchain/standalone-walkthrough.mp4</span>
-                                </div>
                             </div>
                         </figure>
                     </div>
-
                     <div class="sk-feature-panel" id="cl-panel-2" role="tabpanel" aria-labelledby="cl-tab-2" data-flow="2">
-                        <p class="sk-feature-desc">The same plan review delivered as a SMART-on-FHIR app inside Epic Hyperspace — it fires a BestPractice Advisory and writes orders, the plan note, and charges back to the chart on sign.</p>
-                        <figure class="sk-video sk-video--desktop sk-video--wide">
+                        <p class="sk-feature-desc">The physician types what to change, in their own words. The agent redrafts only those parts and checks them against the chart again.</p>
+                        <figure class="sk-video sk-video--desktop sk-video--wide sk-video--16x9">
                             <div class="sk-video-frame">
-                                <video class="sk-video-el" controls playsinline preload="none" poster="assets/scriptchain/poster-embedded.jpg">
-                                    <source src="assets/scriptchain/embedded-walkthrough.mp4" type="video/mp4">
+                                <video class="sk-video-el" controls playsinline preload="none" poster="assets/scriptchain/v2/poster-clinician-revise.jpg" aria-label="Requesting shorter walks in plain language and getting a second draft">
+                                    <source src="assets/scriptchain/v2/clinician-revise.mp4" type="video/mp4">
                                 </video>
-                                <div class="sk-video-ph" aria-hidden="true">
-                                    <span class="sk-video-ph-tag">▶ Walkthrough</span>
-                                    <span class="sk-video-ph-name">Embedded in Epic</span>
-                                    <span class="sk-video-ph-path">assets/scriptchain/embedded-walkthrough.mp4</span>
-                                </div>
+                            </div>
+                        </figure>
+                    </div>
+                    <div class="sk-feature-panel" id="cl-panel-3" role="tabpanel" aria-labelledby="cl-tab-3" data-flow="3">
+                        <p class="sk-feature-desc">Signing files the plan to the chart and sends it to the patient’s phone. The next plan to sign is already waiting.</p>
+                        <figure class="sk-video sk-video--desktop sk-video--wide sk-video--16x9">
+                            <div class="sk-video-frame">
+                                <video class="sk-video-el" controls playsinline preload="none" poster="assets/scriptchain/v2/poster-clinician-sign.jpg" aria-label="Signing one plan, then moving to the next patient and signing theirs">
+                                    <source src="assets/scriptchain/v2/clinician-sign.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </figure>
+                    </div>
+                    <div class="sk-feature-panel" id="cl-panel-4" role="tabpanel" aria-labelledby="cl-tab-4" data-flow="4">
+                        <p class="sk-feature-desc">The same review opens next to the visit note, so nobody has to leave the chart to sign.</p>
+                        <figure class="sk-video sk-video--desktop sk-video--wide sk-video--16x9">
+                            <div class="sk-video-frame">
+                                <img class="sk-embed-img" src="assets/scriptchain/v2/clinician-ehr.jpg" alt="The ScriptChain plan review open beside a progress note in an EHR" loading="lazy">
                             </div>
                         </figure>
                     </div>
@@ -286,27 +479,73 @@
 
 
         <!-- ============================================================
-             03 — The Marketing Site
+             The marketing site
              ============================================================ -->
-        <section id="marketing" class="cs-section" data-full>
+        <section id="marketing" class="cs-section">
             <div class="sk-section-head">
                 <p class="cs-label"><span class="sk-idx" data-num></span> · The Marketing Site</p>
-                <h2 class="sk-section-title">The site frames prevention as revenue-positive care, so a clinical idea reads as fundable.</h2>
-                <p class="sk-section-lead">The marketing site is the public face for health systems and investors. Agentic prevention is a new category, so it has to make “food and exercise as medicine” legible and show that it pays for itself. A WebGL hero, a clear three-surface product story and automated-reimbursement messaging turn a clinical thesis into a fundable pitch.</p>
+                <h2 class="sk-section-title">Every dot is a patient, from the first screen to the product itself.</h2>
+                <p class="sk-section-lead">The site speaks to clinicians and health systems. It opens with a question they already ask, who needs me today, and answers it with 218 dots that regroup as you scroll until they become the chart in the clinician’s dashboard.</p>
             </div>
 
-            <figure class="sk-video sk-video--desktop sk-video--wide">
-                <div class="sk-video-frame">
-                    <video class="sk-video-el" controls playsinline preload="metadata" autoplay muted loop poster="assets/scriptchain/poster-marketing.jpg">
-                        <source src="assets/scriptchain/marketing-walkthrough.mp4" type="video/mp4">
-                    </video>
-                    <div class="sk-video-ph" aria-hidden="true">
-                        <span class="sk-video-ph-tag">▶ Walkthrough</span>
-                        <span class="sk-video-ph-name">Marketing site</span>
-                        <span class="sk-video-ph-path">assets/scriptchain/marketing-walkthrough.mp4</span>
+            <div class="sk-feature-switch sk-feature-switch--wide">
+                <div class="sk-feature-list" role="tablist" aria-label="Marketing site pages">
+                    <button class="sk-feature-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="mk-panel-1" id="mk-tab-1" data-flow="1">
+                        <span class="sk-feature-btn-title">Home</span>
+                    </button>
+                    <button class="sk-feature-btn" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="mk-panel-2" id="mk-tab-2" data-flow="2">
+                        <span class="sk-feature-btn-title">Product</span>
+                    </button>
+                    <button class="sk-feature-btn" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="mk-panel-3" id="mk-tab-3" data-flow="3">
+                        <span class="sk-feature-btn-title">Health systems</span>
+                    </button>
+                    <button class="sk-feature-btn" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="mk-panel-4" id="mk-tab-4" data-flow="4">
+                        <span class="sk-feature-btn-title">Book a demo</span>
+                    </button>
+                </div>
+                <div class="sk-feature-stage">
+                    <div class="sk-feature-panel is-active" id="mk-panel-1" role="tabpanel" aria-labelledby="mk-tab-1" data-flow="1">
+                        <p class="sk-feature-desc">The dots regroup from everyone, to who is at risk, to who to call. Then one dot becomes a person with a plan to sign.</p>
+                        <figure class="sk-video sk-video--desktop sk-video--wide sk-video--16x9">
+                            <div class="sk-video-frame">
+                                <video class="sk-video-el" controls playsinline preload="none" poster="assets/scriptchain/v2/poster-marketing-home.jpg" aria-label="Scrolling the home page as the dots regroup and one plan is signed">
+                                    <source src="assets/scriptchain/v2/marketing-home.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </figure>
+                    </div>
+                    <div class="sk-feature-panel" id="mk-panel-2" role="tabpanel" aria-labelledby="mk-tab-2" data-flow="2">
+                        <p class="sk-feature-desc">One panel, one patient, one plan. Each section is a step of the same loop, shown with the real screens.</p>
+                        <figure class="sk-video sk-video--desktop sk-video--wide sk-video--16x9">
+                            <div class="sk-video-frame">
+                                <video class="sk-video-el" controls playsinline preload="none" poster="assets/scriptchain/v2/poster-marketing-product.jpg" aria-label="Scrolling the product page">
+                                    <source src="assets/scriptchain/v2/marketing-product.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </figure>
+                    </div>
+                    <div class="sk-feature-panel" id="mk-panel-3" role="tabpanel" aria-labelledby="mk-tab-3" data-flow="3">
+                        <p class="sk-feature-desc">Compare clinics on the same measures, and see how few patients stand between a clinic and its target.</p>
+                        <figure class="sk-video sk-video--desktop sk-video--wide sk-video--16x9">
+                            <div class="sk-video-frame">
+                                <video class="sk-video-el" controls playsinline preload="none" poster="assets/scriptchain/v2/poster-marketing-systems.jpg" aria-label="Switching measures across five sample clinics">
+                                    <source src="assets/scriptchain/v2/marketing-systems.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </figure>
+                    </div>
+                    <div class="sk-feature-panel" id="mk-panel-4" role="tabpanel" aria-labelledby="mk-tab-4" data-flow="4">
+                        <p class="sk-feature-desc">Set how many patients you look after and the picture fills to match, before the form asks for anything.</p>
+                        <figure class="sk-video sk-video--desktop sk-video--wide sk-video--16x9">
+                            <div class="sk-video-frame">
+                                <video class="sk-video-el" controls playsinline preload="none" poster="assets/scriptchain/v2/poster-marketing-demo.jpg" aria-label="Moving the patient slider and filling in the demo form">
+                                    <source src="assets/scriptchain/v2/marketing-demo.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </figure>
                     </div>
                 </div>
-            </figure>
+            </div>
         </section>
 
 
@@ -316,19 +555,16 @@
         <section id="reflection" class="cs-section">
             <div class="sk-section-head">
                 <p class="cs-label">Reflection</p>
-                <h2 class="sk-section-title">Four surfaces read as one product because they share one loop.</h2>
-                <p class="sk-section-lead">Designing across four surfaces meant constantly shifting altitude: from a single adherence ring on a phone, up to a physician triaging a whole panel, and into the EHR where the plan becomes orders and charges. The throughline was the loop. Every surface had to read as one continuous system, so a signal in the chart and a routine in someone’s day are visibly the same product.</p>
+                <h2 class="sk-section-title">Three surfaces read as one product because they share one loop.</h2>
+                <p class="sk-section-lead">Designing for a patient, a physician and a health system at once meant changing altitude constantly, from one lunch on a phone to a panel of 218 patients. Three things kept it together.</p>
             </div>
 
-            <ul class="sk-decisions" data-full>
-                <li>I design systems, not screens — one agentic loop expressed consistently across web, mobile, and the EHR.</li>
-                <li>I work close to the data: risk scores, plan diffs, and reimbursement codes are first-class parts of the interface.</li>
-                <li>I can carry a surface from marketing narrative through production UI and into EHR integration.</li>
-            </ul>
-
-            <!-- <div class="sk-signature">
-                <p><strong>Jonathan Chiang</strong> · Product Designer · <a href="/about">About</a> · <a href="/">More work</a></p>
-            </div> -->
+            <div class="sk-threads">
+                <div class="sk-thread"><p class="sk-thread-num">01</p><p class="sk-thread-title">Design the system, not the screens</p><p class="sk-thread-desc">When a physician signs at 10:42, the patient’s phone shows it at 10:42. Following one plan across every surface exposed gaps that single screens hid.</p></div>
+                <div class="sk-thread"><p class="sk-thread-num">02</p><p class="sk-thread-title">Distinct can still be one brand</p><p class="sk-thread-desc">Making every surface look alike would have failed all three audiences. Sharing a few constants and letting the rest change worked better.</p></div>
+                <div class="sk-thread"><p class="sk-thread-num">03</p><p class="sk-thread-title">Keep the clinician in charge</p><p class="sk-thread-desc">The agent drafts and checks, and a person decides. Showing the reason beside every change makes that decision quick to make.</p></div>
+            </div>
+            <p class="sc-note">Screens are design mockups. Patients, clinics and numbers in them are sample data.</p>
         </section>
     </main>
 
@@ -366,6 +602,7 @@
     <!-- Smooth scroll (Lenis, MIT) -->
     <script src="assets/vendor/lenis.min.js"></script>
     <script src="site.js"></script>
+    <script src="video-budget.js"></script>
     <script src="scriptchain.js"></script>
     <script src="cs-nav.js"></script>
 </body>
