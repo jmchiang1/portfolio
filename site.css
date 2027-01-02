@@ -840,6 +840,7 @@ a:hover > .ext-icon {
 
 .shot-phone {
     --h: 84;
+    position: relative;
     flex: none;
     box-sizing: border-box;
     --hh: calc(var(--h) * var(--k, 1));
@@ -852,6 +853,7 @@ a:hover > .ext-icon {
 }
 
 .shot-screen {
+    position: relative;
     flex: none;
     width: calc(var(--w) * 1cqw);
     aspect-ratio: var(--ar);
@@ -1202,8 +1204,9 @@ a:hover > .ext-icon {
    just navigate). The outgoing page fades out quickly, the new one fades up.
    The header holds still (its current-page highlight cross-fades in place).
    site.js unnames the header when it has scrolled out of view, so it never
-   swoops in from above, and hides videos as a page leaves (a snapshot can't
-   capture a playing video and would show a blank frame). */
+   swoops in from above, and swaps videos for a still of their current frame
+   as a page leaves (a snapshot can't capture a playing video and would show
+   the mockup's empty navy or black frame). */
 @view-transition {
     navigation: auto;
 }

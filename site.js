@@ -391,18 +391,51 @@
 
     // ---- Page transitions ----------------------------------------------------
     // Outgoing page: if the header has scrolled away, unname it so the new
-    // header doesn't swoop down from above the screen. Hide videos too: the
-    // snapshot can't hold a playing video and would flash a blank frame.
+    // header doesn't swoop down from above the screen. The snapshot can't hold
+    // a playing video, so each one on screen is swapped for a still of the
+    // frame it's showing (its poster until then); without it the mockup's bare
+    // navy or black frame would flash.
+    function holdFrame(v) {
+        var b = v.getBoundingClientRect();
+        if (!b.width || b.bottom < 0 || b.top > innerHeight) return;
+        var cs = getComputedStyle(v), still;
+        v.pause();
+        if (v.readyState >= 2 && v.videoWidth) {
+            var k = Math.min(1, v.offsetWidth * Math.min(devicePixelRatio || 1, 2) / v.videoWidth);
+            still = document.createElement('canvas');
+            still.width = Math.round(v.videoWidth * k);
+            still.height = Math.round(v.videoHeight * k);
+            still.getContext('2d').drawImage(v, 0, 0, still.width, still.height);
+        } else if (v.poster) {
+            still = new Image();
+            still.src = v.poster;
+        } else return;
+        still.className = 'vt-still';
+        still.setAttribute('aria-hidden', 'true');
+        still.style.cssText = 'position:absolute;margin:0;max-width:none;pointer-events:none;left:' + v.offsetLeft + 'px;top:' + v.offsetTop +
+            'px;width:' + v.offsetWidth + 'px;height:' + v.offsetHeight + 'px;object-fit:' + cs.objectFit +
+            ';object-position:' + cs.objectPosition + ';border-radius:' + cs.borderRadius;
+        v.parentNode.insertBefore(still, v.nextSibling);
+    }
     window.addEventListener('pageswap', function (e) {
         if (!e.viewTransition) return;
         var header = document.querySelector('.site-header-bar') || document.querySelector('.site-header');
         if (header && header.getBoundingClientRect().bottom < 0) root.classList.add('vt-unnamed');
+        Array.prototype.forEach.call(document.querySelectorAll('video'), function (v) {
+            try { holdFrame(v); } catch (err) { /* keep leaving */ }
+        });
         root.classList.add('vt-leaving');
     });
 
     // Coming back (Back button, page restored from cache): undo the above
-    window.addEventListener('pageshow', function () {
+    window.addEventListener('pageshow', function (e) {
         root.classList.remove('vt-leaving', 'vt-unnamed');
+        Array.prototype.forEach.call(document.querySelectorAll('.vt-still'), function (s) {
+            var v = s.previousElementSibling;
+            s.remove();
+            if (e.persisted && v && v.autoplay) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        });
+        if (e.persisted && window.VideoBudget) window.VideoBudget.refresh();
     });
 
     // Incoming page: hold looping videos still until the fade finishes (macOS
@@ -888,7 +921,7 @@
             phone('assets/skillcat/Complete-Task.mp4', 'assets/skillcat/poster-complete-task.jpg', 68, 'SkillCat learner app, completing a lesson')
         ] },
         scriptchain: { logo: 'assets/scriptchain/v2/logo.svg', combo: true, d: [
-            screen('assets/scriptchain/v2/marketing-dots.mp4', 'assets/scriptchain/v2/poster-marketing-dots.jpg', 66, '16 / 9', 'ScriptChain Health marketing site, 218 dots regrouping by who needs care'),
+            screen('assets/scriptchain/v2/marketing-dots.mp4', 'assets/scriptchain/v2/poster-marketing-dots.jpg', 66, '1920 / 1308', 'ScriptChain Health marketing site, 218 dots regrouping by who needs care'),
             phone('assets/scriptchain/v2/patient-lunch.mp4', 'assets/scriptchain/v2/poster-patient-lunch.jpg', 68, 'ScriptChain patient app, logging lunch')
         ] },
         robinhood: { logo: 'assets/robinhood/mirror-icon.png', d: [
@@ -934,6 +967,15 @@
         el.classList.add('shot', 'shot--' + key);
         el.innerHTML = html(key, 'live') + (tag ? '<span class="shot-tag">' + tag +
             (year ? ' <span class="shot-year"><span aria-hidden="true">· </span>' + year + '</span>' : '') + '</span>' : '');
+    });
+})();
+
+// Right after a page transition the browser can take a moment to draw a clip,
+// leaving the mockup's bare navy or black frame showing. Put each clip's poster
+// on the frame itself (inside a phone's bezel), so there's always a screen.
+(function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.shot-phone > video[poster], .shot-screen > video[poster]'), function (v) {
+        v.parentNode.style.background = 'url("' + v.poster + '") center / cover no-repeat content-box content-box, #0b0b0e';
     });
 })();
 

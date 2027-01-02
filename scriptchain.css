@@ -1760,7 +1760,7 @@ body {
     overflow: hidden;
 }
 
-.sc-brand-mark { grid-column: span 2; display: grid; place-items: center; background: #0b5c58; }
+.sc-brand-mark { grid-column: span 2; display: grid; place-items: center; background: #eef3f1; }
 .sc-brand-mark svg { width: 38%; }
 
 .sc-brand-type {
